@@ -1,0 +1,68 @@
+---
+title: Switch Cross/Isolated Margin
+sidebar_label: Switch Cross/Isolated Margin
+sidebar_position: 12
+---
+Select cross margin mode or isolated margin mode per symbol level
+
+### HTTP Request
+<APIEndpoint method="POST" url="/v5/position/switch-isolated" />
+
+### Request Parameters
+| Parameter | Required | Type | Comments|
+|:----- |:-------|:-----|------ |
+|[category](../enum#category) |**true** |string |Product type <ul><li>[UTA2.0](../acct-mode#uta-20): not supported</li><li>[UTA1.0](../acct-mode#uta-10): `inverse`</li><li>Classic: `linear`(USDT Preps), `inverse`</li></ul> |
+|symbol |**true** |string |Symbol name, like `BTCUSDT`, uppercase only |
+|tradeMode |**true** |integer |`0`: cross margin. `1`: isolated margin |
+|buyLeverage |**true** |string |The value must be equal to `sellLeverage` value|
+|sellLeverage |**true** |string |The value must be equal to `buyLeverage` value|
+
+<a href="/api-explorer/v5/position/cross-isolate"><Button>RUN >></Button></a>
+
+---
+
+### Response Parameters
+None
+
+### Request Example
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/position/switch-isolated HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN-TYPE: 2
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1675248447965
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 121
+
+{
+    "category": "linear",
+    "symbol": "ETHUSDT",
+    "tradeMode": 1,
+    "buyLeverage": "10",
+    "sellLeverage": "10"
+}
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Response Example
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {},
+    "retExtInfo": {},
+    "time": 1675248433635
+}
+```
