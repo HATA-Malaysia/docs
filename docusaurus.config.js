@@ -8,8 +8,8 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
 const config = {
   title: 'Hata API Documentation',
   tagline: '',
-  url: 'https://developers.hata.io',
-  baseUrl: '/',
+  url: 'https://hata-malaysia.github.io',
+  baseUrl: '/docs-hata/',
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
   favicon: 'img/hata_icon.png',
@@ -18,8 +18,8 @@ const config = {
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'hata-exchange', // Usually your GitHub org/user name.
-  projectName: 'docs', // Usually your repo name.
+  organizationName: 'HATA-Malaysia', // Usually your GitHub org/user name.
+  projectName: 'docs-hata', // Usually your repo name.
   trailingSlash: false,
 
   // Even if you don't use internalization, you can use this field to set useful
@@ -32,81 +32,81 @@ const config = {
       en: { label: 'English' },
     },
   },
-  plugins: [
-    [
-      "docusaurus-plugin-openapi-docs",
-      {
-        id: "openapi",
-        docsPluginId: "classic",
-        config: {
-          v5_market: {
-            specPath: "yml-folder/v5/market.yaml",
-            outputDir: "docs/api-explorer/v5/market",
-            sidebarOptions: {
-              groupPathsBy: "tag",
-              categoryLinkSource: "tag"
-            }
-          },
-          v5_trade: {
-            specPath: "yml-folder/v5/trade.yaml",
-            outputDir: "docs/api-explorer/v5/trade",
-            sidebarOptions: {
-              groupPathsBy: "tag",
-              categoryLinkSource: "tag"
-            }
-          },
-          v5_account: {
-            specPath: "yml-folder/v5/account.yaml",
-            outputDir: "docs/api-explorer/v5/account",
-            sidebarOptions: {
-              groupPathsBy: "tag",
-              categoryLinkSource: "tag"
-            }
-          },
-          v5_position: {
-            specPath: "yml-folder/v5/position.yaml",
-            outputDir: "docs/api-explorer/v5/position",
-            sidebarOptions: {
-              groupPathsBy: "tag",
-              categoryLinkSource: "tag"
-            }
-          },
-          v5_asset: {
-            specPath: "yml-folder/v5/asset.yaml",
-            outputDir: "docs/api-explorer/v5/asset",
-            sidebarOptions: {
-              groupPathsBy: "tag",
-              categoryLinkSource: "tag"
-            }
-          },
-          v5_user: {
-            specPath: "yml-folder/v5/user.yaml",
-            outputDir: "docs/api-explorer/v5/user",
-            sidebarOptions: {
-              groupPathsBy: "tag",
-              categoryLinkSource: "tag"
-            }
-          },
-          v5_spot_margin_uta: {
-            specPath: "yml-folder/v5/spot-margin-uta.yaml",
-            outputDir: "docs/api-explorer/v5/spot-margin-uta",
-            sidebarOptions: {
-              groupPathsBy: "tag",
-              categoryLinkSource: "tag"
-            }
-          },
-          v5_spot_margin_normal: {
-            specPath: "yml-folder/v5/spot-margin-normal.yaml",
-            outputDir: "docs/api-explorer/v5/spot-margin-normal",
-            sidebarOptions: {
-              groupPathsBy: "tag",
-              categoryLinkSource: "tag"
-            }
-          },
-        }
-      }
-    ],
-  ],
+//   plugins: [
+//     [
+//       "docusaurus-plugin-openapi-docs",
+//       {
+//         id: "openapi",
+//         docsPluginId: "classic",
+//         config: {
+//           v5_market: {
+//             specPath: "yml-folder/v5/market.yaml",
+//             outputDir: "docs/api-explorer/v5/market",
+//             sidebarOptions: {
+//               groupPathsBy: "tag",
+//               categoryLinkSource: "tag"
+//             }
+//           },
+//           v5_trade: {
+//             specPath: "yml-folder/v5/trade.yaml",
+//             outputDir: "docs/api-explorer/v5/trade",
+//             sidebarOptions: {
+//               groupPathsBy: "tag",
+//               categoryLinkSource: "tag"
+//             }
+//           },
+//           v5_account: {
+//             specPath: "yml-folder/v5/account.yaml",
+//             outputDir: "docs/api-explorer/v5/account",
+//             sidebarOptions: {
+//               groupPathsBy: "tag",
+//               categoryLinkSource: "tag"
+//             }
+//           },
+//           v5_position: {
+//             specPath: "yml-folder/v5/position.yaml",
+//             outputDir: "docs/api-explorer/v5/position",
+//             sidebarOptions: {
+//               groupPathsBy: "tag",
+//               categoryLinkSource: "tag"
+//             }
+//           },
+//           v5_asset: {
+//             specPath: "yml-folder/v5/asset.yaml",
+//             outputDir: "docs/api-explorer/v5/asset",
+//             sidebarOptions: {
+//               groupPathsBy: "tag",
+//               categoryLinkSource: "tag"
+//             }
+//           },
+//           v5_user: {
+//             specPath: "yml-folder/v5/user.yaml",
+//             outputDir: "docs/api-explorer/v5/user",
+//             sidebarOptions: {
+//               groupPathsBy: "tag",
+//               categoryLinkSource: "tag"
+//             }
+//           },
+//           v5_spot_margin_uta: {
+//             specPath: "yml-folder/v5/spot-margin-uta.yaml",
+//             outputDir: "docs/api-explorer/v5/spot-margin-uta",
+//             sidebarOptions: {
+//               groupPathsBy: "tag",
+//               categoryLinkSource: "tag"
+//             }
+//           },
+//           v5_spot_margin_normal: {
+//             specPath: "yml-folder/v5/spot-margin-normal.yaml",
+//             outputDir: "docs/api-explorer/v5/spot-margin-normal",
+//             sidebarOptions: {
+//               groupPathsBy: "tag",
+//               categoryLinkSource: "tag"
+//             }
+//           },
+//         }
+//       }
+//     ],
+//   ],
   presets: [
     [
       "classic",
@@ -115,24 +115,19 @@ const config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: require.resolve('./sidebars.js'),
+          // 双平台：my / global 两份文档，exclude 用 */ 覆盖两侧
           exclude: [
-            'p2p/**',
-            'api-explorer/v5/lt/**',
-            'v5/tradfi-integration.mdx',
-            'v5/lt/**',
-            'v5/rfq/**',
-            'v5/new-crypto-loan/fixed/**',
-            'v5/otc/**',
-            'v5/broker/**',
-            'v5/finance/earn/byusdt/**',
-            'v5/finance/advanced-earn/smart-lvg/**',
-            'v5/finance/advanced-earn/websocket/smart-lvg-offer.mdx',
-            'v5/finance/rwa/**',
-            'v5/finance/pwm/**',
-            'v5/finance/spot-x/launchpool/**',
-            'v5/hata-card/**',
-            'v5/alpha/**',
-            'v5/abandon/earning.mdx',
+            '*/v5/lt/**',
+            '*/v5/rfq/**',
+            '*/v5/new-crypto-loan/fixed/**',
+            '*/v5/broker/**',
+            '*/v5/finance/earn/byusdt/**',
+            '*/v5/finance/advanced-earn/smart-lvg/**',
+            '*/v5/finance/advanced-earn/websocket/smart-lvg-offer.mdx',
+            '*/v5/finance/rwa/**',
+            '*/v5/finance/pwm/**',
+            '*/v5/finance/spot-x/launchpool/**',
+            '*/v5/alpha/**',
           ],
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
@@ -153,6 +148,19 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      // algolia: {
+      //   appId: '6BDPYQN4N6',
+      //   apiKey: '3945cc0bcfa5510237aa55a2fb83dd20',
+      //   indexName: 'Hata-exchangeio',
+      //   contextualSearch: true,
+      //   externalUrlRegex: 'external\\.com|domain\\.com',
+      //   replaceSearchResultPathname: {
+      //     from: '/docs-hata/',
+      //     to: '/',
+      //   },
+      //   searchParameters: {},
+      //   searchPagePath: 'search',
+      // },
       colorMode: {
         defaultMode: 'dark',
       },
@@ -176,15 +184,15 @@ const config = {
         items: [
           {
             type: 'doc',
-            docId: 'v5/guide',
+            docId: 'my/v5/guide',
             position: 'left',
-            label: 'V5 API',
+            label: 'HATA Malaysia',
           },
           {
             type: 'doc',
-            docId: 'v3/intro',
+            docId: 'global/v5/guide',
             position: 'left',
-            label: 'Tax API V3',
+            label: 'HATA Global',
           },
           {
             type: 'dropdown',
@@ -193,57 +201,31 @@ const config = {
             items: [
               {
                 type: 'doc',
-                docId: 'pilot-feature/pilot',
-                label: 'Pilot Features',
+                docId: 'my/changelog/v5',
+                label: 'Changelog (Malaysia)',
               },
               {
                 type: 'doc',
-                docId: 'changelog/v5',
-                label: 'Changelog',
+                docId: 'global/changelog/v5',
+                label: 'Changelog (Global)',
               },
               {
-                to: '/api-explorer/v5/category',
-                label: 'API Explorer',
+                to: '/my/faq',
+                label: 'FAQ (Malaysia)',
               },
               {
-                to: '/faq',
-                label: 'FAQ',
+                to: '/global/faq',
+                label: 'FAQ (Global)',
               },
               {
                 type: 'doc',
-                docId: 'v5/copytrade',
-                label: 'How To Start Copy Trading',
-              }
-            ]
-          },
-          {
-            type: 'dropdown',
-            position: 'right',
-            label: 'Institution',
-            items: [
-              {
-                to: '/v5/smp',
-                label: 'Self Match Prevention',
+                docId: 'my/v5/copytrade',
+                label: 'Copy Trading (Malaysia)',
               },
               {
-                to: '/institutional/dmm-listing/spot',
-                label: 'Spot DMM Listing Integration',
-              },
-              {
-                to: '/v5/institution/connection/mmws',
-                label: 'MMWS',
-              },
-              {
-                to: '/v5/institution/whitelist-ip',
-                label: 'Get Whitelist IP',
-              },
-              {
-                to: '/v5/institution/ip-changelog',
-                label: 'Get IP Change Log',
-              },
-              {
-                to: '/v5/sbe/sbe-basic-info',
-                label: 'SBE',
+                type: 'doc',
+                docId: 'global/v5/copytrade',
+                label: 'Copy Trading (Global)',
               },
             ]
           },
