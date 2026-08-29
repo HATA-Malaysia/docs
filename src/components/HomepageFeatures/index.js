@@ -6,14 +6,30 @@ import styles from './styles.module.css';
 
 const primaryCards = [
   {
-    title: <Translate id="homepage.card.unified.title">Unified V5 APIs</Translate>,
+    title: <Translate id="homepage.card.my.title">HATA Malaysia V5 APIs</Translate>,
     description: (
-      <Translate id="homepage.card.unified.desc">
-        Build on Hata&apos;s REST and WebSocket APIs with one consistent integration surface.
+      <Translate id="homepage.card.my.desc">
+        Build on HATA Malaysia&apos;s REST and WebSocket APIs with one consistent integration surface.
       </Translate>
     ),
-    link: '/v5/guide',
-    linkLabel: <Translate id="homepage.card.unified.link">Read the guide</Translate>,
+    link: '/my/v5/guide',
+    linkLabel: <Translate id="homepage.card.my.link">Read the guide</Translate>,
+    internal: true,
+    tags: [
+      <Translate id="homepage.card.unified.tag.1">REST + WebSocket</Translate>,
+      <Translate id="homepage.card.unified.tag.2">Unified API</Translate>,
+      <Translate id="homepage.card.unified.tag.3">Production-ready</Translate>,
+    ],
+  },
+  {
+    title: <Translate id="homepage.card.global.title">HATA Global V5 APIs</Translate>,
+    description: (
+      <Translate id="homepage.card.global.desc">
+        Build on HATA Global&apos;s REST and WebSocket APIs with one consistent integration surface.
+      </Translate>
+    ),
+    link: '/global/v5/guide',
+    linkLabel: <Translate id="homepage.card.global.link">Read the guide</Translate>,
     internal: true,
     tags: [
       <Translate id="homepage.card.unified.tag.1">REST + WebSocket</Translate>,

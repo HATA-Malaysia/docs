@@ -25,13 +25,13 @@ function HomepageHeader() {
         <div className={styles.heroButtons}>
           <Link
             className={clsx('button button--lg', styles.primaryButton)}
-            to="/v5/intro">
-            <Translate id="homepage.hero.cta.primary">Get Started</Translate>
+            to="/my/v5/guide">
+            <Translate id="homepage.hero.cta.my">HATA Malaysia API</Translate>
           </Link>
           <Link
             className={clsx('button button--lg', styles.secondaryButton)}
-            to="/api-explorer/v5/category">
-            <Translate id="homepage.hero.cta.secondary">API Explorer</Translate>
+            to="/global/v5/guide">
+            <Translate id="homepage.hero.cta.global">HATA Global API</Translate>
           </Link>
         </div>
         <div className={styles.heroMeta}>

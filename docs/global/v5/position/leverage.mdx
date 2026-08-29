@@ -1,0 +1,68 @@
+---
+title: Set Leverage
+sidebar_label: Set Leverage
+sidebar_position: 2
+---
+:::info
+According to the risk limit, leverage affects the maximum position value that can be opened, 
+that is, the greater the leverage, the smaller the maximum position value that can be opened, 
+and vice versa. [Learn more](https://support.hata.io)
+:::
+
+### HTTP Request
+<APIEndpoint method="POST" url="/v5/position/set-leverage" />
+
+### Request Parameters
+| Parameter | Required | Type | Comments|
+|:----- |:-------|:-----|------ |
+|[category](../enum#category) |**true** |string |Product type `linear`, `inverse`|
+|symbol |**true** |string |Symbol name, like `BTCUSDT`, uppercase only|
+|buyLeverage |**true** |string |[`1`, max leverage] <ul><li>one-way mode: `buyLeverage` must be the same as `sellLeverage`</li><li>Hedge mode: <br/>isolated margin: `buyLeverage` and `sellLeverage` can be different; <br/>cross margin: `buyLeverage` must be the same as `sellLeverage`</li></ul> |
+|sellLeverage |**true** |string |[`1`, max leverage]|
+
+
+---
+
+### Response Parameters
+None
+
+### Request Example
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/position/set-leverage HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672281605082
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "category": "linear",
+    "symbol": "BTCUSDT",
+    "buyLeverage": "6",
+    "sellLeverage": "6"
+
+}
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Response Example
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {},
+    "retExtInfo": {},
+    "time": 1672281607343
+}
+```

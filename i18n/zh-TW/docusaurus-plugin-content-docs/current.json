@@ -1,323 +1,391 @@
 {
-  "sidebar.v5SideBar.category.Hata Platform": {
+  "sidebar.mySideBar.category.Hata Platform": {
     "message": "Hata 平台",
     "description": "The label for category Hata Platform in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Web3": {
-    "message": "Web3",
-    "description": "The label for category Web3 in sidebar v5SideBar"
+  "sidebar.globalSideBar.category.Hata Platform": {
+    "message": "Hata 平台",
+    "description": "The label for category Hata Platform in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Farm": {
-    "message": "農場",
-    "description": "The label for category Farm in sidebar v5SideBar"
-  },
-  "sidebar.v5SideBar.category.Prediction": {
-    "message": "預測市場",
-    "description": "The label for category Prediction in sidebar v5SideBar"
-  },
-  "sidebar.v5SideBar.category.Crypto Loan": {
+  "sidebar.mySideBar.category.Crypto Loan": {
     "message": "質押借貸",
     "description": "The label for category Crypto Loan in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Bot": {
+  "sidebar.globalSideBar.category.Crypto Loan": {
+    "message": "質押借貸",
+    "description": "The label for category Crypto Loan in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Bot": {
     "message": "交易機器人",
     "description": "The label for category Bot in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Futures Combo": {
+  "sidebar.globalSideBar.category.Bot": {
+    "message": "交易機器人",
+    "description": "The label for category Bot in sidebar v5SideBar"
+  },
+  "sidebar.globalSideBar.category.Futures Combo": {
     "message": "合約拼盤",
     "description": "The label for category Futures Combo in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Futures Grid": {
+  "sidebar.globalSideBar.category.Futures Grid": {
     "message": "合約網格",
     "description": "The label for category Futures Grid in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Futures Martingale": {
+  "sidebar.globalSideBar.category.Futures Martingale": {
     "message": "合約馬丁格爾",
     "description": "The label for category Futures Martingale in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.DCA": {
+  "sidebar.mySideBar.category.DCA": {
     "message": "定投",
     "description": "The label for category DCA in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Spot Grid": {
+  "sidebar.globalSideBar.category.DCA": {
+    "message": "定投",
+    "description": "The label for category DCA in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Spot Grid": {
     "message": "現貨網格",
     "description": "The label for category Spot Grid in sidebar v5SideBar"
   },
-   "sidebar.v5SideBar.category.Strategy": {
+  "sidebar.globalSideBar.category.Spot Grid": {
+    "message": "現貨網格",
+    "description": "The label for category Spot Grid in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Strategy": {
     "message": "策略",
     "description": "The label for category Strategy in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Spread Trading": {
+  "sidebar.globalSideBar.category.Strategy": {
+    "message": "策略",
+    "description": "The label for category Strategy in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Spread Trading": {
     "message": "價差交易",
     "description": "The label for category Sprade Trading in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Spread Market": {
-    "message": "價差交易行情",
+  "sidebar.globalSideBar.category.Spread Trading": {
+    "message": "價差交易",
     "description": "The label for category Sprade Trading in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Spread Trade": {
-    "message": "價差交易下單",
-    "description": "The label for category Sprade Trading in sidebar v5SideBar"
-  },
-  "sidebar.v5SideBar.category.Spread Websocket Stream": {
-    "message": "價差交易Websocket流",
-    "description": "The label for category Sprade Trading in sidebar v5SideBar"
-  },
-  "sidebar.v5SideBar.category.Spread Public": {
-    "message": "價差交易公有頻道",
-    "description": "The label for category Sprade Trading in sidebar v5SideBar"
-  },
-  "sidebar.v5SideBar.category.Spread Private": {
-    "message": "價差交易私有頻道",
-    "description": "The label for category Sprade Trading in sidebar v5SideBar"
-  },
-  "sidebar.v5SideBar.category.Market": {
+  "sidebar.mySideBar.category.Market": {
     "message": "公有行情",
     "description": "The label for category Market in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Trade": {
+  "sidebar.globalSideBar.category.Market": {
+    "message": "公有行情",
+    "description": "The label for category Market in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Trade": {
     "message": "交易",
     "description": "The label for category Trade in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Position": {
+  "sidebar.globalSideBar.category.Trade": {
+    "message": "交易",
+    "description": "The label for category Trade in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Position": {
     "message": "持倉",
     "description": "The label for category Position in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Pre-upgrade": {
+  "sidebar.globalSideBar.category.Position": {
+    "message": "持倉",
+    "description": "The label for category Position in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Pre-upgrade": {
     "message": "升級前相關紀錄",
     "description": "The label for category Pre-upgrade in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Account": {
+  "sidebar.globalSideBar.category.Pre-upgrade": {
+    "message": "升級前相關紀錄",
+    "description": "The label for category Pre-upgrade in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Account": {
     "message": "帳戶",
     "description": "The label for category Account in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Transfer": {
+  "sidebar.globalSideBar.category.Account": {
+    "message": "帳戶",
+    "description": "The label for category Account in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Transfer": {
     "message": "劃轉",
     "description": "The label for category Transfer in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Deposit": {
+  "sidebar.globalSideBar.category.Transfer": {
+    "message": "劃轉",
+    "description": "The label for category Transfer in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Deposit": {
     "message": "充值",
     "description": "The label for category Deposit in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Withdraw": {
+  "sidebar.globalSideBar.category.Deposit": {
+    "message": "充值",
+    "description": "The label for category Deposit in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Withdraw": {
     "message": "提現",
     "description": "The label for category Withdraw in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Balances": {
+  "sidebar.globalSideBar.category.Withdraw": {
+    "message": "提現",
+    "description": "The label for category Withdraw in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Balances": {
     "message": "餘額",
     "description": "The label for category Balances in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Convert": {
+  "sidebar.globalSideBar.category.Balances": {
+    "message": "餘額",
+    "description": "The label for category Balances in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Convert": {
     "message": "幣幣閃兌",
     "description": "The label for category Convert in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Fiat-Convert": {
+  "sidebar.globalSideBar.category.Convert": {
+    "message": "幣幣閃兌",
+    "description": "The label for category Convert in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Fiat-Convert": {
     "message": "法幣閃兌",
     "description": "The label for category Fait-Convert in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Convert Small Balances": {
+  "sidebar.globalSideBar.category.Fiat-Convert": {
+    "message": "法幣閃兌",
+    "description": "The label for category Fait-Convert in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Convert Small Balances": {
     "message": "小額資產兌換",
     "description": "The label for category Fait-Convert in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Asset": {
+  "sidebar.globalSideBar.category.Convert Small Balances": {
+    "message": "小額資產兌換",
+    "description": "The label for category Fait-Convert in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Asset": {
     "message": "資產",
     "description": "The label for category Asset in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.User": {
+  "sidebar.globalSideBar.category.Asset": {
+    "message": "資產",
+    "description": "The label for category Asset in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.User": {
     "message": "用戶",
     "description": "The label for category User in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Affiliate": {
+  "sidebar.globalSideBar.category.User": {
+    "message": "用戶",
+    "description": "The label for category User in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Affiliate": {
     "message": "代理商",
     "description": "The label for category Affiliate in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Spot Leverage Token": {
-    "message": "槓桿代幣",
-    "description": "The label for category Spot Leverage Token in sidebar v5SideBar"
+  "sidebar.globalSideBar.category.Affiliate": {
+    "message": "代理商",
+    "description": "The label for category Affiliate in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Spot Margin Trade (UTA)": {
-    "message": "全倉槓桿 (統一帳戶)",
-    "description": "The label for category Spot Margin Trade (UTA) in sidebar v5SideBar"
-  },
-  "sidebar.v5SideBar.category.Spot Margin Trade": {
+  "sidebar.globalSideBar.category.Spot Margin Trade": {
     "message": "全倉槓桿",
     "description": "The label for category Spot Margin Trade in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Crypto Loan (New)": {
+  "sidebar.mySideBar.category.Crypto Loan (New)": {
     "message": "質押借貸 (新版)",
     "description": "The label for category Crypto Loan in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Flexible Loan": {
+  "sidebar.globalSideBar.category.Crypto Loan (New)": {
+    "message": "質押借貸 (新版)",
+    "description": "The label for category Crypto Loan in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Flexible Loan": {
     "message": "活期",
     "description": "The label for category Crypto Loan in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Fixed Loan": {
-    "message": "定期",
+  "sidebar.globalSideBar.category.Flexible Loan": {
+    "message": "活期",
     "description": "The label for category Crypto Loan in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Crypto Loan (legacy)": {
+  "sidebar.mySideBar.category.Crypto Loan (legacy)": {
     "message": "質押借貸 (舊版)",
     "description": "The label for category Crypto Loan in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Institution": {
+  "sidebar.globalSideBar.category.Crypto Loan (legacy)": {
+    "message": "質押借貸 (舊版)",
+    "description": "The label for category Crypto Loan in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Institution": {
     "message": "機構",
     "description": "The label for category Institution in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Institution Connection": {
+  "sidebar.globalSideBar.category.Institution": {
+    "message": "機構",
+    "description": "The label for category Institution in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Institution Connection": {
     "message": "做市商網關",
     "description": "The label for category Institution Connection in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Institutional Loan": {
-    "message": "機構借貸",
-    "description": "The label for category Institutional Loan in sidebar v5SideBar"
+  "sidebar.globalSideBar.category.Institution Connection": {
+    "message": "做市商網關",
+    "description": "The label for category Institution Connection in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.C2C Lending": {
-    "message": "余幣寶",
-    "description": "C2C借出"
-  },
-  "sidebar.v5SideBar.category.Broker": {
-    "message": "經紀商",
-    "description": "The label for category Exchange Broker in sidebar v5SideBar"
-  },
-  "sidebar.v5SideBar.category.Exchange Broker": {
-    "message": "交易所經紀商",
-    "description": "The label for category Exchange Broker in sidebar v5SideBar"
-  },
-  "sidebar.v5SideBar.category.API Broker": {
-    "message": "API經紀商",
-    "description": "The label for category Exchange Broker in sidebar v5SideBar"
-  },
-  "sidebar.v5SideBar.doc.Get IP": {
+  "sidebar.mySideBar.doc.Get IP": {
     "message": "查詢 IP",
     "description": "The label for the doc item Get IP in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.doc.Changelog": {
+  "sidebar.globalSideBar.doc.Get IP": {
+    "message": "查詢 IP",
+    "description": "The label for the doc item Get IP in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.doc.Changelog": {
     "message": "更新日誌",
     "description": "The label for the doc item Changelog in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.doc.OAuth Integration Guidance": {
+  "sidebar.globalSideBar.doc.Changelog": {
+    "message": "更新日誌",
+    "description": "The label for the doc item Changelog in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.doc.OAuth Integration Guidance": {
     "message": "OAuth 接入文檔",
     "description": "The label for the doc item OAuth Integration Guidance in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Rate Limit Setup": {
-    "message": "AP限頻配置",
-    "description": "The label for category Exchange Broker-rate limit in sidebar v5SideBar"
+  "sidebar.globalSideBar.doc.OAuth Integration Guidance": {
+    "message": "OAuth 接入文檔",
+    "description": "The label for the doc item OAuth Integration Guidance in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Reward": {
-    "message": "卡券",
-    "description": "The label for category Reward in sidebar v5SideBar"
-  },
-   "sidebar.v5SideBar.category.Finance": {
+  "sidebar.mySideBar.category.Finance": {
     "message": "金融",
     "description": "The label for category Finance in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.PWM": {
-    "message": "私人財富管理",
-    "description": "The label for category PWM in sidebar v5SideBar"
+  "sidebar.globalSideBar.category.Finance": {
+    "message": "金融",
+    "description": "The label for category Finance in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Investment Plan": {
-    "message": "投資計劃",
-    "description": "The label for category Investment Plan in sidebar v5SideBar"
-  },
-  "sidebar.v5SideBar.category.Customize Plan": {
-    "message": "自定義計劃",
-    "description": "The label for category Customize Plan in sidebar v5SideBar"
-  },
-  "sidebar.v5SideBar.category.Asset Manager": {
-    "message": "資產管理",
-    "description": "The label for category Asset Manager in sidebar v5SideBar"
-  },
-  "sidebar.v5SideBar.category.Earn": {
+  "sidebar.mySideBar.category.Earn": {
     "message": "理財",
     "description": "The label for category Earn in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Easy & On-Chain Earn": {
+  "sidebar.globalSideBar.category.Earn": {
+    "message": "理財",
+    "description": "The label for category Earn in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Easy & On-Chain Earn": {
     "message": "簡單理財&鏈上賺幣",
     "description": "The label for category Easy & On-Chain Earn in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Fixed Saving": {
+  "sidebar.globalSideBar.category.Easy & On-Chain Earn": {
+    "message": "簡單理財&鏈上賺幣",
+    "description": "The label for category Easy & On-Chain Earn in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Fixed Saving": {
     "message": "定期理財",
     "description": "The label for category Fixed Saving Earn in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Hold To Earn": {
+  "sidebar.globalSideBar.category.Fixed Saving": {
+    "message": "定期理財",
+    "description": "The label for category Fixed Saving Earn in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Hold To Earn": {
     "message": "持倉賺幣",
     "description": "The label for category Hold To Earn in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Advanced Earn": {
+  "sidebar.globalSideBar.category.Hold To Earn": {
+    "message": "持倉賺幣",
+    "description": "The label for category Hold To Earn in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Advanced Earn": {
     "message": "高級理財",
     "description": "The label for category Advanced-Earn in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Dual Asset": {
+  "sidebar.globalSideBar.category.Advanced Earn": {
+    "message": "高級理財",
+    "description": "The label for category Advanced-Earn in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Dual Asset": {
     "message": "雙幣投資",
     "description": "The label for category .Dual Asset in sidebar v5SideBar"
   },
-   "sidebar.v5SideBar.category.Smart Leverage": {
-    "message": "槓桿無憂",
-    "description": "The label for category Smart Leverage in sidebar v5SideBar"
+  "sidebar.globalSideBar.category.Dual Asset": {
+    "message": "雙幣投資",
+    "description": "The label for category .Dual Asset in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Double Win": {
+  "sidebar.mySideBar.category.Double Win": {
     "message": "漲跌雙贏",
     "description": "The label for category Double Win in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Liquidity Mining": {
+  "sidebar.globalSideBar.category.Double Win": {
+    "message": "漲跌雙贏",
+    "description": "The label for category Double Win in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Liquidity Mining": {
     "message": "流動性挖礦",
     "description": "The label for category Liquidity Mining in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Discount Buy": {
+  "sidebar.globalSideBar.category.Liquidity Mining": {
+    "message": "流動性挖礦",
+    "description": "The label for category Liquidity Mining in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Discount Buy": {
     "message": "折價買幣",
     "description": "The label for category Discount Buy in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.WebSocket Stream": {
+  "sidebar.globalSideBar.category.Discount Buy": {
+    "message": "折價買幣",
+    "description": "The label for category Discount Buy in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.WebSocket Stream": {
     "message": "WebSocket流",
     "description": "The label for category WebSocket Stream in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Rate Limit": {
+  "sidebar.globalSideBar.category.WebSocket Stream": {
+    "message": "WebSocket流",
+    "description": "The label for category WebSocket Stream in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Rate Limit": {
     "message": "限頻",
     "description": "The label for category Rate Limit in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.API Rate Limit Rules for PROs": {
+  "sidebar.globalSideBar.category.Rate Limit": {
+    "message": "限頻",
+    "description": "The label for category Rate Limit in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.API Rate Limit Rules for PROs": {
     "message": "PROs接口限頻規則",
     "description": "The label for category API Rate Limit Rules for PROs in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Public": {
+  "sidebar.globalSideBar.category.API Rate Limit Rules for PROs": {
+    "message": "PROs接口限頻規則",
+    "description": "The label for category API Rate Limit Rules for PROs in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Public": {
     "message": "公共頻道",
     "description": "The label for category Public in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Private": {
+  "sidebar.globalSideBar.category.Public": {
+    "message": "公共頻道",
+    "description": "The label for category Public in sidebar v5SideBar"
+  },
+  "sidebar.mySideBar.category.Private": {
     "message": "私有頻道",
     "description": "The label for category Private in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.Abandoned Endpoints": {
-    "message": "廢棄接口",
-    "description": "The label for category Abandoned Endpoints in sidebar v5SideBar"
+  "sidebar.globalSideBar.category.Private": {
+    "message": "私有頻道",
+    "description": "The label for category Private in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.SBE": {
+  "sidebar.mySideBar.category.SBE": {
     "message": "SBE",
     "description": "The label for category SBE in sidebar v5SideBar"
   },
-  "sidebar.v5SideBar.category.BBO": {
-    "message": "買一賣一",
-    "description": "The label for category SBE BBO in sidebar v5SideBar"
-  },
-  "sidebar.v5SideBar.category.Level 50": {
-    "message": "訂單簿50檔",
-    "description": "The label for category SBE Level 50 in sidebar v5SideBar"
-  },
-  "sidebar.v5SideBar.category.Public Trade": {
-    "message": "平台成交",
-    "description": "The label for category SBE Public Trade in sidebar v5SideBar"
-  },
-  "sidebar.v5SideBar.category.WS Order Entry": {
-    "message": "WS下單",
-    "description": "The label for category SBE WS Order Entry in sidebar v5SideBar"
+  "sidebar.globalSideBar.category.SBE": {
+    "message": "SBE",
+    "description": "The label for category SBE in sidebar v5SideBar"
   },
   "version.label": {
     "message": "Next",
     "description": "The label for version current"
-  },
-  "sidebar.v3SideBar.category.Tax": {
-    "message": "Tax",
-    "description": "The label for category Tax in sidebar v3SideBar"
   },
   "sidebar.bbyPaySideBar.category.Scan Payment": {
     "message": "Scan Payment",
