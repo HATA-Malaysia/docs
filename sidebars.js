@@ -199,6 +199,7 @@ const sidebars = {
         }
       ]
     },
+    /*
     {
       type: 'category',
       label: 'Institution',
@@ -262,6 +263,7 @@ const sidebars = {
         }
       ]
     },
+    */
     {
       type: 'category',
       label: 'Finance',
@@ -580,6 +582,7 @@ const sidebars = {
         }
       ]
     },
+    /*
     // #5: Spread Trading - WebSocket Stream removed (moved to main WebSocket Stream)
     {
       type: 'category',
@@ -607,6 +610,7 @@ const sidebars = {
         },
       ]
     },
+    */
     {
       type: 'category',
       label: 'Affiliate',
@@ -617,6 +621,7 @@ const sidebars = {
         }
       ]
     },
+    /*
     // #7: Crypto Loan parent category wrapping both New and legacy
     {
       type: 'category',
@@ -657,6 +662,8 @@ const sidebars = {
         },
       ]
     },
+    */
+    /*
     {
       type: 'category',
       label: 'Institution',
@@ -720,6 +727,7 @@ const sidebars = {
         }
       ]
     },
+    */
     {
       type: 'category',
       label: 'Finance',
@@ -880,6 +888,7 @@ const sidebars = {
             }
           ]
         },
+        /*
         {
           type: 'category',
           label: 'Spread Trading',
@@ -906,6 +915,7 @@ const sidebars = {
             }
           ]
         }
+        */
       ]
     },
     {
