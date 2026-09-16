@@ -18,8 +18,8 @@
   height: 400px;
   background: radial-gradient(
     ellipse at center,
-    rgba(247, 166, 15, 0.12) 0%,
-    rgba(247, 166, 15, 0.04) 45%,
+    rgba(49, 95, 232, 0.12) 0%,
+    rgba(49, 95, 232, 0.04) 45%,
     transparent 70%
   );
   pointer-events: none;
@@ -35,10 +35,10 @@
 .heroBadge {
   display: inline-block;
   padding: 0.25rem 0.85rem;
-  background: rgba(247, 166, 15, 0.12);
-  border: 1px solid rgba(247, 166, 15, 0.3);
+  background: rgba(49, 95, 232, 0.12);
+  border: 1px solid rgba(49, 95, 232, 0.3);
   border-radius: 999px;
-  color: #F7A60F;
+  color: #7C9DFF;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -78,22 +78,22 @@
 
 /* Primary CTA button — amber fill */
 .primaryButton {
-  background-color: #F7A60F !important;
-  border-color: #F7A60F !important;
-  color: #0B0B0E !important;
+  background-color: #315FE8 !important;
+  border-color: #315FE8 !important;
+  color: #FFFFFF !important;
   font-weight: 700;
   border-radius: 8px;
   padding: 0.7rem 2rem;
   transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-  box-shadow: 0 0 20px rgba(247, 166, 15, 0.25);
+  box-shadow: 0 0 20px rgba(49, 95, 232, 0.25);
 }
 
 .primaryButton:hover {
-  background-color: #FAB83C !important;
-  border-color: #FAB83C !important;
+  background-color: #5F82ED !important;
+  border-color: #5F82ED !important;
   transform: translateY(-1px);
-  box-shadow: 0 4px 24px rgba(247, 166, 15, 0.4);
-  color: #0B0B0E !important;
+  box-shadow: 0 4px 24px rgba(49, 95, 232, 0.4);
+  color: #FFFFFF !important;
   text-decoration: none;
 }
 
@@ -109,9 +109,9 @@
 }
 
 .secondaryButton:hover {
-  border-color: #F7A60F !important;
-  color: #F7A60F !important;
-  background-color: rgba(247, 166, 15, 0.06) !important;
+  border-color: #315FE8 !important;
+  color: #315FE8 !important;
+  background-color: rgba(49, 95, 232, 0.06) !important;
   text-decoration: none;
 }
 
@@ -147,8 +147,8 @@
 [data-theme='light'] .heroGlow {
   background: radial-gradient(
     ellipse at center,
-    rgba(247, 166, 15, 0.18) 0%,
-    rgba(247, 166, 15, 0.06) 45%,
+    rgba(49, 95, 232, 0.18) 0%,
+    rgba(49, 95, 232, 0.06) 45%,
     transparent 70%
   );
 }
@@ -162,8 +162,8 @@
 }
 
 [data-theme='light'] .heroBadge {
-  background: rgba(247, 166, 15, 0.15);
-  border-color: rgba(247, 166, 15, 0.5);
+  background: rgba(49, 95, 232, 0.15);
+  border-color: rgba(49, 95, 232, 0.5);
 }
 
 [data-theme='light'] .secondaryButton {

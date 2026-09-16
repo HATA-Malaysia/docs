@@ -1,8 +1,8 @@
 import styled from 'styled-components';
 
 const Button = styled.button`
-  background-color: #F7A60F;
-  color: #0B0B0E;
+  background-color: #315FE8;
+  color: #FFFFFF;
   padding: 4px 12px;
   border: none;
   border-radius: 6px;
@@ -12,7 +12,7 @@ const Button = styled.button`
   transition: background-color 0.15s ease;
 
   &:hover {
-    background-color: #FAB83C;
+    background-color: #5F82ED;
   }
 `;
 
