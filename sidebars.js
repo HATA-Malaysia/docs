@@ -20,13 +20,14 @@ const sidebars = {
   mySideBar: [
     // 'my/v5/intro',
     'my/v5/guide',
-    // #1: Hata Platform category (Get Announcement, Demo Trading Service, Get System Status)
+    // #1: Hata Platform category (Get Announcement, Get System Status, Self Match Prevention)
     {
       type: 'category',
       label: 'Hata Platform',
       items: [
         'my/v5/announcement',
         'my/v5/system-status',
+        'my/v5/smp',
       ]
     },
     {
@@ -204,7 +205,6 @@ const sidebars = {
       type: 'category',
       label: 'Institution',
       items: [
-        'my/v5/smp',
         'my/institutional/dmm-listing/spot',
         {
           type: 'category',
@@ -358,7 +358,7 @@ const sidebars = {
   globalSideBar: [
     // 'global/v5/intro',
     'global/v5/guide',
-    // #1: Hata Platform category (Get Announcement, Demo Trading Service, Get System Status)
+    // #1: Hata Platform category (Get Announcement, Demo Trading Service, Get System Status, Self Match Prevention)
     {
       type: 'category',
       label: 'Hata Platform',
@@ -366,6 +366,7 @@ const sidebars = {
         'global/v5/announcement',
         'global/v5/demo',
         'global/v5/system-status',
+        'global/v5/smp',
       ]
     },
     {
@@ -668,7 +669,6 @@ const sidebars = {
       type: 'category',
       label: 'Institution',
       items: [
-        'global/v5/smp',
         'global/institutional/dmm-listing/spot',
         {
           type: 'category',

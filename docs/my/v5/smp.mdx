@@ -58,24 +58,12 @@ pre-existing orders to avoid an unexpected execution.
   - case2: If UID1 did not join any other groups after being removed from SMP Trade Group A, and placed Order2, if Order2 meets Order1, the SMP will be triggered because UID1 did not have a group when it placed Order2, so SMP was triggered at the UID level (the same UID1).
 
 ## How to manage my UIDs & SMP Trade Group?
-You can contact your institutional business manager or email Hata via: institutional_services@hata.com
+You can contact your institutional business manager or email Hata via: institutional_services@hata.io
 
-## SMP across Hata Global vs. Hata compliant sites
+## SMP default behaviour
 
-- **Hata Global:** Institutional clients can choose whether to enable SMP.
-- **Hata compliant sites:** SMP is **enabled by default for all users**.
-  - **Note:** Most compliant sites currently support **spot trading only**.
+SMP is **enabled by default for all users**.
 
-**Rollout schedule**:<br/>
-
-The first site to go live will be **Hata Turkey**, followed by:
-- **Turkey:** 2026/01/27
-- **Kazakhstan:** 2026/02/24
-- **Georgia:** 2026/03/10
-- **Other compliant sites (in development):** SMP will be enabled **immediately upon launch**.
-
-**Site-specific SMP behavior** (effective 2026-08-04):
-
-| Site | Product | Behavior |
-|:-----|:--------|:---------|
-| Turkey (TUR), Kazakhstan (KAZ), Georgia (GEO) | Spot | If `smpType` is `None`, an invalid value, or not provided, it is automatically set to `CancelMaker`. |
+| Product | Behaviour |
+|:--------|:---------|
+| Spot | If `smpType` is `None`, an invalid value, or not provided, it is automatically set to `CancelMaker`. |
