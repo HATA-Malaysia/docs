@@ -26,12 +26,12 @@ function HomepageHeader() {
           <Link
             className={clsx('button button--lg', styles.primaryButton)}
             to="/my/v5/guide">
-            <Translate id="homepage.hero.cta.my">HATA Malaysia API</Translate>
+            <Translate id="homepage.hero.cta.my">Hata Malaysia API</Translate>
           </Link>
           <Link
             className={clsx('button button--lg', styles.secondaryButton)}
             to="/global/v5/guide">
-            <Translate id="homepage.hero.cta.global">HATA Global API</Translate>
+            <Translate id="homepage.hero.cta.global">Hata Global API</Translate>
           </Link>
         </div>
         <div className={styles.heroMeta}>

@@ -24,7 +24,6 @@ sidebar_position: 2
 |stopLoss |false |string |修改後的止損價格. 當傳"0"時, 表示取消當前訂單上設置的止損. 若不修改，請不要傳該字段<br/>|
 |[tpTriggerBy](../enum#triggerby) |false |string |止盈價格觸發類型. 若下單時未設置該值，則調用該接口修改止盈價格時，該字段**必傳**|
 |[slTriggerBy](../enum#triggerby) |false |string |止損價格觸發類型. 若下單時未設置該值，則調用該接口修改止損價格時，該字段**必傳**|
-|[triggerBy](../enum#triggerby) |false |string |觸發價格的觸發類型|
 |tpLimitPrice |false |string |觸發止盈後轉換為限價單的價格<br/>當且僅當原始訂單下單時創建的是部分止盈止損限價單, 本字段才有效<br/>|
 |slLimitPrice |false |string |觸發止損後轉換為限價單的價格<br/>當且僅當原始訂單下單時創建的是部分止盈止損限價單, 本字段才有效<br/>|
 

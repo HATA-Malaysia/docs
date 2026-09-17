@@ -115,7 +115,7 @@ const config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: require.resolve('./sidebars.js'),
-          // 双平台：my / global 两份文档，exclude 用 */ 覆盖两侧
+          // Two platforms (my / global): the leading */ makes each pattern match both trees.
           exclude: [
             '*/v5/lt/**',
             '*/v5/rfq/**',
@@ -186,13 +186,13 @@ const config = {
             type: 'doc',
             docId: 'my/v5/guide',
             position: 'left',
-            label: 'HATA Malaysia',
+            label: 'Hata Malaysia',
           },
           {
             type: 'doc',
             docId: 'global/v5/guide',
             position: 'left',
-            label: 'HATA Global',
+            label: 'Hata Global',
           },
           {
             type: 'dropdown',

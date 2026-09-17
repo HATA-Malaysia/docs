@@ -286,7 +286,7 @@ const sidebars = {
         },
       ]
     },
-    // #5: Spread Trading 已从 MY 侧移除（MY 仅现货）
+    // #5: Spread Trading removed from the MY side (MY is spot only).
     {
       type: 'category',
       label: 'WebSocket Stream',

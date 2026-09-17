@@ -1,11 +1,11 @@
 {
-  "item.label.HATA Malaysia": {
-    "message": "HATA 馬來西亞",
-    "description": "Navbar item with label HATA Malaysia"
+  "item.label.Hata Malaysia": {
+    "message": "Hata 馬來西亞",
+    "description": "Navbar item with label Hata Malaysia"
   },
-  "item.label.HATA Global": {
-    "message": "HATA 全球站",
-    "description": "Navbar item with label HATA Global"
+  "item.label.Hata Global": {
+    "message": "Hata 全球站",
+    "description": "Navbar item with label Hata Global"
   },
   "item.label.Extras": {
     "message": "其他",
