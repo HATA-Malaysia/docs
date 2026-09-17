@@ -1,19 +1,71 @@
 {
-  "homepage.hero.title": {
-    "message": "Hata API 文檔",
-    "description": "Homepage hero title"
+  "homepage.card.global.desc": {
+    "message": "基於 Hata 全球站的 REST 與 WebSocket 接口，用一套一致的接入方式進行開發。",
+    "description": "Global card desc"
   },
-  "homepage.hero.subtitle": {
-    "message": "使用 Hata 統一的 V5 API 建構強大的交易應用程式。透過單一整合即可存取現貨、衍生品與期權市場。",
-    "description": "Homepage hero subtitle"
+  "homepage.card.global.link": {
+    "message": "閱讀指南",
+    "description": "Global card link"
   },
-  "homepage.hero.cta.my": {
-    "message": "HATA 馬來西亞 API",
-    "description": "Primary CTA - Malaysia"
+  "homepage.card.global.tag.1": {
+    "message": "REST + WebSocket",
+    "description": "Hata Global card tag 1"
+  },
+  "homepage.card.global.tag.2": {
+    "message": "現貨 / 衍生品",
+    "description": "Hata Global card tag 2"
+  },
+  "homepage.card.global.tag.3": {
+    "message": "可用於生產",
+    "description": "Hata Global card tag 3"
+  },
+  "homepage.card.global.title": {
+    "message": "Hata 全球站 V5 接口",
+    "description": "Global card title"
+  },
+  "homepage.card.mechanics.desc": {
+    "message": "在將交易邏輯投入生產前，先了解訂單類型、保證金模式、結算規則及市場結構。",
+    "description": "Mechanics card description"
+  },
+  "homepage.card.mechanics.link": {
+    "message": "幫助中心",
+    "description": "Mechanics card link"
+  },
+  "homepage.card.mechanics.title": {
+    "message": "了解交易所機制",
+    "description": "Mechanics card title"
+  },
+  "homepage.card.my.desc": {
+    "message": "基於 Hata 馬來西亞的 REST 與 WebSocket 接口，用一套一致的接入方式進行開發。",
+    "description": "Malaysia card desc"
+  },
+  "homepage.card.my.link": {
+    "message": "閱讀指南",
+    "description": "Malaysia card link"
+  },
+  "homepage.card.my.tag.1": {
+    "message": "REST + WebSocket",
+    "description": "Hata Malaysia card tag 1"
+  },
+  "homepage.card.my.tag.2": {
+    "message": "現貨",
+    "description": "Hata Malaysia card tag 2"
+  },
+  "homepage.card.my.tag.3": {
+    "message": "可用於生產",
+    "description": "Hata Malaysia card tag 3"
+  },
+  "homepage.card.my.title": {
+    "message": "Hata 馬來西亞 V5 接口",
+    "description": "Malaysia card title"
   },
   "homepage.hero.cta.global": {
-    "message": "HATA 全球站 API",
+    "message": "Hata 全球站 API",
     "description": "Secondary CTA - Global"
+  },
+  "homepage.hero.cta.my": {
+    "message": "Hata 馬來西亞 API",
+    "description": "Primary CTA - Malaysia"
   },
   "homepage.hero.meta.1": {
     "message": "REST + WebSocket",
@@ -27,200 +79,24 @@
     "message": "實時數據",
     "description": "Homepage meta tag 3"
   },
-  "homepage.feature.unified.title": {
-    "message": "統一 V5 API",
-    "description": "Legacy feature title"
+  "homepage.hero.subtitle": {
+    "message": "使用 Hata 統一的 V5 API 建構強大的交易應用程式。透過單一整合即可存取現貨、衍生品與期權市場。",
+    "description": "Homepage hero subtitle"
   },
-  "homepage.feature.unified.desc": {
-    "message": "Hata V5 API 將現貨、衍生品和期權整合到一致的介面中，提供流暢且可靠的整合體驗。",
-    "description": "Legacy feature description"
+  "homepage.hero.title": {
+    "message": "Hata API 文檔",
+    "description": "Homepage hero title"
   },
-  "homepage.feature.unified.link": {
-    "message": "閱讀指南",
-    "description": "Legacy feature link"
-  },
-  "homepage.feature.mechanics.title": {
-    "message": "了解交易所機制",
-    "description": "Legacy feature title"
-  },
-  "homepage.feature.mechanics.desc": {
-    "message": "深入了解訂單類型、保證金模式、結算規則及市場微結構，全面發揮 API 的最大效益。",
-    "description": "Legacy feature description"
-  },
-  "homepage.feature.mechanics.link": {
-    "message": "幫助中心",
-    "description": "Legacy feature link"
-  },
-  "homepage.feature.data.title": {
-    "message": "歷史市場資料",
-    "description": "Legacy feature title"
-  },
-  "homepage.feature.data.desc": {
-    "message": "取得 CSV 格式的公開 OHLCV 與逐筆成交資料，快速回測策略並建立量化模型。",
-    "description": "Legacy feature description"
-  },
-  "homepage.feature.data.link": {
-    "message": "下載資料",
-    "description": "Legacy feature link"
+  "homepage.section.desc": {
+    "message": "從官方 V5 API 開始，選擇你要接入的平台：Hata 馬來西亞或 Hata 全球站。",
+    "description": "Homepage section description"
   },
   "homepage.section.eyebrow": {
     "message": "開發者工具",
     "description": "Homepage section eyebrow"
   },
   "homepage.section.title": {
-    "message": "選擇最適合你的 Hata 開發路徑",
+    "message": "選擇最適合你的 Hata 接入路徑",
     "description": "Homepage section title"
-  },
-  "homepage.section.desc": {
-    "message": "可以從官方 API 出發、串接 AI 工具，或直接選用符合你技術棧的 SDK。",
-    "description": "Homepage section description"
-  },
-  "homepage.card.mcp.title": {
-    "message": "MCP 工具",
-    "description": "MCP card title"
-  },
-  "homepage.card.mcp.eyebrow": {
-    "message": "即將推出",
-    "description": "MCP card eyebrow"
-  },
-  "homepage.card.mcp.desc": {
-    "message": "透過官方 MCP 伺服器將 AI Agent 直接連接至 Hata，用於交易流程、市場上下文以及更高效率的工具化整合。",
-    "description": "MCP card description"
-  },
-  "homepage.card.cli.title": {
-    "message": "CLI",
-    "description": "CLI card title"
-  },
-  "homepage.card.cli.desc": {
-    "message": "透過官方 CLI 直接在終端機中交易與管理 Hata 帳戶，適用於腳本化、自動化以及快速的命令列工作流。",
-    "description": "CLI card description"
-  },
-  "homepage.card.cli.link": {
-    "message": "查看文檔",
-    "description": "CLI card link"
-  },
-  "homepage.card.cli.tag.1": {
-    "message": "命令列",
-    "description": "CLI card tag 1"
-  },
-  "homepage.card.cli.tag.2": {
-    "message": "自動化",
-    "description": "CLI card tag 2"
-  },
-  "homepage.card.cli.tag.3": {
-    "message": "腳本化",
-    "description": "CLI card tag 3"
-  },
-  "homepage.card.mcp.link": {
-    "message": "查看文檔",
-    "description": "MCP card link"
-  },
-  "homepage.card.mcp.tag.1": {
-    "message": "AI Agents",
-    "description": "MCP card tag 1"
-  },
-  "homepage.card.mcp.tag.2": {
-    "message": "MCP",
-    "description": "MCP card tag 2"
-  },
-  "homepage.card.mcp.tag.3": {
-    "message": "工具接入",
-    "description": "MCP card tag 3"
-  },
-  "homepage.card.unified.tag.1": {
-    "message": "REST + WebSocket",
-    "description": "Unified card tag 1"
-  },
-  "homepage.card.unified.tag.2": {
-    "message": "現貨 / 衍生品",
-    "description": "Unified card tag 2"
-  },
-  "homepage.card.unified.tag.3": {
-    "message": "可用於生產",
-    "description": "Unified card tag 3"
-  },
-  "homepage.card.skills.title": {
-    "message": "Skills",
-    "description": "Skills card title"
-  },
-  "homepage.card.skills.desc": {
-    "message": "安裝 Hata 官方 skills，協助 AI 開發 agent 更快理解接口模式、常見流程與交易所特有工作流。",
-    "description": "Skills card description"
-  },
-  "homepage.card.skills.link": {
-    "message": "查看 Skills",
-    "description": "Skills card link"
-  },
-  "homepage.card.skills.tag.1": {
-    "message": "Agent-ready",
-    "description": "Skills card tag 1"
-  },
-  "homepage.card.skills.tag.2": {
-    "message": "流程模板",
-    "description": "Skills card tag 2"
-  },
-  "homepage.card.skills.tag.3": {
-    "message": "快速上手",
-    "description": "Skills card tag 3"
-  },
-  "homepage.card.sdks.title": {
-    "message": "SDKs",
-    "description": "SDKs card title"
-  },
-  "homepage.card.sdks.desc": {
-    "message": "使用官方 SDK（支持 Python、TypeScript、Java、Go 和 .NET），享受型別安全的客戶端與語言原生整合，快速開始開發。",
-    "description": "SDKs card description"
-  },
-  "homepage.card.sdks.link": {
-    "message": "API 快速入門",
-    "description": "SDKs card link"
-  },
-  "homepage.card.mechanics.title": {
-    "message": "了解交易所機制",
-    "description": "Mechanics card title"
-  },
-  "homepage.card.mechanics.desc": {
-    "message": "在將交易邏輯投入生產前，先了解訂單類型、保證金模式、結算規則及市場結構。",
-    "description": "Mechanics card description"
-  },
-  "homepage.card.mechanics.link": {
-    "message": "幫助中心",
-    "description": "Mechanics card link"
-  },
-  "homepage.card.data.title": {
-    "message": "歷史市場數據",
-    "description": "Data card title"
-  },
-  "homepage.card.data.desc": {
-    "message": "下載 CSV 格式的公開 OHLCV 與成交歷史數據，用於回測、研究及量化模型開發。",
-    "description": "Data card description"
-  },
-  "homepage.card.data.link": {
-    "message": "下載資料",
-    "description": "Data card link"
-  },
-  "homepage.card.my.title": {
-    "message": "HATA 馬來西亞 V5 接口",
-    "description": "Malaysia card title"
-  },
-  "homepage.card.my.desc": {
-    "message": "基於 HATA 馬來西亞的 REST 與 WebSocket 接口，用一套一致的接入方式進行開發。",
-    "description": "Malaysia card desc"
-  },
-  "homepage.card.my.link": {
-    "message": "閱讀指南",
-    "description": "Malaysia card link"
-  },
-  "homepage.card.global.title": {
-    "message": "HATA 全球站 V5 接口",
-    "description": "Global card title"
-  },
-  "homepage.card.global.desc": {
-    "message": "基於 HATA 全球站的 REST 與 WebSocket 接口，用一套一致的接入方式進行開發。",
-    "description": "Global card desc"
-  },
-  "homepage.card.global.link": {
-    "message": "閱讀指南",
-    "description": "Global card link"
   }
 }

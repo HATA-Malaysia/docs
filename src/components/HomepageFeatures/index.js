@@ -6,35 +6,35 @@ import styles from './styles.module.css';
 
 const primaryCards = [
   {
-    title: <Translate id="homepage.card.my.title">HATA Malaysia V5 APIs</Translate>,
+    title: <Translate id="homepage.card.my.title">Hata Malaysia V5 APIs</Translate>,
     description: (
       <Translate id="homepage.card.my.desc">
-        Build on HATA Malaysia&apos;s REST and WebSocket APIs with one consistent integration surface.
+        Build on Hata Malaysia&apos;s REST and WebSocket APIs with one consistent integration surface.
       </Translate>
     ),
     link: '/my/v5/guide',
     linkLabel: <Translate id="homepage.card.my.link">Read the guide</Translate>,
     internal: true,
     tags: [
-      <Translate id="homepage.card.unified.tag.1">REST + WebSocket</Translate>,
-      <Translate id="homepage.card.unified.tag.2">Unified API</Translate>,
-      <Translate id="homepage.card.unified.tag.3">Production-ready</Translate>,
+      <Translate id="homepage.card.my.tag.1">REST + WebSocket</Translate>,
+      <Translate id="homepage.card.my.tag.2">Spot Trading</Translate>,
+      <Translate id="homepage.card.my.tag.3">Production-ready</Translate>,
     ],
   },
   {
-    title: <Translate id="homepage.card.global.title">HATA Global V5 APIs</Translate>,
+    title: <Translate id="homepage.card.global.title">Hata Global V5 APIs</Translate>,
     description: (
       <Translate id="homepage.card.global.desc">
-        Build on HATA Global&apos;s REST and WebSocket APIs with one consistent integration surface.
+        Build on Hata Global&apos;s REST and WebSocket APIs with one consistent integration surface.
       </Translate>
     ),
     link: '/global/v5/guide',
     linkLabel: <Translate id="homepage.card.global.link">Read the guide</Translate>,
     internal: true,
     tags: [
-      <Translate id="homepage.card.unified.tag.1">REST + WebSocket</Translate>,
-      <Translate id="homepage.card.unified.tag.2">Unified API</Translate>,
-      <Translate id="homepage.card.unified.tag.3">Production-ready</Translate>,
+      <Translate id="homepage.card.global.tag.1">REST + WebSocket</Translate>,
+      <Translate id="homepage.card.global.tag.2">Spot / Derivatives</Translate>,
+      <Translate id="homepage.card.global.tag.3">Production-ready</Translate>,
     ],
   },
 ];
@@ -111,11 +111,11 @@ export default function HomepageFeatures() {
             <Translate id="homepage.section.eyebrow">Developer Toolkit</Translate>
           </div>
           <h2 className={styles.sectionTitle}>
-            <Translate id="homepage.section.title">Build faster with Hata APIs</Translate>
+            <Translate id="homepage.section.title">Choose your Hata integration path</Translate>
           </h2>
           <p className={styles.sectionDescription}>
             <Translate id="homepage.section.desc">
-              Start with the official API, plug in agent tooling, or pick an SDK that matches your stack.
+              Start with the official V5 API on the platform you integrate with — Hata Malaysia or Hata Global.
             </Translate>
           </p>
         </div>
