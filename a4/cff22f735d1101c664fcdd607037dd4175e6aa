@@ -1,0 +1,500 @@
+docs/my/v5/order/order-list.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 23,127
+docs/my/v5/affiliate/affiliate-user-list.mdx
+  s_8fefb449ca7549::t_5ca4b16f6294fb 109,114,119,144,149,154
+  s_8fefb449ca7549::t_a05841ac7127ff 38-48
+docs/my/v5/bot/spot-grid/close.mdx
+  s_8fefb449ca7549::t_ec3a9ccb67cbbe 15,29,51-52
+docs/my/v5/sbe/market/bbo.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 28,33,50,75,120,210,456
+docs/my/v5/sbe/market/level-50.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 36,63,162,452
+docs/my/v5/finance/earn/easy-onchain/position.mdx
+  s_8fefb449ca7549::t_0ec422845b4123 21,53
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/institutional/dmm-listing/spot.mdx
+  s_8fefb449ca7549::t_6ff74cb06486b9 92,164
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/strategy/strategy-list.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 15,112-113
+docs/my/v5/websocket/public/orderbook.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 22,45,77,81,116,120
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/bot/dca/create.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 40,43,70
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/fiat-convert/query-trade-history.mdx
+  s_8fefb449ca7549::t_cb3b106440a663 64,66,75
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/websocket/public/trade.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 45,51
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/websocket/wss-authentication.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 125,137-139
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/finance/earn/easy-onchain/yield-history.mdx
+  s_8fefb449ca7549::t_e0a7863366e358 18,36,46,75
+docs/my/v5/websocket/wss-authentication.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 127,139-141
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/websocket/public/full-ob.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 22,64,68,142
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/coin-info.mdx
+  s_8fefb449ca7549::t_65c41b3da517db 35
+docs/my/v5/websocket/public/orderbook-rpi.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 15,46,70,74
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/finance/earn/easy-onchain/create-order.mdx
+  s_8fefb449ca7549::t_78f94d09429cd8 20
+  s_8fefb449ca7549::t_e0a7863366e358 52
+docs/my/v5/asset/balance/delay-amount.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 50,74,79
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/websocket/private/execution.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 77,100
+docs/my/v5/account/repay-liability.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 89
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/market/full-ob.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 25,48,80
+docs/my/v5/order/batch-cancel.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 23,66,70,94,100
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/websocket/private/fast-execution.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 58
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/order/amend-order.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 59
+sidebars.js
+  s_8fefb449ca7549::t_0ec422845b4123 277
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/order/batch-cancel.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 66,70,94,100
+docs/my/v5/market/tickers.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 17,80,102
+  s_8fefb449ca7549::t_1ceccab057bfb8 67,114
+docs/global/v5/asset/balance/asset-overview.mdx
+  s_8fefb449ca7549::t_8efddd4e1505d2 31,72,76,82-83,86-90,95
+  s_8fefb449ca7549::t_050145fd58118e 79
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/order/execution.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 98
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/deposit/submit-info.mdx
+  s_8fefb449ca7549::t_ce8ef7765bc1da 10,21,45
+docs/my/v5/asset/transfer/unitransfer-list.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 85
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/websocket/private/wallet.mdx
+  s_8fefb449ca7549::t_bebdf96851435b 24-26,29-30,36,66,72
+  s_8fefb449ca7549::t_41254b8ce6691e 28
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/asset/balance/account-coin-balance.mdx
+  s_8fefb449ca7549::t_eaa470b41e8809 50,81
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/finance/earn/easy-onchain/order-history.mdx
+  s_8fefb449ca7549::t_78f94d09429cd8 16
+  s_8fefb449ca7549::t_e0a7863366e358 48,78
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/finance/earn/easy-onchain/hourly-yield.mdx
+  s_8fefb449ca7549::t_e0a7863366e358 16,43,72
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/websocket/trade/guideline.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 97,184,193,202,226,233,240
+docs/my/v5/order/execution.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 23,99
+docs/my/v5/asset/fiat-convert/query-trade.mdx
+  s_8fefb449ca7549::t_cb3b106440a663 65,67
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/bot/spot-grid/validate-input.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 29,102
+docs/my/v5/asset/transfer/unitransfer.mdx
+  s_8fefb449ca7549::t_65c41b3da517db 58
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/balance/asset-overview.mdx
+  s_8fefb449ca7549::t_ce8ef7765bc1da 16,31,70,74-75,77,80-82,84-88,93
+docs/my/v5/user/modify-sub-apikey.mdx
+  s_8fefb449ca7549::t_af7a504beb615d 73,104
+docs/my/v5/asset/exchange.mdx
+  s_8fefb449ca7549::t_65c41b3da517db 20
+docs/my/v5/order/amend-order.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 17,59
+docs/global/v5/bot/spot-grid/close.mdx
+  s_8fefb449ca7549::t_ec3a9ccb67cbbe 51-52
+docs/my/v5/market/rpi-orderbook.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 24,52,85
+docs/my/v5/order/create-order.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 52,57,102,105,108,111,114,117
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/asset/withdraw/questionnaire.mdx
+  s_8fefb449ca7549::t_247ae1d6c3b094 8,10-11,14-17,19-29,40-41,45-51,69-74,79,81-84,88-89,94-101,105-106,110,112-117,121-122,127-130
+  s_8fefb449ca7549::t_7f14ddf8d007dc 18,30-39,42-44,52-68
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/deposit/deposit-record.mdx
+  s_8fefb449ca7549::t_dbcb84a2225a6e 58,81
+docs/my/v5/finance/earn/easy-onchain/yield-history.mdx
+  s_8fefb449ca7549::t_797456df35c684 34,37
+  s_8fefb449ca7549::t_0ec422845b4123 18,47,78
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/rate-limit/rate-limit.mdx
+  s_8fefb449ca7549::t_4e7f72a04e9a50 209
+docs/my/v5/asset/balance/asset-overview.mdx
+  s_8fefb449ca7549::t_8efddd4e1505d2 16,31,72,76-77,79,82-84,86-90,95
+docs/global/v5/market/instrument.mdx
+  s_8fefb449ca7549::t_20d1051bd8a5ed 31
+docs/my/v5/websocket/public/order-price-limit.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 36,50,52
+docs/my/v5/guide.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 87,90,126
+docs/my/v5/asset/total-members-assets.mdx
+  s_8fefb449ca7549::t_65c41b3da517db 15,28,32
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/market/kline.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 35,46,64,99
+docs/my/v5/asset/withdraw/questionnaire.mdx
+  s_8fefb449ca7549::t_0c2b0be12027a7 10,13-67,69,71,73,78,80-83,87-88,93-100,104-105,109,111-116,120-121,126-129
+  s_8fefb449ca7549::t_c172852f42a21a 7
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/websocket/public/ticker.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 77,82
+docs/my/v5/account/unified-trans-amnt.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 23
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/websocket/public/order-price-limit.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 35,48,50
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/account/transaction-log.mdx
+  s_8fefb449ca7549::t_eaa470b41e8809 109,132,155
+docs/global/v5/user/modify-sub-apikey.mdx
+  s_8fefb449ca7549::t_af7a504beb615d 83,118
+docs/my/v5/websocket/private/fast-execution.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 55
+docs/my/v5/market/full-ob.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 25,48,79
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/finance/earn/easy-onchain/apr-history.mdx
+  s_8fefb449ca7549::t_e0a7863366e358 20
+docs/my/v5/market/kline.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 17,35,46,64
+docs/global/v5/asset/convert-small-balance/small-balanc-coins.mdx
+  s_8fefb449ca7549::t_f0e3f237b4a4e1 5
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/convert/guideline.mdx
+  s_8fefb449ca7549::t_65c41b3da517db 54
+docs/my/v5/account/wallet-balance.mdx
+  s_8fefb449ca7549::t_c2bbd307cafb1a 20,27-29,31-33,81,86
+  s_8fefb449ca7549::t_4e38e30b7a53af 39
+docs/my/v5/account/transaction-log.mdx
+  s_8fefb449ca7549::t_81adc6eed39621 107
+  s_8fefb449ca7549::t_a05841ac7127ff 42,65,89-90,104,111-112,126
+  s_8fefb449ca7549::t_317a53493baf76 129
+docs/my/v5/websocket/private/strategy.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 81-82
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/order/cancel-all.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 53
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/convert/convert-coin-list.mdx
+  s_8fefb449ca7549::t_65c41b3da517db 29
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/websocket/public/orderbook.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 22,32,63,67,102,106,187
+docs/my/v5/user/rm-subuid.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 6
+docs/my/v5/bot/spot-grid/validate-input.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 29,102
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/user/modify-sub-apikey.mdx
+  s_8fefb449ca7549::t_34ab5c95aedec7 82,117
+docs/my/v5/asset/fiat-convert/quote-apply.mdx
+  s_8fefb449ca7549::t_cb3b106440a663 52,75
+docs/my/v5/asset/transfer/transferable-coin.mdx
+  s_8fefb449ca7549::t_65c41b3da517db 32
+docs/my/v5/sbe/market/public-trade.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 36,58,94,286
+docs/global/v5/asset/balance/account-coin-balance.mdx
+  s_8fefb449ca7549::t_0025727a64ad60 50,80
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/order/open-order.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 95,122
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/strategy/order-list.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 16,92,104,116,128
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/affiliate/affiliate-info.mdx
+  s_8fefb449ca7549::t_eaa470b41e8809 23,31-39,43-44,100,105-106
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/withdraw/withdraw-record.mdx
+  s_8fefb449ca7549::t_dbcb84a2225a6e 56,79,97
+docs/my/v5/finance/earn/easy-onchain/create-order.mdx
+  s_8fefb449ca7549::t_0ec422845b4123 22,54
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/exchange.mdx
+  s_8fefb449ca7549::t_65c41b3da517db 18
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/fiat-convert/reference-price.mdx
+  s_8fefb449ca7549::t_cb3b106440a663 13,20-21,36,55-57,101
+docs/global/v5/asset/withdraw/questionnaire.mdx
+  s_8fefb449ca7549::t_0c2b0be12027a7 10,13-67,69,71,73,78,80-83,87-88,93-100,104-105,109,111-116,120-121,126-129
+  s_8fefb449ca7549::t_263fb5e4ee0cf9 7
+docs/my/v5/websocket/public/trade.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 46,52
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/transfer/transferable-coin.mdx
+  s_8fefb449ca7549::t_65c41b3da517db 30
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/bot/spot-grid/create.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 15,38,74
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/account/pay-info.mdx
+  s_8fefb449ca7549::t_ed2a6dbcc5cb0a 7
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/asset/deposit/submit-info.mdx
+  s_8fefb449ca7549::t_ce8ef7765bc1da 10,21,45
+docs/my/v5/websocket/trade/guideline.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 98,185,194,203,227,234,241
+docs/my/v5/order/cancel-all.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 20,54
+docs/global/v5/account/set-mmp.mdx
+  s_8fefb449ca7549::t_eef68a04828d6f 33
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/convert-small-balance/small-balanc-coins.mdx
+  s_8fefb449ca7549::t_df4741a2329e07 5,7,30,35,76,82
+docs/my/v5/account/fee-rate.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 15,35,57
+docs/my/v5/asset/fiat-convert/balance-query.mdx
+  s_8fefb449ca7549::t_cb3b106440a663 13,52
+docs/my/v5/websocket/private/execution.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 72,77,101
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/deposit/sub-deposit-addr.mdx
+  s_8fefb449ca7549::t_dbcb84a2225a6e 42,63
+docs/my/v5/finance/earn/easy-onchain/apr-history.mdx
+  s_8fefb449ca7549::t_0ec422845b4123 20
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/order/order-list.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 125
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/account/wallet-balance.mdx
+  s_8fefb449ca7549::t_41254b8ce6691e 19,30
+  s_8fefb449ca7549::t_bebdf96851435b 26-28,31-32,38,79,84
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/guide.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 77,83,115
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/market/rpi-orderbook.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 23,51,83
+docs/my/v5/asset/balance/account-coin-balance.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 76
+  s_8fefb449ca7549::t_0025727a64ad60 50,80
+docs/my/v5/bot/dca/create.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 40,43,70
+docs/my/v5/asset/fiat-convert/reference-price.mdx
+  s_8fefb449ca7549::t_cb3b106440a663 13,20-21,36,57-59
+docs/my/v5/account/instrument.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 25,126,146,148
+docs/my/v5/asset/deposit/internal-deposit-record.mdx
+  s_8fefb449ca7549::t_9b5640745a54a5 81
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/withdraw/questionnaire.mdx
+  s_8fefb449ca7549::t_7f14ddf8d007dc 18,30-39,42-44,52-68
+  s_8fefb449ca7549::t_247ae1d6c3b094 8,10-11,14-17,19-29,40-41,45-51,69-74,79,81-84,88-89,94-101,105-106,110,112-117,121-122,127-130
+docs/my/v5/asset/convert/convert-coin-list.mdx
+  s_8fefb449ca7549::t_65c41b3da517db 29
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/account/transaction-log.mdx
+  s_8fefb449ca7549::t_eaa470b41e8809 107,129
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/deposit/set-deposit-acct.mdx
+  s_8fefb449ca7549::t_65c41b3da517db 19,44
+docs/global/v5/asset/deposit/internal-deposit-record.mdx
+  s_8fefb449ca7549::t_9b5640745a54a5 81
+docs/my/v5/account/trade-info-for-analysis.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 15,51,90
+docs/my/v5/bot/dca/close.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 15,28
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/user/modify-sub-apikey.mdx
+  s_8fefb449ca7549::t_34ab5c95aedec7 72,103
+docs/my/v5/affiliate/affiliate-sub-list.mdx
+  s_8fefb449ca7549::t_5ca4b16f6294fb 35-36,93,95
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/user/create-subuid-apikey.mdx
+  s_8fefb449ca7549::t_34ab5c95aedec7 107
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/bot/dca/close.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 15,28
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/market/tickers.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 83,105
+  s_8fefb449ca7549::t_379b488b9f9432 70,117
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/order/batch-amend.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 73,79,105,111
+docs/my/v5/asset/transfer/inter-transfer-list.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 52,76
+docs/my/v5/asset/coin-info.mdx
+  s_8fefb449ca7549::t_65c41b3da517db 35
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/strategy/create-strategy.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 69,116,154,217-218
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/websocket/private/strategy.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 81-82
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/user/create-subuid-apikey.mdx
+  s_8fefb449ca7549::t_34ab5c95aedec7 96
+docs/my/v5/asset/convert-small-balance/small-balanc-coins.mdx
+  s_8fefb449ca7549::t_df4741a2329e07 5,7,30,35,84
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/market/recent-trade.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 46,68
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/sbe/market/bbo.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 29,34,51,76,119,205
+docs/my/v5/order/batch-amend.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 20,73,79,105,111
+docs/global/v5/account/transaction-log.mdx
+  s_8fefb449ca7549::t_317a53493baf76 155
+  s_8fefb449ca7549::t_81adc6eed39621 109,132
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/deposit/sub-deposit-record.mdx
+  s_8fefb449ca7549::t_dbcb84a2225a6e 60
+docs/my/v5/asset/balance/all-balance.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 20,43,68
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/withdraw/withdraw-address.mdx
+  s_8fefb449ca7549::t_dbcb84a2225a6e 68
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/convert-small-balance/request-quote.mdx
+  s_8fefb449ca7549::t_df4741a2329e07 22,35,74,99,103,118,122,134
+docs/my/v5/strategy/strategy-list.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 16,113-114
+docs/my/v5/asset/fiat-convert/query-trade-history.mdx
+  s_8fefb449ca7549::t_cb3b106440a663 68,70
+docs/my/v5/rate-limit/rate-limit.mdx
+  s_8fefb449ca7549::t_4e7f72a04e9a50 124,157
+docs/my/v5/finance/earn/easy-onchain/hourly-yield.mdx
+  s_8fefb449ca7549::t_0ec422845b4123 16,44,75
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/affiliate/affiliate-user-list.mdx
+  s_8fefb449ca7549::t_eaa470b41e8809 38-48,109,114,119,144,149,154
+docs/my/v5/websocket/public/full-ob.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 22,64,68,145
+docs/my/v5/market/order-price-limit.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 16,32,68
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/order/cancel-order.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 53
+docs/my/v5/finance/earn/easy-onchain/order-history.mdx
+  s_8fefb449ca7549::t_0ec422845b4123 16,80
+docs/my/v5/account/set-collateral.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 60
+docs/my/v5/strategy/create-strategy.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 69,116,154,217-218
+docs/my/v5/account/batch-set-collateral.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 97
+docs/my/v5/asset/fiat-convert/query-coin-list.mdx
+  s_8fefb449ca7549::t_cb3b106440a663 68-71
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/total-members-assets.mdx
+  s_8fefb449ca7549::t_65c41b3da517db 15,28,32
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/bot/spot-grid/get-detail.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 38,40,104,106
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/affiliate/affiliate-info.mdx
+  s_8fefb449ca7549::t_eaa470b41e8809 110
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/fiat-convert/query-coin-list.mdx
+  s_8fefb449ca7549::t_cb3b106440a663 64-67,98
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/asset/balance/asset-overview.mdx
+  s_8fefb449ca7549::t_ce8ef7765bc1da 31,77,81,84,87-88,91-95,100
+docs/my/v5/user/modify-master-apikey.mdx
+  s_8fefb449ca7549::t_af7a504beb615d 113
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/rate-limit/rate-limit.mdx
+  s_8fefb449ca7549::t_4e7f72a04e9a50 122,155
+docs/my/v5/asset/convert-small-balance/request-quote.mdx
+  s_8fefb449ca7549::t_df4741a2329e07 22,35,74,107,111,126,130,142
+docs/my/v5/asset/withdraw/withdraw.mdx
+  s_8fefb449ca7549::t_6ffda497ef3c05 43-71
+  s_8fefb449ca7549::t_a24ad8b762955c 39
+  s_8fefb449ca7549::t_ee25d4be9792d0 42,93,99-100
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/finance/earn/easy-onchain/product-info.mdx
+  s_8fefb449ca7549::t_78f94d09429cd8 18
+  s_8fefb449ca7549::t_e0a7863366e358 25,57,82
+docs/my/institutional/dmm-listing/spot.mdx
+  s_8fefb449ca7549::t_6ff74cb06486b9 89,160
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/faq.mdx
+  s_8fefb449ca7549::t_ed2a6dbcc5cb0a 36
+docs/my/v5/market/orderbook.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 24,51,69
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/fiat-convert/query-trade.mdx
+  s_8fefb449ca7549::t_cb3b106440a663 62,64,72
+docs/my/v5/order/batch-place.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 30,35,89,99,130,137
+docs/my/v5/finance/earn/easy-onchain/product-info.mdx
+  s_8fefb449ca7549::t_0ec422845b4123 18,25,57,82
+docs/my/v5/market/recent-trade.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 19,46,68
+docs/global/v5/account/repay-liability.mdx
+  s_8fefb449ca7549::t_3bb7f5c0f1b0ab 72
+docs/global/v5/asset/withdraw/withdraw.mdx
+  s_8fefb449ca7549::t_6ffda497ef3c05 43-71
+  s_8fefb449ca7549::t_9ff7b6252710eb 42,99-100
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/finance/earn/easy-onchain/coupons.mdx
+  s_8fefb449ca7549::t_eaa470b41e8809 11,24,43,102
+docs/my/v5/strategy/order-list.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 16,92,104,116,128
+docs/my/v5/bot/spot-grid/get-detail.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 38,40,104,106
+docs/my/v5/websocket/public/kline.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 23,52
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/bot/spot-grid/close.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 15,29
+  s_8fefb449ca7549::t_fa81c0f817e8df 51-52
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/sbe/market/public-trade.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 36,58,94,286
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/balance/account-coin-balance.mdx
+  s_8fefb449ca7549::t_eaa470b41e8809 50,77,81
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/convert-small-balance/exchange-history.mdx
+  s_8fefb449ca7549::t_df4741a2329e07 101,107,109,121,123,136
+docs/my/v5/market/instrument.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 27,124,147,149
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/transfer/unitransfer.mdx
+  s_8fefb449ca7549::t_65c41b3da517db 59
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/websocket/public/kline.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 23,52
+docs/my/v5/bot/spot-grid/create.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 15,38,74
+docs/my/v5/order/cancel-order.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 20,54
+docs/global/v5/user/modify-master-apikey.mdx
+  s_8fefb449ca7549::t_af7a504beb615d 143
+docs/my/v5/order/open-order.mdx
+  s_8fefb449ca7549::t_fcb62c91e52def 27,96,123
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/fiat-convert/balance-query.mdx
+  s_8fefb449ca7549::t_cb3b106440a663 13,50,57
+docs/global/v5/affiliate/affiliate-info.mdx
+  s_8fefb449ca7549::t_5ca4b16f6294fb 110
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/order/create-order.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 54,99,102,105
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/withdraw/withdraw.mdx
+  s_8fefb449ca7549::t_39ee4081f9d3a8 37,40-69,91,97-98
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/market/orderbook.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 50,68
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/asset/withdraw/withdraw.mdx
+  s_8fefb449ca7549::t_39ee4081f9d3a8 40-69,97-98
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/sbe/market/level-50.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 37,64,166,456
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/order/batch-place.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 34,87,97,128,135
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/finance/earn/easy-onchain/position.mdx
+  s_8fefb449ca7549::t_e0a7863366e358 20,52
+docs/my/v5/asset/convert-small-balance/exchange-history.mdx
+  s_8fefb449ca7549::t_df4741a2329e07 101,107,109,121,123,136
+docs/my/v5/websocket/private/wallet.mdx
+  s_8fefb449ca7549::t_c2bbd307cafb1a 25-27,29-31,67,73
+  s_8fefb449ca7549::t_51b87870d4feb4 37
+docs/my/v5/websocket/public/ticker.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 78,83
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/account/repay-liability.mdx
+  s_8fefb449ca7549::t_ed2a6dbcc5cb0a 78
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/websocket/public/orderbook-rpi.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 15,46,69,73
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/deposit/master-deposit-addr.mdx
+  s_8fefb449ca7549::t_dbcb84a2225a6e 41,62
+docs/my/v5/asset/deposit/set-deposit-acct.mdx
+  s_8fefb449ca7549::t_65c41b3da517db 19,44
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/fiat-convert/quote-apply.mdx
+  s_8fefb449ca7549::t_cb3b106440a663 52,73,82
+docs/global/v5/account/pay-info.mdx
+  s_8fefb449ca7549::t_3bb7f5c0f1b0ab 7
+docs/my/v5/affiliate/affiliate-info.mdx
+  s_8fefb449ca7549::t_a05841ac7127ff 23,31-39,43-44
+  s_8fefb449ca7549::t_5ca4b16f6294fb 100,105-106
+docs/global/v5/rate-limit/rate-limit.mdx
+  s_8fefb449ca7549::t_4e7f72a04e9a50 211
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/market/instrument.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 124,147,149
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/market/order-price-limit.mdx
+  s_8fefb449ca7549::t_9e7bd374f44d58 32,68,76
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/affiliate/affiliate-sub-list.mdx
+  s_8fefb449ca7549::t_eaa470b41e8809 35-36,93,95
+docs/global/faq.mdx
+  s_8fefb449ca7549::t_466a217d66b158 29-30
+docs/global/v5/asset/deposit/submit-info.mdx
+  s_8fefb449ca7549::t_8db63068a2f3cf 10,21,43-45,62
+docs/global/v5/finance/earn/easy-onchain/coupons.mdx
+  s_8fefb449ca7549::t_b264701feb8ed9 11,24,43,102
+docs/my/v5/account/set-mmp.mdx
+  s_8fefb449ca7549::t_938530070b1d42 1-49
+docs/my/v5/asset/deposit/deposit-record.mdx
+  s_8fefb449ca7549::t_4b88d03a707e56 60,83
+docs/my/v5/asset/deposit/master-deposit-addr.mdx
+  s_8fefb449ca7549::t_727013f08046a4 39,60
+docs/my/v5/asset/deposit/sub-deposit-addr.mdx
+  s_8fefb449ca7549::t_f5d6bcf5fad64b 45,66
+docs/my/v5/asset/deposit/sub-deposit-record.mdx
+  s_8fefb449ca7549::t_ca105530950220 60
+docs/my/v5/asset/deposit/submit-info.mdx
+  s_8fefb449ca7549::t_6e2bacfed10698 10,21,43-45,62
+docs/my/v5/asset/withdraw/withdraw-address.mdx
+  s_8fefb449ca7549::t_78b4f831de565a 70
+docs/my/v5/asset/withdraw/withdraw-record.mdx
+  s_8fefb449ca7549::t_c1c4a6c58a4a6b 59,82,100
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/account/set-mmp.mdx
+  s_8fefb449ca7549::t_f4bfccfd20d72f 31
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/asset/deposit/internal-deposit-record.mdx
+  s_8fefb449ca7549::t_9bb6fc9e98b1f5 81
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/bot/spot-grid/close.mdx
+  s_8fefb449ca7549::t_a1fa339076bf78 51-52
+i18n/zh-TW/docusaurus-plugin-content-docs/current/global/v5/market/instrument.mdx
+  s_8fefb449ca7549::t_2d8aec5d031551 452
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/account/set-mmp.mdx
+  s_8fefb449ca7549::t_012a07bec2c0ad 1-49
+i18n/zh-TW/docusaurus-plugin-content-docs/current/my/v5/asset/deposit/internal-deposit-record.mdx
+  s_8fefb449ca7549::t_67b54e0516029e 81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2-bit.2+419f699",
+  "base_commit_sha": "a4cff22f735d1101c664fcdd607037dd4175e6aa",
+  "prompts": {},
+  "sessions": {
+    "s_8fefb449ca7549": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1117d-1c21-7062-91f5-e4ac8594b2fa",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "jarrett.wong <jarrett.wong@bybit.com>"
+    }
+  }
+}
