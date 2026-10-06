@@ -42,7 +42,6 @@ Query all api keys information of a sub UID.
 |>> Earn |array |Permission of earn product `Earn` |
 |>> Affiliate |array |Not applicable to sub account, always `[]` |
 |>> BlockTrade |array |Not applicable to subaccount, always `[]`|
-|>> NFT |array |**Deprecated**, always `[]`|
 |>> CopyTrading |array |**Deprecated**, always `[]`|
 |> secret |string |Always `"******"` |
 |> readOnly |boolean |`true`, `false`|
@@ -116,7 +115,6 @@ Content-Type: application/json
                     "Exchange": [
                         "ExchangeHistory"
                     ],
-                    "NFT": [],
                     "Affiliate": [],
                     "Earn": []
                 },

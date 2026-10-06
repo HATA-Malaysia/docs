@@ -12,7 +12,7 @@ The bot must be in a closeable state (`NEW` or `RUNNING`). Bots already in `CANC
 
 - **Settlement mode (`close_mode`):**<br/>
 `2`: Base token mode — convert all holdings to base token<br/>
-`3`: Quote token mode — convert all holdings to quote token (e.g. USDT)<br/>
+`3`: Quote token mode — convert all holdings to quote token (e.g. MYR)<br/>
 `4`: Base + Quote mode — return assets as-is without conversion
 
 - **Rate limit:**<br/>
@@ -26,7 +26,7 @@ The bot must be in a closeable state (`NEW` or `RUNNING`). Bots already in `CANC
 | Parameter | Required | Type | Comments |
 |:----------|:---------|:-----|---------|
 |grid_id |**true** |string |Grid bot ID to close, obtained from [Create Spot Grid Bot](./create) response|
-|close_mode |**true** |string |Asset settlement mode: `2` Base token, `3` Quote token (e.g. USDT), `4` Base + Quote token|
+|close_mode |**true** |string |Asset settlement mode: `2` Base token, `3` Quote token (e.g. MYR), `4` Base + Quote token|
 
 ### Response Parameters
 | Parameter | Type | Comments |
@@ -48,7 +48,8 @@ X-BAPI-RECV-WINDOW: 5000
 Content-Type: application/json
 
 {
-    "bot_id": "612340768081708828"
+    "grid_id": "612340768081708828",
+    "close_mode": "3"
 }
 ```
 

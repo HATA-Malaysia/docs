@@ -33,7 +33,7 @@ sidebar_position: 1
 **Subscribe request**
 
 ```json
-{"op": "subscribe", "args": ["ob.50.sbe.BTCUSDT"]}
+{"op": "subscribe", "args": ["ob.50.sbe.BTCMYR"]}
 ```
 
 **Subscription confirmation**
@@ -60,7 +60,7 @@ sidebar_position: 1
 | pkgType      | 7  | uint8 (`pkgTypeEnum`)    | integer       | Package type (0 = snapshot, 1 = delta).                                                |
 | asks         | 40 | group(`groupSize16Encoding`) | —         | Sell side updates (up to 50 levels).                                                   |
 | bids         | 41 | group(`groupSize16Encoding`) | —         | Buy side updates (up to 50 levels).                                                    |
-| symbol       | 55 | varString8               | UTF-8         | 1-byte length + bytes, e.g., `0x07 "BTCUSDT"`.                                         |
+| symbol       | 55 | varString8               | UTF-8         | 1-byte length + bytes, e.g., `0x07 "BTCMYR"`.                                         |
 
 ### Asks Group
 | Field (id) | Type  | Description                                                             |
@@ -159,7 +159,7 @@ logging.basicConfig(
 # -------------------------------------------------------------------
 
 # L50 SBE order book topic
-TOPIC = "ob.50.sbe.BTCUSDT"
+TOPIC = "ob.50.sbe.BTCMYR"
 
 # Adjust URL for spot / contract environment as needed:
 WS_URL = "wss://stream.hata.io/v5/public-sbe/spot"
@@ -449,7 +449,7 @@ import (
 
 const (
     WSURL   = "wss://stream.hata.io/v5/market/sbe"
-    CHANNEL = "ob.50.sbe.BTCUSDT"
+    CHANNEL = "ob.50.sbe.BTCMYR"
 )
 
 func toReal(mantissa int64, exponent int8) float64 {

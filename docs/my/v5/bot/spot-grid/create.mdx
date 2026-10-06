@@ -12,7 +12,7 @@ Call [Validate Spot Grid Input](./validate-input) before this endpoint to ensure
 User must be authenticated and pass KYC/compliance checks.
 
 - **Investment mode (`invest_mode`):**<br/>
-`0`: Quote only (default) — invest in quote token (e.g. USDT)<br/>
+`0`: Quote only (default) — invest in quote token (e.g. MYR)<br/>
 `1`: Base only — invest in base token (e.g. BTC)<br/>
 `2`: Base + Quote — split investment across both tokens
 
@@ -35,7 +35,7 @@ If the user is banned (status_code=421), `ban_reason_text` provides a localized 
 ### Request Parameters
 | Parameter | Required | Type | Comments |
 |:----------|:---------|:-----|---------|
-|symbol |**true** |string |Trading pair symbol, uppercase only (e.g. `BTCUSDT`)|
+|symbol |**true** |string |Trading pair symbol, uppercase only (e.g. `BTCMYR`)|
 |max_price |**true** |string |Upper bound of the grid price range (decimal string)|
 |min_price |**true** |string |Lower bound of the grid price range (decimal string)|
 |cell_number |**true** |integer |Number of grid intervals, minimum 2|
@@ -71,7 +71,7 @@ X-BAPI-RECV-WINDOW: 5000
 Content-Type: application/json
 
 {
-    "symbol": "MNTUSDT",
+    "symbol": "MNTMYR",
     "max_price": "1.0968",
     "min_price": "0.3656",
     "quote_investment": "200",

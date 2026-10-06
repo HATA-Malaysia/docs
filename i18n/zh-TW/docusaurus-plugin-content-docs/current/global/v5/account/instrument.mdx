@@ -154,42 +154,6 @@ import TabItem from '@theme/TabItem';
             <td>>> priceLimitRatioY</td><td>string</td><td>參數Y</td>
         </tr>
         <tr>
-            <td>> isPreListing</td><td>boolean</td><td><ul><li>該合約是否為盤前合約</li><li>當盤前合約轉為正式合約後, 值將變成false</li></ul></td>
-        </tr>
-        <tr>
-            <td>> preListingInfo</td><td>object</td><td><ul><li>如果isPreListing=false, preListingInfo=null</li><li>如果isPreListing=true, preListingInfo是object</li></ul> </td>
-        </tr>
-        <tr>
-            <td>>> <a href="../enum#curauctionphase">curAuctionPhase</a></td><td>string</td><td>當前的盤前階段</td>
-        </tr>
-        <tr>
-            <td>>> phases</td><td>array&lt;object&gt;</td><td>每個階段的時間信息</td>
-        </tr>
-         <tr>
-            <td>>>> <a href="../enum#curauctionphase">phase</a></td><td>string</td><td>盤前交易階段</td>
-        </tr>
-         <tr>
-            <td>>>> startTime</td><td>string</td><td>該階段的開始時間戳(毫秒)</td>
-        </tr>
-        <tr>
-            <td>>>> endTime</td><td>string</td><td>該階段的結束時間戳(毫秒)</td>
-        </tr>
-         <tr>
-            <td>>> auctionFeeInfo</td><td>object</td><td>盤前交易手續費率信息</td>
-        </tr>
-         <tr>
-            <td>>>> auctionFeeRate</td><td>string</td><td>集合競價期間的手續費率 <ul><li>目前, 僅在連續競價期間才會產生手續費</li></ul></td>
-        </tr>
-         <tr>
-            <td>>>> takerFeeRate</td><td>string</td><td>連續競價期間的吃單成交手續費率</td>
-        </tr>
-         <tr>
-            <td>>>> makerFeeRate</td><td>string</td><td>連續競價期間的掛單成交手續費率</td>
-        </tr>
-        <tr>
-            <td>>> skipCallAuction</td><td>boolean</td><td><code>false</code>, <code>true</code> 是否跳過集合競價階段</td>
-        </tr>
-        <tr>
             <td>> isPublicRpi</td><td>boolean</td><td>表示該symbol是否支持RPI報價<ul><li><code>true</code>: 所有用戶均可發送RPI報價</li><li><code>false</code>: 該symbol不支持RPI，所有用戶都無法發送RPI訂單</li></ul><strong>注意:</strong> 值的更新可能有1小時的延遲</td>
         </tr>
         <tr>
@@ -227,9 +191,6 @@ import TabItem from '@theme/TabItem';
         </tr>
         <tr>
             <td>> <a href="../enum#symboltype">symbolType</a></td><td>string</td><td> 交易對所屬區域</td>
-        </tr>
-        <tr>
-            <td>> xstockMultiplier</td><td>string</td><td>股票代幣係數<li>僅適用於"symbolType"=<code>xstocks</code>交易對<br/>關係: 股票價格 = 代幣價格 / 係數; 股票數量 = 代幣數量 * 係數</li><li>默認值: "1"</li></td>
         </tr>
         <tr>
             <td>> <a href="../enum#status">status</a></td><td>string</td><td>合約狀態 </td>
@@ -383,8 +344,6 @@ Host: api-global.hata.io
                 "copyTrading": "none",
                 "upperFundingRate": "0.02",
                 "lowerFundingRate": "-0.02",
-                "isPreListing": false,
-                "preListingInfo": null,
                 "riskParameters": {
                     "priceLimitRatioX": "0.15",
                     "priceLimitRatioY": "0.3"

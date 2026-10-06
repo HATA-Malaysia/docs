@@ -19,7 +19,7 @@ sidebar_position: 2
 |:----- |:-------|:-----|------ |
 |accountType |**true** |string |錢包類型，`eb_convert_uta`，僅支持統一錢包|
 |fromCoinList |**true** |array&lt;string&gt; |源幣種列表，例如`["BTC", "XRP", "ETH"]`，每筆交易最多支持20種幣種|
-|toCoin |**true** |string |目標幣種，每次請求支持MNT、USDT或USDC之一|
+|toCoin |**true** |string |目標幣種，每次請求支持MNT|
 
 ### 響應參數
 | 參數 | 類型 | 說明 |
@@ -32,7 +32,7 @@ sidebar_position: 2
 |>> fromCoin|string|源幣種|
 |>> supportConvert|integer|`1`: 支持, `2`: 不支持 |
 |>> availableBalance|string|可提现餘額|
-|>> baseValue|string|USDT等值金額|
+|>> baseValue|string|MYR等值金額|
 |>> toCoin|string|目標幣種|
 |>> toAmount|string|預計接收金額|
 |>> exchangeRate|string|匯率|
@@ -71,7 +71,7 @@ Content-Length: 97
 {
     "accountType": "eb_convert_uta",
     "fromCoinList": ["XRP", "SOL"],
-    "toCoin": "USDC"
+    "toCoin": "MNT"
 }
 ```
 
@@ -96,11 +96,11 @@ Content-Length: 97
                     "supportConvert": 1,
                     "availableBalance": "0.000003",
                     "baseValue": "0.00036837",
-                    "toCoin": "USDC",
+                    "toCoin": "MNT",
                     "toAmount": "0.00035721396701649",
                     "exchangeRate": "119.07132233883026",
                     "feeInfo": {
-                        "feeCoin": "USDC",
+                        "feeCoin": "MNT",
                         "amount": "0.00000729008095952",
                         "feeRate": "0.02"
                     },
@@ -115,11 +115,11 @@ Content-Length: 97
                     "supportConvert": 1,
                     "availableBalance": "0.0002",
                     "baseValue": "0.00024536",
-                    "toCoin": "USDC",
+                    "toCoin": "MNT",
                     "toAmount": "0.000359866676661744",
                     "exchangeRate": "1.79933338330872",
                     "feeInfo": {
-                        "feeCoin": "USDC",
+                        "feeCoin": "MNT",
                         "amount": "0.000007344217891056",
                         "feeRate": "0.02"
                     },
@@ -131,7 +131,7 @@ Content-Length: 97
                 }
             ],
             "totalFeeInfo": {
-                "feeCoin": "USDC",
+                "feeCoin": "MNT",
                 "amount": "0.000014634298850576",
                 "feeRate": "0.02"
             },

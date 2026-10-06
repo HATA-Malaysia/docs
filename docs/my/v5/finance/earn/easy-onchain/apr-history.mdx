@@ -17,7 +17,7 @@ You can query up to 6 months of historical APR data.
 ### Request Parameters
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
-|category|**true**|string|`FlexibleSaving`,`OnChain`|
+|category|**true**|string|`OnChain`|
 |productId|**true**|string|Product ID, from [GET /v5/earn/product](product-info.mdx)|
 |startTime|false|integer|Start timestamp (ms). If neither `startTime` nor `endTime` is provided, the last 7 days of data is returned by default|
 |endTime|false|integer|End timestamp (ms). The difference between `endTime` and `startTime` must be less than or equal to 182 days|

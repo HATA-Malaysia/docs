@@ -17,7 +17,7 @@ This endpoint allows you to amend more than one open order in a single request.
 |:----- |:-------|:-----|------ |
 |[category](../enum#category) |**true** |string |Product type `spot`|
 |request |**true** |array |Object |
-|> symbol |**true** |string |Symbol name, like `BTCUSDT`, uppercase only |
+|> symbol |**true** |string |Symbol name, like `BTCMYR`, uppercase only |
 |> orderId |false |string |Order ID. Either `orderId` or `orderLinkId` is required |
 |> orderLinkId |false |string |User customised order ID. Either `orderId` or `orderLinkId` is required |
 |> triggerPrice |false |string |<ul><li>For spot, it is for tpslOrder or stopOrder trigger price</li></ul>|
@@ -70,13 +70,13 @@ Content-Type: application/json
     "category": "spot",
     "request": [
         {
-            "symbol": "BTCUSDT",
+            "symbol": "BTCMYR",
             "qty": null,
             "price": null,
             "orderId": "b551f227-7059-4fb5-a6a6-699c04dbd2f2"
         },
         {
-            "symbol": "ETHUSDT",
+            "symbol": "ETHMYR",
             "qty": null,
             "price": "1600",
             "orderId": "fa6a595f-1a57-483f-b9d3-30e9c8235a52"
@@ -102,13 +102,13 @@ Content-Type: application/json
         "list": [
             {
                 "category": "spot",
-                "symbol": "BTCUSDT",
+                "symbol": "BTCMYR",
                 "orderId": "b551f227-7059-4fb5-a6a6-699c04dbd2f2",
                 "orderLinkId": ""
             },
             {
                 "category": "spot",
-                "symbol": "ETHUSDT",
+                "symbol": "ETHMYR",
                 "orderId": "fa6a595f-1a57-483f-b9d3-30e9c8235a52",
                 "orderLinkId": ""
             }

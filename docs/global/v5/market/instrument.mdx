@@ -28,7 +28,7 @@ Query for the instrument specification of online trading pairs.
 |[category](../enum#category) |**true** |string |Product type. `spot`,`linear`,`inverse`,`option`|
 |[symbol](../enum#symbol) |false |string |Symbol name, like `BTCUSDT`, uppercase only|
 |[symbolType](../enum#symboltype) |false |string |SymbolType:The region to which the trading pair belongs,only for`linear`,`inverse`,`spot`|
-|[status](../enum#status) |false |string |Symbol status filter <ul><li>`linear` & `inverse` & `spot `By default returns only `Trading` symbols</li><li>`option` By default returns `PreLaunch`, `Trading`, and `Delivering`</li><li>Spot has `Trading` only</li><li>`linear` & `inverse`: when status=PreLaunch, it returns <a href="https://support.hata.io">Pre-Market contracts</a></li></ul>|
+|[status](../enum#status) |false |string |Symbol status filter. Returns `Trading` instruments by default |
 |baseCoin |false |string |Base coin, uppercase only <ul><li>Applies to `linear`,`inverse`,`option` **only**</li><li>`option`: returns BTC by default</li></ul> |
 |limit |false |integer |Limit for data size per page. [`1`, `1000`]. Default: `500`|
 |cursor |false |string |Cursor. Use the `nextPageCursor` token from the response to retrieve the next page of the result set|
@@ -160,42 +160,6 @@ Query for the instrument specification of online trading pairs.
         <tr>
             <td>>> priceLimitRatioY</td><td>string</td><td>Ratio Y</td>
         </tr>
-        <tr>
-            <td>> isPreListing</td><td>boolean</td><td><ul><li>Whether the contract is a pre-market contract</li><li>When the pre-market contract is converted to official contract, it will be false</li></ul>  </td>
-        </tr>
-        <tr>
-            <td>> preListingInfo</td><td>object</td><td><ul><li>If isPreListing=false, preListingInfo=null</li><li>If isPreListing=true, preListingInfo is an object</li></ul> </td>
-        </tr>
-        <tr>
-            <td>>> <a href="../enum#curauctionphase">curAuctionPhase</a></td><td>string</td><td>The current auction phase</td>
-        </tr>
-        <tr>
-            <td>>> phases</td><td>array&lt;object&gt;</td><td>Each phase time info</td>
-        </tr>
-         <tr>
-            <td>>>> <a href="../enum#curauctionphase">phase</a></td><td>string</td><td>pre-market trading phase</td>
-        </tr>
-         <tr>
-            <td>>>> startTime</td><td>string</td><td>The start time of the phase, timestamp(ms)</td>
-        </tr>
-        <tr>
-            <td>>>> endTime</td><td>string</td><td>The end time of the phase, timestamp(ms)</td>
-        </tr>
-         <tr>
-            <td>>> auctionFeeInfo</td><td>object</td><td>Action fee info</td>
-        </tr>
-         <tr>
-            <td>>>> auctionFeeRate</td><td>string</td><td>The trading fee rate during auction phase <ul><li>There is no trading fee until entering continues trading phase</li></ul></td>
-        </tr>
-         <tr>
-            <td>>>> takerFeeRate</td><td>string</td><td>The taker fee rate during continues trading phase </td>
-        </tr>
-         <tr>
-            <td>>>> makerFeeRate</td><td>string</td><td>The maker fee rate during continues trading phase</td>
-        </tr>
-        <tr>
-            <td>>> skipCallAuction</td><td>boolean</td><td><code>false</code>, <code>true</code> Whether the pre-market contract skips the call auction phase</td>
-        </tr>
     </table>
 </TabItem>
 
@@ -301,9 +265,6 @@ Query for the instrument specification of online trading pairs.
         </tr>
         <tr>
             <td>> <a href="../enum#symboltype">symbolType</a></td><td>string</td><td>the region to which the trading pair belongs</td>
-        </tr>
-        <tr>
-            <td>> xstockMultiplier</td><td>string</td><td>Xstock mutiplier <li>It only applies to those "symbolType"=<code>xstocks</code> trading pairs<br/>relationship: stock_price = token_price / mutiplier; stock_qty = token_qty * mutiplier</li><li>default value: "1"</li></td>
         </tr>
         <tr>
             <td>> <a href="../enum#status">status</a></td><td>string</td><td>Instrument status </td>
@@ -476,8 +437,6 @@ Host: api-global.hata.io
                 "copyTrading": "both",
                 "upperFundingRate": "0.00375",
                 "lowerFundingRate": "-0.00375",
-                "isPreListing": false,
-                "preListingInfo": null,
                 "riskParameters": {
                     "priceLimitRatioX": "0.01",
                     "priceLimitRatioY": "0.02"
@@ -491,91 +450,6 @@ Host: api-global.hata.io
     "time": 1735809771618
 }
 
-// Pre-market Perpetual instrument structure
-{
-    "retCode": 0,
-    "retMsg": "OK",
-    "result": {
-        "category": "linear",
-        "list": [
-            {
-                "symbol": "BIOUSDT",
-                "contractType": "LinearPerpetual",
-                "status": "PreLaunch",
-                "baseCoin": "BIO",
-                "quoteCoin": "USDT",
-                "launchTime": "1735032510000",
-                "deliveryTime": "0",
-                "deliveryFeeRate": "",
-                "priceScale": "4",
-                "leverageFilter": {
-                    "minLeverage": "1",
-                    "maxLeverage": "5.00",
-                    "leverageStep": "0.01"
-                },
-                "priceFilter": {
-                    "minPrice": "0.0001",
-                    "maxPrice": "1999.9998",
-                    "tickSize": "0.0001"
-                },
-                "lotSizeFilter": {
-                    "maxOrderQty": "70000",
-                    "minOrderQty": "1",
-                    "qtyStep": "1",
-                    "postOnlyMaxOrderQty": "70000",
-                    "maxMktOrderQty": "14000",
-                    "minNotionalValue": "5"
-                },
-                "unifiedMarginTrade": true,
-                "fundingInterval": 480,
-                "settleCoin": "USDT",
-                "copyTrading": "none",
-                "upperFundingRate": "0.05",
-                "lowerFundingRate": "-0.05",
-                "isPreListing": true,
-                "preListingInfo": {
-                    "curAuctionPhase": "ContinuousTrading",
-                    "phases": [
-                        {
-                            "phase": "CallAuction",
-                            "startTime": "1735113600000",
-                            "endTime": "1735116600000"
-                        },
-                        {
-                            "phase": "CallAuctionNoCancel",
-                            "startTime": "1735116600000",
-                            "endTime": "1735116900000"
-                        },
-                        {
-                            "phase": "CrossMatching",
-                            "startTime": "1735116900000",
-                            "endTime": "1735117200000"
-                        },
-                        {
-                            "phase": "ContinuousTrading",
-                            "startTime": "1735117200000",
-                            "endTime": ""
-                        }
-                    ],
-                    "auctionFeeInfo": {
-                        "auctionFeeRate": "0",
-                        "takerFeeRate": "0.001",
-                        "makerFeeRate": "0.0004"
-                    }
-                },
-                "riskParameters": {
-                    "priceLimitRatioX": "0.05",
-                    "priceLimitRatioY": "0.1"
-                },
-                "symbolType": ""
-            }
-        ],
-        "nextPageCursor": "first%3DBIOUSDT%26last%3DBIOUSDT"
-    },
-    "retExtInfo": {},
-    "time": 1735810114435
-}
-```
 
 </TabItem>
 

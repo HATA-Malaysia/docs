@@ -13,7 +13,7 @@ sidebar_position: 3
 |:----- |:-------|:-----|------ |
 |strategyId |**true** |string |策略 ID |
 |status |false |string |訂單狀態篩選。`2`：創建成功，`3`：創建失敗，`4`：部分成交，`5`：全部成交，`6`：拒絕，`7`：已取消 |
-|symbol |false |string |交易對名稱，例如 `BTCUSDT` |
+|symbol |false |string |交易對名稱，例如 `BTCMYR` |
 |strategyType |false |string |策略類型。`twap`、`chaseOrder`、`iceberg`, `pov` |
 |beginTimeE0 |false |int64 |起始時間（Unix 時間戳，秒） |
 |endTimeE0 |false |int64 |結束時間（Unix 時間戳，秒） |
@@ -89,7 +89,7 @@ X-BAPI-RECV-WINDOW: 5000
             {
                 "strategyId": "119b6211-2611-461b-be5e-5ac557099e82",
                 "orderId": "d67e97b1-7a6e-4a89-b9d7-098756e8b86f",
-                "symbol": "BTCUSDT",
+                "symbol": "BTCMYR",
                 "side": "Buy",
                 "size": "0.004",
                 "price": "",
@@ -101,7 +101,7 @@ X-BAPI-RECV-WINDOW: 5000
                 "updatedTimeE3": "1773713020768",
                 "code": 30208,
                 "msg": "Failed to submit order(s). The order price is higher than the maximum buying price.",
-                "category": "UTA_USDT",
+                "category": "UTA_SPOT",
                 "positionIdx": 0,
                 "tpPrice": "",
                 "slPrice": "",
@@ -113,7 +113,7 @@ X-BAPI-RECV-WINDOW: 5000
             {
                 "strategyId": "119b6211-2611-461b-be5e-5ac557099e82",
                 "orderId": "276a053f-fedf-4834-bbab-d5fc3bc0dc94",
-                "symbol": "BTCUSDT",
+                "symbol": "BTCMYR",
                 "side": "Buy",
                 "size": "0.004",
                 "price": "",
@@ -125,7 +125,7 @@ X-BAPI-RECV-WINDOW: 5000
                 "updatedTimeE3": "1773713015701",
                 "code": 60068,
                 "msg": "",
-                "category": "UTA_USDT",
+                "category": "UTA_SPOT",
                 "positionIdx": 0,
                 "tpPrice": "",
                 "slPrice": "",

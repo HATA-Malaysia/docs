@@ -31,7 +31,7 @@ Hata 將針對您的 API 請求進行統計監控，當單日 (UTC 0点 - UTC 24
 |> [orderType](../enum#ordertype) |**true** |string |訂單類型. `Market`, `Limit`|
 |> qty |**true** |string |訂單數量 訂單數量 <ul><li>現貨: 可以通過設置`marketUnit`來表示市價單qty的單位, 市價買單默認是`quoteCoin`, 市價賣單默認是`baseCoin`</li></ul>|
 |> price |false |string |訂單價格 <ul><li>市價單將會忽視該字段</li><li>請通過該[接口](../market/instrument#response-parameters)確認最低價格和精度要求</li></ul>|
-|> marketUnit |false |string |**現貨交易**創建市價單時給入參`qty`指定的單位, 支持orderFilter=Order, tpslOrder 和 StopOrder<ul><li>`baseCoin`: 比如, 買BTCUSDT, 則"qty"的單位是BTC</li><li>`quoteCoin`: 比如, 賣BTCUSDT, 則"qty"的單位是USDT</li></ul>|
+|> marketUnit |false |string |**現貨交易**創建市價單時給入參`qty`指定的單位, 支持orderFilter=Order, tpslOrder 和 StopOrder<ul><li>`baseCoin`: 比如, 買BTCMYR, 則"qty"的單位是BTC</li><li>`quoteCoin`: 比如, 賣BTCMYR, 則"qty"的單位是MYR</li></ul>|
 |> orderFilter |false |string |指定訂單品種, 若不傳, 默認`Order`<ul><li>`Order`: 普通單</li><li>`tpslOrder`: 止盈止損單</li><li>`StopOrder`: 條件單</li></ul>僅對現貨有效|
 |> triggerPrice |false |string |<ul><li>對於現貨, 這是下止盈止損單(orderFilter=tpslOrder)或者條件單(orderFilter=stopOrder)的觸發價格參數</li></ul>|
 |> [timeInForce](../enum#timeinforce) |false |string |<a href="https://support.hata.io">訂單執行策略</a><ul><li>市價單，系統直接使用`IOC`</li><li>若不傳，默認使用`GTC`</li> </ul>|
@@ -84,7 +84,7 @@ Content-Type: application/json
     "category": "spot",
     "request": [
         {
-            "symbol": "BTCUSDT",
+            "symbol": "BTCMYR",
             "side": "Buy",
             "orderType": "Limit",
             "isLeverage": 0,
@@ -94,7 +94,7 @@ Content-Type: application/json
             "orderLinkId": "spot-btc-03"
         },
         {
-            "symbol": "ATOMUSDT",
+            "symbol": "ATOMMYR",
             "side": "Sell",
             "orderType": "Limit",
             "isLeverage": 0,
@@ -125,14 +125,14 @@ Content-Type: application/json
         "list": [
             {
                 "category": "spot",
-                "symbol": "BTCUSDT",
+                "symbol": "BTCMYR",
                 "orderId": "1666800494330512128",
                 "orderLinkId": "spot-btc-03",
                 "createAt": "1713434102752"
             },
             {
                 "category": "spot",
-                "symbol": "ATOMUSDT",
+                "symbol": "ATOMMYR",
                 "orderId": "1666800494330512129",
                 "orderLinkId": "spot-atom-03",
                 "createAt": "1713434102752"

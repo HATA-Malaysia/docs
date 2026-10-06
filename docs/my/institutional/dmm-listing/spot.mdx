@@ -86,7 +86,7 @@ recv_window=str(5000)
 url="https://api.hata.io"
 endpoint="/v5/order/create"
 method="POST"
-params='{"category":"spot", "symbol":"XRPUSDT", "orderType":"LIMIT", "side":"buy", "qty":"10", "price":"0.55", "timeInForce":"PostOnly"}'
+params='{"category":"spot", "symbol":"XRPMYR", "orderType":"LIMIT", "side":"buy", "qty":"10", "price":"0.55", "timeInForce":"PostOnly"}'
 
 def HTTP_Request(endPoint,method,payload,Info):
     global time_stamp
@@ -157,7 +157,7 @@ async def spot_send_subscription(ws):
         "args": [
             {
                 "category": "spot",
-                "symbol": "XRPUSDT",
+                "symbol": "XRPMYR",
                 "orderType": "LIMIT",
                 "side": "buy",
                 "qty": "10",

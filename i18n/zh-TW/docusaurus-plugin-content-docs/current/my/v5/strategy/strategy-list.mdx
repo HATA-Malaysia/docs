@@ -12,7 +12,7 @@ sidebar_position: 2
 | 參數 | 是否必需 | 類型 | 說明 |
 |:----- |:-------|:-----|------ |
 |strategyId |false |string |策略 ID（精確匹配） |
-|symbol |false |string |交易對名稱，例如 `BTCUSDT` |
+|symbol |false |string |交易對名稱，例如 `BTCMYR` |
 |status |false |string |策略狀態。`2`：執行中，`3`：已終止，`4`：已終止但訂單還未成交, `5`：已暫停，`6`：待觸發 |
 |category |false |string |產品類型。`UTA_SPOT` |
 |strategyType |false |string |策略類型。`twap`、`chaseOrder`、`iceberg`、`pov` |
@@ -109,8 +109,8 @@ X-BAPI-RECV-WINDOW: 5000
         "list": [
             {
                 "strategyId": "119b6211-2611-461b-be5e-5ac557099e82",
-                "category": "UTA_USDT",
-                "symbol": "BTCUSDT",
+                "category": "UTA_SPOT",
+                "symbol": "BTCMYR",
                 "side": "Buy",
                 "size": "0.05",
                 "duration": 1560,

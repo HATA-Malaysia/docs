@@ -30,7 +30,7 @@ Effective for **options** only. When you place an `option` order, set `mmp`=true
 
 ## Some points to note
 1. Only maker order qty and delta will be counted into `qtyLimit` and `deltaLimit`.
-2. `qty_limit` is the sum of absolute value of qty of each trade executions. `delta_limit` is the absolute value of the sum of qty*delta. If any of these reaches or exceeds the limit amount, the account's market maker protection will be triggered.
+2. `qtyLimit` is the sum of absolute trade execution quantities. `deltaLimit` is the absolute sum of quantity multiplied by delta. Reaching either limit triggers market maker protection.
 :::
 
 

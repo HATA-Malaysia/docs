@@ -49,7 +49,7 @@ Query the internal transfer records between different [account types](../../enum
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/asset/transfer/inter-transfer-list-query?coin=USDT&limit=1 HTTP/1.1
+GET /v5/asset/transfer/inter-transfer-list-query?coin=MYR&limit=1 HTTP/1.1
 Host: api.hata.io
 X-BAPI-SIGN: XXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
@@ -73,7 +73,7 @@ X-BAPI-RECV-WINDOW: 50000
     "list": [
         {
             "transferId": "selfTransfer_a1091cc7-9364-4b74-8de1-18f02c6f2d5c",
-            "coin": "USDT",
+            "coin": "MYR",
             "amount": "5000",
             "fromAccountType": "SPOT",
             "toAccountType": "UNIFIED",

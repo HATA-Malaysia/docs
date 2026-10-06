@@ -19,7 +19,7 @@ it cannot be cancelled.
 ### Request Parameters
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
-|category |**true**| string |`FlexibleSaving`,`OnChain` <br/>**Remarks**: currently, only flexible savings and on chain is supported|
+|category |**true**| string |`OnChain`|
 |orderType |**true**| string |`Stake`, `Redeem`|
 |accountType |**true**| string |`FUND`, `UNIFIED`. Onchain only supports FUND|
 |amount |**true**| string |<ul><li>Stake amount needs to satisfy minStake and maxStake</li><li>Both stake and redeem amount need to satify precision requirement</li></ul>|
@@ -28,9 +28,6 @@ it cannot be cancelled.
 |orderLinkId |**true**| string |Customised order ID, used to prevent from replay<ul><li>support up to 36 characters</li><li>The same orderLinkId can't be used in 30 mins</li></ul>|
 |redeemPositionId|false| string |The position ID that the user needs to redeem. Only is required in Onchain non-LST mode|
 |toAccountType |false| string |`FUND`, `UNIFIED`. Onchain LST mode supports `FUND` and `UNIFIED`(Private wealth management custodial subaccount only supports `UNIFIED`). Onchain non-LST mode only supports `FUND`|
-|interestCard|false|Object|Interest bonus card. Only applicable to `FlexibleSaving` `Stake` orders. Obtain `awardId` and `specCode` from [Get Coupon List](./coupons)|
-|> awardId|**true**|int64|Interest bonus card unique ID|
-|> specCode|**true**|string|Spec code of the interest bonus card|
 
 ### Response Parameters
 | Parameter | Type | Comments|
@@ -54,7 +51,7 @@ Content-Type: application/json
 Content-Length: 190
 
 {
-    "category": "FlexibleSaving",
+    "category": "OnChain",
     "orderType": "Redeem",
     "accountType": "FUND",
     "amount": "0.35",

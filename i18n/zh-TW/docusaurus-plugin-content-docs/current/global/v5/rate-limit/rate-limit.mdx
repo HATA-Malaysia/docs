@@ -206,22 +206,13 @@ X-Bapi-Limit-Reset-Timestamp: 1672738134824
         <th>請求方式</th><th>路徑</th><th></th><th>頻率</th><th>是否可提頻</th>
     </tr>
     <tr>
-        <td rowSpan="19">GET</td><td>/v5/account/wallet-balance</td><td>accountType=UNIFIED</td><td>50/s</td><td align="center">N</td>
+        <td rowSpan="16">GET</td><td>/v5/account/wallet-balance</td><td>accountType=UNIFIED</td><td>50/s</td><td align="center">N</td>
     </tr>
     <tr>
         <td>/v5/account/withdrawal</td><td></td><td>50/s</td><td align="center">N</td>
     </tr>
     <tr>
         <td>/v5/account/borrow-history</td><td></td><td>50/s</td><td align="center">N</td>
-    </tr>
-    <tr>
-        <td>/v5/account/borrow</td><td></td><td>1/s</td><td align="center">N</td>
-    </tr>
-    <tr>
-        <td>/v5/account/repay</td><td></td><td>1/s</td><td align="center">N</td>
-    </tr>
-    <tr>
-        <td>/v5/account/no-convert-repay</td><td></td><td>1/s</td><td align="center">N</td>
     </tr>
     <tr>
         <td>/v5/account/collateral-info</td><td></td><td>50/s</td><td align="center">N</td>
@@ -548,4 +539,3 @@ X-Bapi-Limit-Reset-Timestamp: 1672738134824
 - 若1s內的最後一次請求的批量訂單，部分超限，則超過的部分會失敗（報錯超過上限），未超過的部分會成功。例如，這1s中，limit還剩5，但是此時下了一個包含8個orders的批量請求，
 那麼前5個orders會下單成功，第6-8的orders，會報錯超過上限，下單失敗。
 :::
-

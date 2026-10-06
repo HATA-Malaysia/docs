@@ -5,8 +5,6 @@ sidebar_position: 1
 ---
 
 Query the balance of a specific coin in a specific [account type](../../enum#accounttype). Supports querying sub UID's balance.
-Also, you can check the transferable amount from master to sub account, sub to master account or sub to sub account, especially
-for user who has an institutional loan.
 
 :::note important
 * During periods of extreme market volatility, this interface may experience increased latency or temporary delays in data delivery
@@ -25,7 +23,6 @@ for user who has an institutional loan.
 |coin |**true** |string |Coin, uppercase only |
 |withBonus |false |integer |`0`(default): not query bonus. `1`: query bonus  |
 |withTransferSafeAmount|false |integer |Whether query delay withdraw/transfer safe amount <ul><li>`0`(default): false, `1`: true</li><li>What is [delay withdraw amount](delay-amount#)?</li></ul> |
-|withLtvTransferSafeAmount|false |integer |For OTC loan users in particular, you can check the transferable amount under risk level<ul><li>`0`(default): false, `1`: true</li><li>`toAccountType` is mandatory</li></ul> |
 
 ### Response Parameters
 | Parameter | Type | Comments|
@@ -40,7 +37,6 @@ for user who has an institutional loan.
 |> transferBalance |string |Transferable balance |
 |> bonus |string |bonus |
 |> transferSafeAmount |string |Safe amount to transfer. Keep `""` if not query|
-|> ltvTransferSafeAmount |string |Transferable amount for ins loan account. Keep `""` if not query|
 
 
 ---
@@ -51,7 +47,7 @@ for user who has an institutional loan.
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/asset/transfer/query-account-coin-balance?accountType=UNIFIED&coin=USDT&toAccountType=FUND&withLtvTransferSafeAmount=1 HTTP/1.1
+GET /v5/asset/transfer/query-account-coin-balance?accountType=UNIFIED&coin=USDT&toAccountType=FUND HTTP/1.1
 Host: api-global.hata.io
 X-BAPI-SIGN: xxxxx
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
@@ -81,8 +77,7 @@ X-BAPI-RECV-WINDOW: 5000
             "walletBalance": "11999",
             "transferBalance": "11999",
             "bonus": "0",
-            "transferSafeAmount": "",
-            "ltvTransferSafeAmount": "7602.4861"
+            "transferSafeAmount": ""
         }
     },
     "retExtInfo": {},

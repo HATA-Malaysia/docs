@@ -37,10 +37,10 @@ sidebar_position: 1
 |:----------|:---------|:-----|------|
 |parameters |**true** |object |定投機器人配置對象（詳見下方）|
 |> frequency_in_second |**true** |integer |投資頻率（秒）。最小 `10`。常用：`600`（10 分鐘）、`3600`（1 小時）、`86400`（1 天）|
-|> quote_coin |**true** |string |購買所用報價幣種（例如 `USDT`、`USDC`）|
+|> quote_coin |**true** |string |購買所用報價幣種（例如 `MYR`、`MYR`）|
 |> pairs |**true** |array |要投資的交易對。最多 5 個|
 |>> base |**true** |string |待投資的幣種（例如 `BTC`）|
-|>> amount |**true** |string |每輪投資金額，以報價幣種計（小數字符串，例如 `"10"` 表示 10 USDT）|
+|>> amount |**true** |string |每輪投資金額，以報價幣種計（小數字符串，例如 `"10"` 表示 10 MYR）|
 |> max_invest_amount |false |string |可選。以報價幣種計的最大總投資金額（小數字符串）。達到後機器人自動關閉|
 
 ### 響應參數
@@ -67,7 +67,7 @@ Content-Type: application/json
 {
     "parameters": {
         "frequency_in_second": "600",
-        "quote_coin": "USDT",
+        "quote_coin": "MYR",
         "max_invest_amount": "2000",
         "pairs": [
             {

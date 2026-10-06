@@ -32,8 +32,8 @@ Affiliate site: https://hata.io
 |> userId |string |Sub-affiliate UID |
 |> name |string |Sub-affiliate account nickname |
 |> email |string |Sub-affiliate email address (partially masked) |
-|> commissionsVol |json |Commission amount per currency for the queried date range (fixed five currencies: BTC / ETH / MNT / USDC / USDT)|
-|> commissionsForUsdt |string |Total commission converted to USDT for the queried date range|
+|> commissionsVol |json |Commission amount per currency for the queried date range (available crypto assets (e.g. BTC, ETH, MNT))|
+|> commissionsForMyr |string |Total commission converted to MYR for the queried date range|
 |> becameAffTime |string |Time when this user became a sub-affiliate, format `YYYY-MM-DD HH:mm:ss` (UTC)|
 |> startDate |string |Query start time echoed from the request parameters, format `YYYY-MM-DD HH:mm:ss`|
 |> endDate |string |Query end time echoed from the request parameters, format `YYYY-MM-DD HH:mm:ss`|
@@ -90,11 +90,9 @@ Content-Type: application/json
                 "commissionsVol": {
                     "BTC": "0.005",
                     "ETH": "0.2",
-                    "MNT": "40.0",
-                    "USDC": "100.0",
-                    "USDT": "400.0"
+                    "MNT": "40.0"
                 },
-                "commissionsForUsdt": "550.00",
+                "commissionsForMyr": "550.00",
                 "becameAffTime": "2023-06-01 10:00:00",
                 "startDate": "2024-01-01 00:00:00",
                 "endDate": "2024-01-31 23:59:59"

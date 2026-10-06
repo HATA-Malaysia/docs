@@ -13,7 +13,7 @@ API key需要"理財""權限
 ### 請求參數
 | 參數名稱   | 必填    | 類型     | 說明                                                                                     |
 |:-----------|:--------|:---------|-----------------------------------------------------------------------------------------|
-| category   | **true**| string   | `FlexibleSaving`                                                                        |
+| category   | **true**| string   | `OnChain`                                                                        |
 | productId  | false   | string   | 產品 ID                                                                                 |
 | startTime  | false   | integer  | 開始時間戳 (ms)。<ul><li>1. 如果未提供 startTime 和 endTime，默認返回最近 7 天的數據。</li><li>2. 如果提供了 startTime 和 endTime，則結束時間與開始時間的差值必須小於或等於 7 天。</li></ul> |
 | endTime    | false   | integer  | 結束時間戳 (ms)                                                                         |
@@ -40,7 +40,7 @@ API key需要"理財""權限
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/earn/hourly-yield?category=FlexibleSaving HTTP/1.1
+GET /v5/earn/hourly-yield?category=OnChain HTTP/1.1
 Host: api.hata.io
 X-BAPI-SIGN: XXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
@@ -69,7 +69,7 @@ Content-Type: application/json
         "list": [
             {
                 "productId": "428",
-                "coin": "USDT",
+                "coin": "BTC",
                 "amount": "0.060810502283105022",
                 "effectiveStakingAmount": "1000",
                 "hourlyDate": "1759989600000",

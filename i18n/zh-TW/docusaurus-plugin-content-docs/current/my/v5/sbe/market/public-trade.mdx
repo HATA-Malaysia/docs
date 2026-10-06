@@ -33,7 +33,7 @@ sidebar_position: 3
 **訂閱示例**
 
 ```json
-{"op": "subscribe","req_id":"100001","args": ["publicTrade.sbe.BTCUSDT"]}
+{"op": "subscribe","req_id":"100001","args": ["publicTrade.sbe.BTCMYR"]}
 ```
 
 **訂閱回報**
@@ -55,7 +55,7 @@ sidebar_position: 3
 | priceExponent | 2 | int8 | exponent | 價格的小數位數。顯示價格 = priceMantissa × 10^`priceExponent` |
 | sizeExponent | 3 | int8 | exponent | 數量的小數位數。顯示數量 = sizeMantissa × 10^`sizeExponent` |
 | tradeItems | 40 | group<br/>(`groupSize16Encoding`) | - | 重複的成交項目(Repeating trade items) |
-| symbol | 55 | varString8 | UTF-8 | 1-byte 長度 + bytes,例如:`0x07 "BTCUSDT"` |
+| symbol | 55 | varString8 | UTF-8 | 1-byte 長度 + bytes,例如:`0x07 "BTCMYR"` |
 
 ### 每個 tradeItems[i] 條目
 | 欄位(id) | 型別 | 說明 |
@@ -91,7 +91,7 @@ import websocket
 from typing import Tuple
 
 WS_URL = "wss://stream.hata.io/v5/public-sbe/spot"
-SYMBOL = "BTCUSDT"
+SYMBOL = "BTCMYR"
 TOPIC = f"publicTrade.sbe.{SYMBOL}"
 
 
@@ -283,7 +283,7 @@ import (
 
 const (
         WSURL  = "wss://stream.hata.io/v5/public-sbe/spot"
-        Symbol = "BTCUSDT"
+        Symbol = "BTCMYR"
         Topic  = "publicTrade.sbe." + Symbol
 )
 

@@ -42,10 +42,7 @@ The API key must have one of the below permissions in order to call this endpoin
 |> Earn |array |Permission of Earn |
 |> BlockTrade |array |Not applicable to sub account, always `[]`|
 |> Affiliate |array |Not applicable to sub account, always `[]`|
-|> FiatP2P |array |Not applicable to sub account, always `[]`|
 |> FiatConvertBroker |array |Not applicable to sub account, always `[]`|
-|> NFT |array |**Deprecated**, always `[]`|
-|> CopyTrading |array |**Deprecated**, always `[]`|
 |ips |array |IP bound|
 
 ### Request Example
@@ -72,11 +69,8 @@ Content-Type: application/json
             "Wallet": [
                 "AccountTransfer"
             ],
-            "Options": [],
-            "CopyTrading": [],
             "BlockTrade": [],
-            "Exchange": [],
-            "NFT": []
+            "Exchange": []
         }
 }
 ```
@@ -106,11 +100,8 @@ Content-Type: application/json
             "Wallet": [
                 "AccountTransfer"
             ],
-            "Options": [],
-            "CopyTrading": [],
             "BlockTrade": [],
-            "Exchange": [],
-            "NFT": []
+            "Exchange": []
         },
         "ips": [
             "*"

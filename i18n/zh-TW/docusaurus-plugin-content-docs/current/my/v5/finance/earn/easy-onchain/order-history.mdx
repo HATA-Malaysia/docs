@@ -13,7 +13,7 @@ API key需要"理財""權限
 ### 請求參數
 | 參數 | 是否必需 | 類型 | 說明|
 |:----- |:-------|:-----|------ |
-|category|**true**|string|`FlexibleSaving`,`OnChain` <br/>**備註**: 本期僅支持活期理財和鏈上賺幣|
+|category|**true**|string|`OnChain` <br/>**備註**: 僅支持鏈上賺幣|
 |orderId|false|string|系統生成的訂單ID <ul><li>對於category = `OnChain`, orderId和orderLinkId二者*必須*傳其一</li><li>如果都傳入, 確保二者是來自同一筆訂單, 否則返回空</li></ul>|
 |orderLinkId|false|string|自定義訂單ID<br/>**備註**: 如果orderLinkId有復用, 則僅用orderLinkId查詢時, 總是返回最近的那筆訂單|
 | productId   | false    | string    | 產品ID                                                                                                                      |
@@ -45,7 +45,7 @@ API key需要"理財""權限
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/earn/order?orderId=0572b030-6a0b-423f-88c4-b6ce31c0c82d&category=FlexibleSaving HTTP/1.1
+GET /v5/earn/order?orderId=0572b030-6a0b-423f-88c4-b6ce31c0c82d&category=OnChain HTTP/1.1
 Host: api.hata.io
 X-BAPI-SIGN: XXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
@@ -75,7 +75,7 @@ Content-Type: application/json
     "result": {
         "list": [
             {
-                "coin": "USDT",
+                "coin": "BTC",
                 "orderValue": "1000",
                 "orderType": "Stake",
                 "orderId": "ad98d473-4e17-46da-ab30-5563f62a97fa",

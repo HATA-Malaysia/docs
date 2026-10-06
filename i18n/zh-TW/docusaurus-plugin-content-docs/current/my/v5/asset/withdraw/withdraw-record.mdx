@@ -53,7 +53,7 @@ sidebar_position: 14
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/asset/withdraw/query-record?coin=USDT&withdrawType=2&limit=2 HTTP/1.1
+GET /v5/asset/withdraw/query-record?limit=2 HTTP/1.1
 Host: api.hata.io
 X-BAPI-SIGN: XXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
@@ -76,7 +76,7 @@ X-BAPI-RECV-WINDOW: 5000
     "result": {
         "rows": [
             {
-                "coin": "USDC",
+                "coin": "ETH",
                 "chain": "ETH",
                 "amount": "41.43008",
                 "txID": "0x3d7bddb797f0e86420c982c0723653b8b728fd0ec9953b6b354445848d83a185",
@@ -94,7 +94,7 @@ X-BAPI-RECV-WINDOW: 5000
                 "taxType": ""
             },
             {
-                "coin": "USDT",
+                "coin": "SOL",
                 "chain": "SOL",
                 "amount": "951",
                 "txID": "53j7mUftUboJ2TVb1q3zjwNi9gNGWyQ8xhEpkFovzqaTf8LzuZKzr83XjbG62TZWBkWbn27km7SD6Sc9e1BuWUfJ",

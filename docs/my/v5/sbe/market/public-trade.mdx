@@ -33,7 +33,7 @@ sidebar_position: 3
 **Subscribe request**
 
 ```json
-{"op": "subscribe","req_id":"100001","args": ["publicTrade.sbe.BTCUSDT"]}
+{"op": "subscribe","req_id":"100001","args": ["publicTrade.sbe.BTCMYR"]}
 ```
 
 **Subscription confirmation**
@@ -55,7 +55,7 @@ sidebar_position: 3
 | priceExponent| 2  | int8    | exponent | Decimal places for price. Display price = priceMantissa × 10^`priceExponent`.   |
 | sizeExponent | 3  | int8    | exponent | Decimal places for size. Display size = sizeMantissa × 10^`sizeExponent`. |
 | tradeItems   | 40 |group(`groupSize16Encoding`)| - | Repeating trade items |
-| symbol  | 55 | varString8   | UTF-8    | 1-byte length + bytes, e.g., `0x07 "BTCUSDT"`.|
+| symbol  | 55 | varString8   | UTF-8    | 1-byte length + bytes, e.g., `0x07 "BTCMYR"`.|
 
 ### Each tradeItems[i] entry
 | Field (id) | Type  | Description |
@@ -91,7 +91,7 @@ import websocket
 from typing import Tuple
 
 WS_URL = "wss://stream.hata.io/v5/public-sbe/spot"
-SYMBOL = "BTCUSDT"
+SYMBOL = "BTCMYR"
 TOPIC = f"publicTrade.sbe.{SYMBOL}"
 
 
@@ -283,7 +283,7 @@ import (
 
 const (
         WSURL  = "wss://stream.hata.io/v5/public-sbe/spot"
-        Symbol = "BTCUSDT"
+        Symbol = "BTCMYR"
         Topic  = "publicTrade.sbe." + Symbol
 )
 

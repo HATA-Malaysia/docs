@@ -35,9 +35,9 @@ sidebar_position: 4
 |debug_msg |string |調試信息（僅測試網）|
 |detail |object |網格機器人詳情對象（詳見下方）|
 |> grid_id |integer |網格機器人 ID|
-|> symbol |string |交易對名稱（例如 `BTCUSDT`）|
+|> symbol |string |交易對名稱（例如 `BTCMYR`）|
 |> base_token |string |基礎幣種（例如 `BTC`）|
-|> quote_token |string |報價幣種（例如 `USDT`）|
+|> quote_token |string |報價幣種（例如 `MYR`）|
 |> status |string |機器人生命週期狀態：`RAW`、`REJECTED`、`NEW`、`INITIALIZING`、`RUNNING`、`CANCELLING`、`COMPLETED`|
 |> max_price |string |網格價格上限（小數字符串）|
 |> min_price |string |網格價格下限（小數字符串）|
@@ -101,9 +101,9 @@ Content-Type: application/json
         "status_code": 200,
         "detail": {
             "grid_id": "612340768081708828",
-            "symbol": "MNTUSDT",
+            "symbol": "MNTMYR",
             "base_token": "MNT",
-            "quote_token": "USDT",
+            "quote_token": "MYR",
             "total_investment": "200",
             "total_profit": "40.4186",
             "max_price": "1.0968",

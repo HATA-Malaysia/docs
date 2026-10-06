@@ -42,7 +42,7 @@ Query the deposit address information of SUB account.
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/asset/deposit/query-sub-member-address?coin=USDT&chainType=TRX&subMemberId=592334 HTTP/1.1
+GET /v5/asset/deposit/query-sub-member-address?coin=TRX&chainType=TRX&subMemberId=592334 HTTP/1.1
 Host: api.hata.io
 X-BAPI-SIGN: XXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
@@ -63,7 +63,7 @@ X-BAPI-RECV-WINDOW: 5000
     "retCode": 0,
     "retMsg": "success",
     "result": {
-        "coin": "USDT",
+        "coin": "TRX",
         "chains": {
             "chainType": "TRC20",
             "addressDeposit": "XXXXXX",

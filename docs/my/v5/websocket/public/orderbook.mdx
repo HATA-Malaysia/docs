@@ -19,7 +19,7 @@ Level 200 data, push frequency: **100ms**<br/>
 Level 1000 data, push frequency: **200ms**<br/>
 
 **Topic:**<br/>
-`orderbook.{depth}.{symbol}` e.g., orderbook.1.BTCUSDT
+`orderbook.{depth}.{symbol}` e.g., orderbook.1.BTCMYR
 
 ### Process snapshot/delta
 
@@ -42,7 +42,7 @@ same as that in the previous message.
 :::
 
 :::note reminder
-* The "ts" field appears **before** the "type" field in the JSON message, e.g., `{"toptic": "orderbook.1.BTCUSDT", "ts": "1772694601512", "type": "snapshot", ...}`
+* The "ts" field appears **before** the "type" field in the JSON message, e.g., `{"toptic": "orderbook.1.BTCMYR", "ts": "1772694601512", "type": "snapshot", ...}`
 :::
 
 ### Response Parameters
@@ -74,11 +74,11 @@ same as that in the previous message.
 
 ```json
 {
-    "topic": "orderbook.50.BTCUSDT",
+    "topic": "orderbook.50.BTCMYR",
     "type": "snapshot",
     "ts": 1672304484978,
     "data": {
-        "s": "BTCUSDT",
+        "s": "BTCMYR",
         "b": [
             ...,
             [
@@ -113,11 +113,11 @@ same as that in the previous message.
 
 ```json
 {
-    "topic": "orderbook.50.BTCUSDT",
+    "topic": "orderbook.50.BTCMYR",
     "type": "delta",
     "ts": 1687940967466,
     "data": {
-        "s": "BTCUSDT",
+        "s": "BTCMYR",
         "b": [
             [
                 "30247.20",

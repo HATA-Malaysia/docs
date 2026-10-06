@@ -1,0 +1,49 @@
+---
+title: Set MMP
+sidebar_label: Set MMP
+sidebar_position: 17
+---
+
+Market Maker Protection (MMP) can cancel existing MMP orders and temporarily reject new ones when the configured execution quantity is reached. Contact Hata at financial.inst@hata.com or your business development manager to apply for MMP before configuring it.
+
+### HTTP Request
+<APIEndpoint method="POST" url="/v5/account/mmp-modify" />
+
+### Request Parameters
+| Parameter | Required | Type | Comments |
+|:----------|:---------|:-----|:---------|
+|baseCoin |**true** |string |Base coin, uppercase only |
+|window |**true** |string |Time window (ms) |
+|frozenPeriod |**true** |string |Frozen period (ms); `"0"` remains frozen until manually reset |
+|qtyLimit |**true** |string |Execution quantity limit, positive with up to two decimal places |
+
+### Response Parameters
+None
+
+### Request Example
+
+```http
+POST /v5/account/mmp-modify HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1675833524616
+X-BAPI-RECV-WINDOW: 50000
+Content-Type: application/json
+
+{
+    "baseCoin": "BTC",
+    "window": "5000",
+    "frozenPeriod": "100000",
+    "qtyLimit": "50"
+}
+```
+
+### Response Example
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success"
+}
+```

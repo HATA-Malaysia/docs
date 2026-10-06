@@ -13,7 +13,7 @@ API key needs "Earn" permission
 ### Request Parameters
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
-|category|**true**|string|`FlexibleSaving`,`OnChain` <br/>**Remarks**: currently, only flexible savings and OnChain is supported|
+|category|**true**|string|`OnChain`|
 |orderId|false|string|Order ID.  <ul><li>For category = `OnChain`, either orderId or orderLinkId is **required**</li><li>if both are passed, make sure they're matched, otherwise returning empty result</li></ul>|
 |orderLinkId|false|string|Order link ID<br/>**Remarks**: Always return the latest one if order link id is ever reused when querying by orderLinkId only|
 | productId   | false    | string    | Product ID                                                                                                                      |
@@ -77,7 +77,7 @@ Content-Type: application/json
     "result": {
         "list": [
             {
-                "coin": "USDT",
+                "coin": "BTC",
                 "orderValue": "1000",
                 "orderType": "Stake",
                 "orderId": "ad98d473-4e17-46da-ab30-5563f62a97fa",

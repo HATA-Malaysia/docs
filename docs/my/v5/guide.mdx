@@ -84,10 +84,10 @@ timestamp+api_key+recv_window+queryString
 timestamp = "1658384314791"
 api_key = "XXXXXXXXXX"
 recv_window = "5000"
-queryString = "category=spot&symbol=BTCUSDT"
+queryString = "category=spot&symbol=BTCMYR"
 
 # resulting string that needs to be signed:
-"1658384314791XXXXXXXXXX5000category=spot&symbol=BTCUSDT"
+"1658384314791XXXXXXXXXX5000category=spot&symbol=BTCMYR"
 
 # resulting example signature for HMAC:
 "410e0f387bafb7afd0f1722c068515e09945610124fa11774da1da857b72f30b"
@@ -123,7 +123,7 @@ jsonBodyString = {"category": "spot"}
 <TabItem value="GET" label="GET">
 
 ```http
-GET /v5/order/realtime?category=spot&symbol=BTCUSDT HTTP/1.1
+GET /v5/order/realtime?category=spot&symbol=BTCMYR HTTP/1.1
 Host: api.hata.io
 -H 'X-BAPI-SIGN: XXXXXXXXXX' \
 -H 'X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx' \

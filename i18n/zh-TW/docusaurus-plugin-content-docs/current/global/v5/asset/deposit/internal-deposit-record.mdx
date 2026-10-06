@@ -37,9 +37,6 @@ sidebar_position: 13.05
 |> fromMemberId|string|來源UID|
 |> createdTime|string|充值創建時間戳|
 |txID |string |內部轉帳交易ID |
-|> complianceStatus|integer|內部轉帳合規收集狀態。**僅適用於 Hata 土耳其站用戶** <ul><li>0: 無需收集</li><li>1: 待收集</li><li>2: 已收集</li><li>3: 完成</li></ul>|
-|> taxDepositRecordsId|string|Hata EU（奧地利）用戶用於稅務目的, 保稅記錄id |
-|> taxStatus|integer|Hata EU（奧地利）用戶用於稅務目的 <ul><li>0: No reporting required</li><li>1: Reporting pending</li><li>2: Reporting completed</li></ul>|
 |nextPageCursor|string|游標信息：用來分頁|
 
 
@@ -81,10 +78,7 @@ X-BAPI-RECV-WINDOW: 50000
                 "address": "xxxx***@gmail.com",
                 "status": 2,
                 "createdTime": "1705393280",
-                "txID": "77c37e5c-d9fa-41e5-bd13-c9b59d95"，
-                "complianceStatus": 0,
-                "taxDepositRecordsId": "0",
-                "taxStatus": 0,
+                "txID": "77c37e5c-d9fa-41e5-bd13-c9b59d95"
             }
         ],
         "nextPageCursor": "eyJtaW5JRCI6MTEwMywibWF4SUQiOjExMDN9"

@@ -32,8 +32,8 @@ sidebar_position: 3
 |> userId |string |子代理帳戶 uid |
 |> name |string |子代理帳戶暱稱 |
 |> email |string |子代理電子郵件地址（部分遮蔽）|
-|> commissionsVol |json |查詢時段內各幣種佣金金額（固定五種幣種：BTC / ETH / MNT / USDC / USDT）|
-|> commissionsForUsdt |string |查詢時段內佣金總額折算為 USDT|
+|> commissionsVol |json |查詢時段內各幣種佣金金額（可用加密資產，如 BTC / ETH / MNT）|
+|> commissionsForMyr |string |查詢時段內佣金總額折算為 MYR|
 |> becameAffTime |string |該用戶成為子代理的時間，格式為 `YYYY-MM-DD HH:mm:ss`（UTC）|
 |> startDate |string |從請求參數回傳的查詢起始時間，格式為 `YYYY-MM-DD HH:mm:ss`|
 |> endDate |string |從請求參數回傳的查詢結束時間，格式為 `YYYY-MM-DD HH:mm:ss`|
@@ -90,11 +90,9 @@ Content-Type: application/json
                 "commissionsVol": {
                     "BTC": "0.005",
                     "ETH": "0.2",
-                    "MNT": "40.0",
-                    "USDC": "100.0",
-                    "USDT": "400.0"
+                    "MNT": "40.0"
                 },
-                "commissionsForUsdt": "550.00",
+                "commissionsForMyr": "550.00",
                 "becameAffTime": "2023-06-01 10:00:00",
                 "startDate": "2024-01-01 00:00:00",
                 "endDate": "2024-01-31 23:59:59"

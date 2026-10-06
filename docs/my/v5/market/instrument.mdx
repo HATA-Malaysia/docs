@@ -24,7 +24,7 @@ Query for the instrument specification of online trading pairs.
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
 |[category](../enum#category) |**true** |string |Product type. `spot`|
-|[symbol](../enum#symbol) |false |string |Symbol name, like `BTCUSDT`, uppercase only|
+|[symbol](../enum#symbol) |false |string |Symbol name, like `BTCMYR`, uppercase only|
 |[symbolType](../enum#symboltype) |false |string |SymbolType:The region to which the trading pair belongs|
 |[status](../enum#status) |false |string |Symbol status filter <ul><li>By default returns only `Trading` symbols</li></ul>|
 |limit |false |integer |Limit for data size per page. [`1`, `1000`]. Default: `500`|
@@ -60,13 +60,7 @@ Query for the instrument specification of online trading pairs.
             <td>> <a href="../enum#symboltype">symbolType</a></td><td>string</td><td>the region to which the trading pair belongs</td>
         </tr>
         <tr>
-            <td>> xstockMultiplier</td><td>string</td><td>Xstock mutiplier <li>It only applies to those "symbolType"=<code>xstocks</code> trading pairs<br/>relationship: stock_price = token_price / mutiplier; stock_qty = token_qty * mutiplier</li><li>default value: "1"</li></td>
-        </tr>
-        <tr>
             <td>> <a href="../enum#status">status</a></td><td>string</td><td>Instrument status </td>
-        </tr>
-        <tr>
-            <td>> <a href="../enum#margintrading">marginTrading</a></td><td>string</td><td>Whether or not this symbol supports margin trading<ul><li>This is to identify if the symbol supports margin trading under different account modes</li><li>You may find some symbols do not support margin buy or margin sell, so you need to go to <a href="/my/v5/account/collateral-info">Collateral Info (UTA)</a> to check if that coin is borrowable</li><li>When the lending pool has insufficient balance to lend out funds (can happen during big market movements) then this will switch to <code>none</code> until there is sufficient balance to re-enable margin trading</li></ul></td>
         </tr>
          <tr>
             <td>> stTag</td><td>string</td><td>Whether or not it has an <a href="https://support.hata.io">special treatment label</a>. <code>0</code>: false, <code>1</code>: true </td>
@@ -127,7 +121,7 @@ Query for the instrument specification of online trading pairs.
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/market/instruments-info?category=spot&symbol=BTCUSDT HTTP/1.1
+GET /v5/market/instruments-info?category=spot&symbol=BTCMYR HTTP/1.1
 Host: api.hata.io
 ```
 
@@ -150,12 +144,11 @@ Host: api.hata.io
         "list": [
             {
                 "symbolId": 9,
-                "symbol": "BTCUSDT",
+                "symbol": "BTCMYR",
                 "baseCoin": "BTC",
-                "quoteCoin": "USDT",
+                "quoteCoin": "MYR",
                 "innovation": "0",
                 "status": "Trading",
-                "marginTrading": "utaOnly",
                 "stTag": "0",
                 "lotSizeFilter": {
                     "basePrecision": "0.000001",

@@ -18,7 +18,7 @@ For Onchain, only active position will be returned in the response
 ### Request Parameters
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
-|category|**true**|string|`FlexibleSaving`,`OnChain`|
+|category|**true**|string|`OnChain`|
 |productId|false|string|Product ID|
 |coin|false|string|Coin name|
 
@@ -50,7 +50,7 @@ For Onchain, only active position will be returned in the response
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/earn/position?category=FlexibleSaving&coin=USDT HTTP/1.1
+GET /v5/earn/position?category=OnChain&coin=BTC HTTP/1.1
 Host: api.hata.io
 X-BAPI-SIGN: XXXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
