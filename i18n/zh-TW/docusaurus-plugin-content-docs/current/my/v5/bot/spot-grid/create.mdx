@@ -12,7 +12,7 @@ sidebar_position: 2
 用戶必須完成身份驗證及 KYC 合規審核。
 
 - **投資模式（`invest_mode`）：**<br/>
-`0`：僅報價幣（默認）— 以報價幣種投資（例如 USDT）<br/>
+`0`：僅報價幣（默認）— 以報價幣種投資（例如 MYR）<br/>
 `1`：僅基礎幣 — 以基礎幣種投資（例如 BTC）<br/>
 `2`：基礎幣 + 報價幣 — 跨兩種幣種分配投資
 
@@ -35,7 +35,7 @@ sidebar_position: 2
 ### 請求參數
 | 參數 | 是否必需 | 類型 | 說明 |
 |:----------|:---------|:-----|------|
-|symbol |**true** |string |交易對名稱，僅大寫（例如 `BTCUSDT`）|
+|symbol |**true** |string |交易對名稱，僅大寫（例如 `BTCMYR`）|
 |max_price |**true** |string |網格價格範圍上限（小數字符串）|
 |min_price |**true** |string |網格價格範圍下限（小數字符串）|
 |cell_number |**true** |integer |網格間隔數量，最小為 2|
@@ -71,7 +71,7 @@ X-BAPI-RECV-WINDOW: 5000
 Content-Type: application/json
 
 {
-    "symbol": "MNTUSDT",
+    "symbol": "MNTMYR",
     "max_price": "1.0968",
     "min_price": "0.3656",
     "quote_investment": "200",

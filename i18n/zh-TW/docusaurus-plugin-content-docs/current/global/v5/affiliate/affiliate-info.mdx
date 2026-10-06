@@ -42,9 +42,6 @@ sidebar_position: 2
 |KycLevel |integer |KYC等級。`0`: 未認證，`1`: KYC Level 1，`2`: KYC Level 2|
 |commissions30Day |object |過去30天按幣種劃分的佣金明細（如BTC、ETH、USDT等）|
 |commissions365Day |object |過去365天按幣種劃分的佣金明細（如BTC、ETH、USDT等）|
-|paySendAmount30Day |string |最近30天的支付金額|
-|payFtt |string |Pay首次交易金額|
-|cardFtt |string |Card首次交易金額|
 
 
 ---
@@ -110,10 +107,7 @@ Content-Type: application/json
             "MNT": "95.72886531",
             "USDC": "2.81382591",
             "USDT": "130.48078429"
-        },
-        "paySendAmount30Day": "1000.00",
-        "payFtt": "100.00",
-        "cardFtt": "50.00"
+        }
     },
     "retExtInfo": {},
     "time": 1770197061282

@@ -42,9 +42,6 @@ Affiliate site: https://hata.io
 |KycLevel |integer |KYC level. `0`: No KYC, `1`: KYC Level 1, `2`: KYC Level 2|
 |commissions30Day |object |Commission breakdown by coin for the last 30 days (e.g., BTC, ETH, USDT)|
 |commissions365Day |object |Commission breakdown by coin for the last 365 days (e.g., BTC, ETH, USDT)|
-|paySendAmount30Day |string |Payment amount in the last 30 days|
-|payFtt |string |Pay first transaction amount|
-|cardFtt |string |Card first-time transaction amount|
 
 
 ---
@@ -110,10 +107,7 @@ Content-Type: application/json
             "MNT": "95.72886531",
             "USDC": "2.81382591",
             "USDT": "130.48078429"
-        },
-        "paySendAmount30Day": "1000.00",
-        "payFtt": "100.00",
-        "cardFtt": "50.00"
+        }
     },
     "retExtInfo": {},
     "time": 1770197061282

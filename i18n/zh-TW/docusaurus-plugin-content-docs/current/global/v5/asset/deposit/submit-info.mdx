@@ -7,7 +7,7 @@ sidebar_position: 18
 當入金記錄觸發 Travel Rule 審核時，由用戶提交發起人（Originator）合規信息，供應商完成審核後返回結果狀態。
 
 :::info
-當入金記錄命中合規策略且當前 `travel_rule_status` 為 `1`（待提交對手方信息）時調用本接口。
+當入金記錄命中合規策略且當前 `travelRuleStatus` 為 `1`（待提交對手方信息）時調用本接口。
 :::
 
 ### HTTP 請求
@@ -18,7 +18,7 @@ sidebar_position: 18
 |:----- |:-------|:-----|------ |
 |depositId |**true** |integer |入金記錄 ID，從入金查詢接口獲得，必須大於 `0` |
 |subAccountId |false |integer |Broker 場景：目標子帳號 UID。傳 `0` 或不傳表示當前帳號本人 |
-|questionnaire |**true** |string |Travel Rule 問卷信息，JSON 字符串，最大 16384 字節。不同合規區結構不同，詳見[問卷說明](../withdraw/questionnaire) |
+|questionnaire |**true** |string |Travel Rule 問卷信息，JSON 字符串，最大 16384 字節。詳見[問卷說明](../withdraw/questionnaire) |
 
 ### 響應參數
 | 參數 | 類型 | 說明|
@@ -42,7 +42,7 @@ Content-Type: application/json
 {
     "depositId": 1234567890,
     "subAccountId": 0,
-    "questionnaire": "{\"walletType\":0,\"vaspCode\":\"BINANCEUS_VASP\",\"legalType\":\"individual\",\"firstName\":\"John\",\"lastName\":\"Smith\",\"transactionPurpose\":\"Personal investment in long-term holdings\"}"
+    "questionnaire": "{\"walletType\":0,\"vaspCode\":\"others\",\"legalType\":\"individual\",\"isSelfWallet\":false,\"firstName\":\"Alex\",\"lastName\":\"Tan\",\"poiType\":\"PASSPORT\",\"poiNumber\":\"A12345678\",\"address\":\"10 Example Street\",\"addressPostalCode\":\"50000\",\"transactionPurpose\":\"Transfer from a personal trading account\"}"
 }
 ```
 

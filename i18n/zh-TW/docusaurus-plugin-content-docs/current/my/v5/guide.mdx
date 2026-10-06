@@ -74,13 +74,13 @@ _server_time - recv_window <= timestamp < server_time + 1000_<br/>
 timestamp+api_key+recv_window+queryString
 
 # 明文
-"1658384314791XXXXXXXXXX5000category=spot&symbol=BTCUSDT"
+"1658384314791XXXXXXXXXX5000category=spot&symbol=BTCMYR"
 
 # 解析
 timestamp = "1658384314791"
 api_key = "XXXXXXXXXX"
 recv_window = "5000"
-queryString = "category=spot&symbol=BTCUSDT"
+queryString = "category=spot&symbol=BTCMYR"
 ```
 
 </TabItem>
@@ -112,7 +112,7 @@ raw_request_body = {"category": "spot"}
 <TabItem value="http-get" label="http-get">
 
 ```http
-GET /v5/order/realtime?category=spot&symbol=BTCUSDT HTTP/1.1
+GET /v5/order/realtime?category=spot&symbol=BTCMYR HTTP/1.1
 Host: api.hata.io
 -H 'X-BAPI-SIGN: XXXXXXXXXX' \
 -H 'X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx' \

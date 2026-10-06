@@ -10,15 +10,15 @@ sidebar_position: 2
 ### 請求參數
 | 參數 | 是否必需 | 類型 | 說明|
 |:----- |:-------|:-----|------ |
-|symbol |**true** |string |幣種交易對，例如 EUR-USDT|
+|symbol |**true** |string |幣種交易對，例如 MYR-BTC|
 
 ### 響應參數
 | 參數 | 類型 | 說明|
 |:----- |:-----|----- |
 |result |array|報價列表|
 |> symbol |string|幣種交易對 |
-|> fiat |string|交易對中的法幣（例如："EUR"）|
-|> crypto |string|交易對中的加密貨幣（例如："USDT"）|
+|> fiat |string|交易對中的法幣（例如："MYR"）|
+|> crypto |string|交易對中的加密貨幣（例如："BTC"）|
 |> timestamp |string|Unix 時間戳|
 |> buys |array|買入報價列表|
 |>> unitPrice |string|單價：1 crypto = x fiat|
@@ -33,7 +33,7 @@ sidebar_position: 2
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/fiat/reference-price HTTP/1.1
+GET /v5/fiat/reference-price?symbol=MYR-BTC HTTP/1.1
 Host: api.hata.io
 X-BAPI-SIGN: XXXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
@@ -52,9 +52,9 @@ X-BAPI-RECV-WINDOW: 5000
     "retCode": 0,
     "retMsg": "",
     "result": {
-        "symbol": "EUR-USDT",
-        "fiat": "EUR",
-        "crypto": "USDT",
+        "symbol": "MYR-BTC",
+        "fiat": "MYR",
+        "crypto": "BTC",
         "timestamp": "1765181161",
         "buys": [
             {

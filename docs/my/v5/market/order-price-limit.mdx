@@ -13,7 +13,7 @@ For spot trading order price limit, refer to <a href="https://hata.io/en/gb/anno
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------|
 |[category](../enum#category) |false |string |Product type. `spot` <ul><li>When `category` is not passed, use `spot` by default</li></ul>|
-|[symbol](../enum#symbol) |<b>true</b> |string |Symbol name, like `BTCUSDT`, uppercase only|
+|[symbol](../enum#symbol) |<b>true</b> |string |Symbol name, like `BTCMYR`, uppercase only|
 
 ### Response Parameters
 | Parameter | Type | Comments|
@@ -29,7 +29,7 @@ For spot trading order price limit, refer to <a href="https://hata.io/en/gb/anno
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/market/price-limit?category=spot&symbol=BTCUSDT HTTP/1.1
+GET /v5/market/price-limit?category=spot&symbol=BTCMYR HTTP/1.1
 Host: api.hata.io
 ```
 
@@ -65,7 +65,7 @@ Host: api.hata.io
     "retCode": 0,
     "retMsg": "",
     "result": {
-        "symbol": "BTCUSDT",
+        "symbol": "BTCMYR",
         "buyLmt": "105878.10",
         "sellLmt": "103781.60",
         "ts": "1750302284491"

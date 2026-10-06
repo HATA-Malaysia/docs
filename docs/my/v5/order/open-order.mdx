@@ -24,7 +24,7 @@ And to query older order records, please use the [order history](order-list#) in
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
 |category |**true** |string |Product type `spot`|
-|symbol |false |string |Symbol name, like `BTCUSDT`, uppercase only |
+|symbol |false |string |Symbol name, like `BTCMYR`, uppercase only |
 |orderId |false |string |Order ID |
 |orderLinkId |false |string |User customised order ID |
 |openOnly |false |integer |<ul><li>`0`(default): query open status orders (e.g., New, PartiallyFilled) **only**</li><li>`1`: Query a maximum of recent 500 closed status records are kept under each account each category (e.g., Cancelled, Rejected, Filled orders).<br/><i>If the Hata service is restarted due to an update, this part of the data will be cleared and accumulated again, but the order records will still be queried in [order history](order-list#)</i></li><li>`openOnly` param will be ignored when query by _orderId_ or _orderLinkId_</li></ul>|
@@ -93,7 +93,7 @@ And to query older order records, please use the [order history](order-list#) in
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/order/realtime?symbol=ETHUSDT&category=spot&openOnly=0&limit=1  HTTP/1.1
+GET /v5/order/realtime?symbol=ETHMYR&category=spot&openOnly=0&limit=1  HTTP/1.1
 Host: api.hata.io
 X-BAPI-SIGN: XXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
@@ -120,7 +120,7 @@ Content-Type: application/json
                 "orderId": "fd4300ae-7847-404e-b947-b46980a4d140",
                 "orderLinkId": "test-000005",
                 "blockTradeId": "",
-                "symbol": "ETHUSDT",
+                "symbol": "ETHMYR",
                 "price": "1600.00",
                 "qty": "0.10",
                 "side": "Buy",

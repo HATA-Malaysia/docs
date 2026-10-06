@@ -20,7 +20,7 @@ Query users' execution records, sorted by `execTime` in descending order.
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
 |[category](../enum#category) |**true** |string |Product type `spot`|
-|symbol |false |string |Symbol name, like `BTCUSDT`, uppercase only|
+|symbol |false |string |Symbol name, like `BTCMYR`, uppercase only|
 |orderId |false |string |Order ID |
 |orderLinkId |false |string |User customised order ID|
 |baseCoin |false |string |Base coin, uppercase only|
@@ -96,7 +96,7 @@ X-BAPI-RECV-WINDOW: 5000
         "category": "spot",
         "list": [
             {
-                "symbol": "ETHUSDT",
+                "symbol": "ETHMYR",
                 "orderType": "Market",
                 "orderLinkId": "",
                 "side": "Buy",

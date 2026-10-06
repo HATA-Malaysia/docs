@@ -22,7 +22,7 @@ Query for full orderbook depth data.
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
 |[category](../enum#category) |**true** |string |Product type. `spot` |
-|symbol |**true** |string |Symbol name, like `BTCUSDT`|
+|symbol |**true** |string |Symbol name, like `BTCMYR`|
 
 ### Response Parameters
 | Parameter | Type | Comments|
@@ -45,7 +45,7 @@ Query for full orderbook depth data.
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/market/full_orderbook?category=spot&symbol=BTCUSDT HTTP/1.1
+GET /v5/market/full_orderbook?category=spot&symbol=BTCMYR HTTP/1.1
 Host: api.hata.io
 ```
 
@@ -76,7 +76,7 @@ Host: api.hata.io
 ### Response Example
 
 ```json
-{"retCode":0,"retMsg":"OK","result":{"s":"BTCUSDT","a":[["62998.2","0.198738"],["62998.3","0.088547"],["62998.4","0.293984"],["62998.5","0.161343"],["62998.6","0.161342"],
+{"retCode":0,"retMsg":"OK","result":{"s":"BTCMYR","a":[["62998.2","0.198738"],["62998.3","0.088547"],["62998.4","0.293984"],["62998.5","0.161343"],["62998.6","0.161342"],
 ["62998.7","0.088547"],["62998.8","0.088547"],["62998.9","0.065597"],["63086.1","0.004041"],...
 ["198857.1","2303.920815"],["199700.1","0.12"],["200000","0.00961"],["200999","0.1"],
 ["202510.2","2303.920815"],["206163.2","2303.920815"],["209816.3","2303.920815"],

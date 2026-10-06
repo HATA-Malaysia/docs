@@ -28,15 +28,9 @@ None
 |> Wallet |array |Permission of wallet `AccountTransfer`, `SubMemberTransfer`(master account), `SubMemberTransferList`(sub account), `Withdraw`(master account)|
 |> Exchange |array |Permission of convert `ExchangeHistory` |
 |> Earn |array |Permission of earn product `Earn` |
-|> FiatP2P |array |Permission of P2P `FiatP2POrder`, `Advertising`. Not applicable to subaccount, always `[]`|
-|> FiatBitPay |array |Permission of Hata Pay `FaitPayOrder`. Not applicable to subaccount, always `[]`|
 |> FiatConvertBroker |array |Permission of fiat convert `FiatConvertBrokerOrder`. Not applicable to subaccount, always `[]`|
-|> BitCard |array |Hata card permission, `BitCard`. Not applicable to subaccount|
-|> ByXPost |array |Community post permission, `ByXPost`. Not applicable to subaccount|
 |> Affiliate |array |Permission of Affiliate. Only affiliate can have this permission, otherwise always `[]` |
 |> BlockTrade |array |Permission of blocktrade. Not applicable to subaccount, always `[]`|
-|> NFT |array |**Deprecated**, always `[]` |
-|> CopyTrading |array |**Deprecated**, always `[]` |
 |ips |array |IP bound|
 |type |integer |The type of api key. `1`: personal, `2`: connected to the third-party app |
 |deadlineDay |integer |The remaining valid days of api key. Only for those api key with no IP bound or the password has been changed |
@@ -98,33 +92,16 @@ X-BAPI-SIGN: XXXXXX
                 "AccountTransfer",
                 "SubMemberTransfer"
             ],
-            "Options": [],
-            "CopyTrading": [],
             "BlockTrade": [],
             "Exchange": [
                 "ExchangeHistory"
             ],
-            "NFT": [],
             "Affiliate": [],
             "Earn": [
                 "Earn"
             ],
-            "FiatP2P": [
-                "FiatP2POrder",
-                "Advertising"
-            ],
             "FiatConvertBroker": [
                 "FiatConvertBrokerOrder"
-            ],
-            "FiatGlobalPay": [],
-            "FiatBitPay": [
-                "FaitPayOrder"
-            ],
-            "BitCard": [
-                "BitCard"
-            ],
-            "ByXPost": [
-                "ByXPost"
             ]
         },
         "ips": [

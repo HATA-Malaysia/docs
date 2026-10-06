@@ -19,7 +19,7 @@ Custody accounts, like copper, fireblock, etc are **not supported** to make a co
 |:----- |:-------|:-----|------ |
 |accountType |**true** |string |Wallet type `eb_convert_uta`. Only supports the Unified wallet|
 |fromCoinList |**true** |array&lt;string&gt; |Source currency list `["BTC", "XRP", "ETH"]`, up to 20 coins in one transaction|
-|toCoin |**true** |string |Target currency, each request supports one of MNT, USDT, or USDC|
+|toCoin |**true** |string |Target currency, each request supports MNT only|
 
 ### Response Parameters
 | Parameter | Type | Comments|
@@ -32,7 +32,7 @@ Custody accounts, like copper, fireblock, etc are **not supported** to make a co
 |>> fromCoin|string|Source currency|
 |>> supportConvert|integer|`1`: support, `2`: not supported |
 |>> availableBalance|string|Withdrawable balance|
-|>> baseValue|string|USDT equivalent value|
+|>> baseValue|string|MYR equivalent value|
 |>> toCoin|string|Target currency|
 |>> toAmount|string|Est.received amount|
 |>> exchangeRate|string|Exchange rate|
@@ -71,7 +71,7 @@ Content-Length: 97
 {
     "accountType": "eb_convert_uta",
     "fromCoinList": ["XRP", "SOL"],
-    "toCoin": "USDC"
+    "toCoin": "MNT"
 }
 ```
 
@@ -104,11 +104,11 @@ Content-Length: 97
                     "supportConvert": 1,
                     "availableBalance": "0.000003",
                     "baseValue": "0.00036837",
-                    "toCoin": "USDC",
+                    "toCoin": "MNT",
                     "toAmount": "0.00035721396701649",
                     "exchangeRate": "119.07132233883026",
                     "feeInfo": {
-                        "feeCoin": "USDC",
+                        "feeCoin": "MNT",
                         "amount": "0.00000729008095952",
                         "feeRate": "0.02"
                     },
@@ -123,11 +123,11 @@ Content-Length: 97
                     "supportConvert": 1,
                     "availableBalance": "0.0002",
                     "baseValue": "0.00024536",
-                    "toCoin": "USDC",
+                    "toCoin": "MNT",
                     "toAmount": "0.000359866676661744",
                     "exchangeRate": "1.79933338330872",
                     "feeInfo": {
-                        "feeCoin": "USDC",
+                        "feeCoin": "MNT",
                         "amount": "0.000007344217891056",
                         "feeRate": "0.02"
                     },
@@ -139,7 +139,7 @@ Content-Length: 97
                 }
             ],
             "totalFeeInfo": {
-                "feeCoin": "USDC",
+                "feeCoin": "MNT",
                 "amount": "0.000014634298850576",
                 "feeRate": "0.02"
             },

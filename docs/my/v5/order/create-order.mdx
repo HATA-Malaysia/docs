@@ -49,12 +49,12 @@ Customers who use API default to acceptance of these terms and have the obligati
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
 |category |**true** |string |Product type `spot`|
-|symbol |**true** |string |Symbol name, like `BTCUSDT`, uppercase only|
+|symbol |**true** |string |Symbol name, like `BTCMYR`, uppercase only|
 |isLeverage |false |integer |Whether to borrow. <ul><li>`0`(default): false, spot trading</li><li>`1`: true, margin trading, _make sure you turn on margin trading, and set the relevant currency as collateral_</li></ul>|
 |side |**true** |string |`Buy`, `Sell`|
 |[orderType](../enum#ordertype) |**true** |string |`Market`, `Limit`|
 |qty |**true** |string |Order quantity <ul><li>Spot: Market Buy order by value by default, you can set `marketUnit` field to choose order by value or qty for market orders</li></ul>|
-|marketUnit |false |string |Select the unit for `qty` when create **Spot market** orders<ul><li>`baseCoin`: for example, buy BTCUSDT, then "qty" unit is BTC</li><li>`quoteCoin`: for example, sell BTCUSDT, then "qty" unit is USDT</li></ul>|
+|marketUnit |false |string |Select the unit for `qty` when create **Spot market** orders<ul><li>`baseCoin`: for example, buy BTCMYR, then "qty" unit is BTC</li><li>`quoteCoin`: for example, sell BTCMYR, then "qty" unit is MYR</li></ul>|
 |rpiTakerAccess |false |boolean |`true`: Your order will be eligible to match against RPI quotes, `false`: not eligible. Please read the [RPI taker feature](https://hata.io/en/gb/announcements)|
 |slippageToleranceType |false |string |Slippage tolerance Type for **market order**, `TickSize`, `Percent`<ul><li>take profit, stoploss, conditional orders are not supported</li><li><b>TickSize</b>: <br/>the highest price of Buy order = ask1 + <code>slippageTolerance</code> x tickSize; <br/>the lowest price of Sell order = bid1 - <code>slippageTolerance</code> x tickSize</li><li><b>Percent</b>: <br/>the highest price of Buy order = ask1 x (1 + <code>slippageTolerance</code> x 0.01); <br/>the lowest price of Sell order = bid1 x (1 - `slippageTolerance` x 0.01)</li><li>Learn more about slippage tolerance in the [help centre](https://support.hata.io)</li></ul>|
 |slippageTolerance |false |string |Slippage tolerance value <ul><li>`TickSize`: range is [1, 10000], integer only</li><li>`Percent`: range is [0.01, 10], up to 2 decimals</li></ul>|
@@ -99,22 +99,22 @@ X-BAPI-RECV-WINDOW: 5000
 Content-Type: application/json
 
 // Spot Limit order with market tp sl
-{"category": "spot","symbol": "BTCUSDT","side": "Buy","orderType": "Limit","qty": "0.01","price": "28000","timeInForce": "PostOnly","takeProfit": "35000","stopLoss": "27000","tpOrderType": "Market","slOrderType": "Market"}
+{"category": "spot","symbol": "BTCMYR","side": "Buy","orderType": "Limit","qty": "0.01","price": "28000","timeInForce": "PostOnly","takeProfit": "35000","stopLoss": "27000","tpOrderType": "Market","slOrderType": "Market"}
 
 // Spot Limit order with limit tp sl
-{"category": "spot","symbol": "BTCUSDT","side": "Buy","orderType": "Limit","qty": "0.01","price": "28000","timeInForce": "PostOnly","takeProfit": "35000","stopLoss": "27000","tpLimitPrice": "36000","slLimitPrice": "27500","tpOrderType": "Limit","slOrderType": "Limit"}
+{"category": "spot","symbol": "BTCMYR","side": "Buy","orderType": "Limit","qty": "0.01","price": "28000","timeInForce": "PostOnly","takeProfit": "35000","stopLoss": "27000","tpLimitPrice": "36000","slLimitPrice": "27500","tpOrderType": "Limit","slOrderType": "Limit"}
 
 // Spot PostOnly normal order
-{"category":"spot","symbol":"BTCUSDT","side":"Buy","orderType":"Limit","qty":"0.1","price":"15600","timeInForce":"PostOnly","orderLinkId":"spot-test-01","isLeverage":0,"orderFilter":"Order"}
+{"category":"spot","symbol":"BTCMYR","side":"Buy","orderType":"Limit","qty":"0.1","price":"15600","timeInForce":"PostOnly","orderLinkId":"spot-test-01","isLeverage":0,"orderFilter":"Order"}
 
 // Spot TP/SL order
-{"category":"spot","symbol":"BTCUSDT","side":"Buy","orderType":"Limit","qty":"0.1","price":"15600","triggerPrice": "15000", "timeInForce":"Limit","orderLinkId":"spot-test-02","isLeverage":0,"orderFilter":"tpslOrder"}
+{"category":"spot","symbol":"BTCMYR","side":"Buy","orderType":"Limit","qty":"0.1","price":"15600","triggerPrice": "15000", "timeInForce":"Limit","orderLinkId":"spot-test-02","isLeverage":0,"orderFilter":"tpslOrder"}
 
 // Spot margin normal order (UTA)
-{"category":"spot","symbol":"BTCUSDT","side":"Buy","orderType":"Limit","qty":"0.1","price":"15600","timeInForce":"GTC","orderLinkId":"spot-test-limit","isLeverage":1,"orderFilter":"Order"}
+{"category":"spot","symbol":"BTCMYR","side":"Buy","orderType":"Limit","qty":"0.1","price":"15600","timeInForce":"GTC","orderLinkId":"spot-test-limit","isLeverage":1,"orderFilter":"Order"}
 
 // Spot Market Buy order, qty is quote currency
-{"category":"spot","symbol":"BTCUSDT","side":"Buy","orderType":"Market","qty":"200","timeInForce":"IOC","orderLinkId":"spot-test-04","isLeverage":0,"orderFilter":"Order"}
+{"category":"spot","symbol":"BTCMYR","side":"Buy","orderType":"Market","qty":"200","timeInForce":"IOC","orderLinkId":"spot-test-04","isLeverage":0,"orderFilter":"Order"}
 ```
 
 </TabItem>

@@ -38,7 +38,7 @@ sidebar_position: 13.1
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/asset/deposit/query-address?coin=USDT&chainType=ETH HTTP/1.1
+GET /v5/asset/deposit/query-address?coin=ETH&chainType=ETH HTTP/1.1
 Host: api.hata.io
 X-BAPI-SIGN: XXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
@@ -59,7 +59,7 @@ X-BAPI-RECV-WINDOW: 5000
     "retCode": 0,
     "retMsg": "success",
     "result": {
-        "coin": "USDT",
+        "coin": "ETH",
         "chains": [
             {
                 "chainType": "Ethereum (ERC20)",

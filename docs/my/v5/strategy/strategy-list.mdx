@@ -13,7 +13,7 @@ You can also subscribe [strategy](../websocket/private/strategy) stream to recei
 | Parameter | Required | Type | Comments |
 |:----- |:-------|:-----|------ |
 |strategyId |false |string |Strategy ID (exact match) |
-|symbol |false |string |Symbol name, e.g. `BTCUSDT` |
+|symbol |false |string |Symbol name, e.g. `BTCMYR` |
 |status |false |string |Strategy status. `2`: running, `3`: terminated, `4`: terminated but orders are not filled, `5`: paused, `6`: untriggered |
 |category |false |string |Product type. `UTA_SPOT` |
 |strategyType |false |string |Strategy type. `twap`, `chaseOrder`, `iceberg`, `pov` |
@@ -110,8 +110,8 @@ X-BAPI-RECV-WINDOW: 5000
         "list": [
             {
                 "strategyId": "119b6211-2611-461b-be5e-5ac557099e82",
-                "category": "UTA_USDT",
-                "symbol": "BTCUSDT",
+                "category": "UTA_SPOT",
+                "symbol": "BTCMYR",
                 "side": "Buy",
                 "size": "0.05",
                 "duration": 1560,

@@ -17,7 +17,7 @@ sidebar_position: 3
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
 |[category](../enum#category) |**true** |string |Product type. `spot` |
-|symbol |**true** |string |Symbol name, like `BTCUSDT`, uppercase only|
+|symbol |**true** |string |Symbol name, like `BTCMYR`, uppercase only|
 |orderId |false |string |Order ID. Either `orderId` or `orderLinkId` is **required** |
 |orderLinkId |false |string |User customised order ID. Either `orderId` or `orderLinkId` is **required** |
 |orderFilter |false |string |Spot trading **only**<ul><li>`Order`</li><li>`tpslOrder`</li><li>`StopOrder`</li></ul>If not passed, `Order` by default|
@@ -51,7 +51,7 @@ Content-Type: application/json
 
 {
   "category": "spot",
-  "symbol": "BTCUSDT",
+  "symbol": "BTCMYR",
   "orderLinkId": null,
   "orderId":"c6f055d9-7f21-4079-913d-e6523a9cfffa"
 }

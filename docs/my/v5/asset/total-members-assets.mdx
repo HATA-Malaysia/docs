@@ -12,7 +12,7 @@ Query total assets across all member accounts (master and sub-accounts), with op
 ### Request Parameters
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
-|coin |false |string |Coin name, e.g. `BTC`, `USDT`. If not specified, defaults to `BTC`. If specified, total assets will be quoted in this coin|
+|coin |false |string |Coin name, e.g. `BTC`, `MYR`. If not specified, defaults to `BTC`. If specified, total assets will be quoted in this coin|
 
 ### Response Parameters
 | Parameter | Type | Comments|
@@ -25,11 +25,11 @@ Query total assets across all member accounts (master and sub-accounts), with op
 |> isM |boolean |Whether it is a master account. Only returned when the account is a **master account** |
 |> type |integer |Sub-account type. Only returned when the account is a **sub-account**. `1`: Normal sub-account, `2`: MT4 sub-account, `3`: Trading Bot sub-account, `4`: Copy trading leader sub-account, `5`: Copy trading follower sub-account, `6`: Custodial sub-account, `7`: Fund custodial sub-account, `8`: Demo sub-account, `9`: Copy Pro sub-account, `10`: MT5 follow sub-account, `11`: Earn vendor sub-account, `12`: Earn fund sub-account |
 |> stat |integer |Whether there was an exception when requesting downstream data. `0`: normal, non-zero: exception occurred |
-|> origb |string |Original balance in USD |
+|> origb |string |Original balance in MYR |
 |> quoteb |string |Balance in quoted coin (the coin specified in the request parameter) |
 |> items |array&lt;object&gt; |Sub-account type breakdown |
 |>> type |string |Account type, e.g. `ACCOUNT_TYPE_FUND`, `ACCOUNT_TYPE_UNIFIED` |
-|>> origb |string |Original balance in USD |
+|>> origb |string |Original balance in MYR |
 |>> quoteb |string |Balance in quoted coin (the coin specified in the request parameter) |
 |>> stat |integer |Whether there was an exception when requesting downstream data. `0`: normal, non-zero: exception occurred |
 

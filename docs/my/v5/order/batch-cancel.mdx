@@ -20,7 +20,7 @@ This endpoint allows you to cancel more than one open order in a single request.
 |:----- |:-------|:-----|------ |
 |[category](../enum#category) |**true** |string |Product type `spot`|
 |request |**true** |array |Object |
-|> symbol |**true** |string |Symbol name, like `BTCUSDT`, uppercase only  |
+|> symbol |**true** |string |Symbol name, like `BTCMYR`, uppercase only  |
 |> orderId |false |string |Order ID. Either `orderId` or `orderLinkId` is required |
 |> orderLinkId |false |string |User customised order ID. Either `orderId` or `orderLinkId` is required |
 
@@ -63,11 +63,11 @@ Content-Type: application/json
     "category": "spot",
     "request": [
         {
-            "symbol": "BTCUSDT",
+            "symbol": "BTCMYR",
             "orderId": "1666800494330512128"
         },
         {
-            "symbol": "ATOMUSDT",
+            "symbol": "ATOMMYR",
             "orderLinkId": "1666800494330512129"
         }
     ]
@@ -91,13 +91,13 @@ Content-Type: application/json
         "list": [
             {
                 "category": "spot",
-                "symbol": "BTCUSDT",
+                "symbol": "BTCMYR",
                 "orderId": "1666800494330512128",
                 "orderLinkId": "spot-btc-03"
             },
             {
                 "category": "spot",
-                "symbol": "ATOMUSDT",
+                "symbol": "ATOMMYR",
                 "orderId": "",
                 "orderLinkId": "1666800494330512129"
             }

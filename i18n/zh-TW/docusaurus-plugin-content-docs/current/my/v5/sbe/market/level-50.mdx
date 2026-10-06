@@ -34,7 +34,7 @@ sidebar_position: 2
 **訂閱示例**
 
 ```json
-{"op": "subscribe", "args": ["ob.50.sbe.BTCUSDT"]}
+{"op": "subscribe", "args": ["ob.50.sbe.BTCMYR"]}
 ```
 
 **訂閱回報**
@@ -61,7 +61,7 @@ sidebar_position: 2
 | pkgType      | 7  | uint8 (`pkgTypeEnum`)    | integer       | 封包型別 (0 = snapshot, 1 = delta).                                                    |
 | asks         | 40 | group(`groupSize16Encoding`) | —         | 賣方 order book 更新, 最多 50 檔.                                                       |
 | bids         | 41 | group(`groupSize16Encoding`) | —         | 買方 order book 更新, 最多 50 檔.                                                       |
-| symbol       | 55 | varString8               | UTF-8         | 1 位長度 byte + 實際資料, 例如 `0x07 "BTCUSDT"`.                                       |
+| symbol       | 55 | varString8               | UTF-8         | 1 位長度 byte + 實際資料, 例如 `0x07 "BTCMYR"`.                                       |
 
 ### Asks Group
 | Field (id) | Type  | Description                                                             |
@@ -163,7 +163,7 @@ logging.basicConfig(
 # -------------------------------------------------------------------
 
 # L50 SBE order book topic
-TOPIC = "ob.50.sbe.BTCUSDT"
+TOPIC = "ob.50.sbe.BTCMYR"
 
 # Adjust URL for spot / contract environment as needed:
 WS_URL = "wss://stream.hata.io/v5/public-sbe/spot"
@@ -453,7 +453,7 @@ import (
 
 const (
     WSURL   = "wss://stream.hata.io/v5/market/sbe"
-    CHANNEL = "ob.50.sbe.BTCUSDT"
+    CHANNEL = "ob.50.sbe.BTCMYR"
 )
 
 func toReal(mantissa int64, exponent int8) float64 {

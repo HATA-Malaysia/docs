@@ -8,13 +8,12 @@ sidebar_position: 8
 * **Rate Limit:** 10 req/s (UID)
 :::
 
-Query the user's interest-rate coupons (`interestCards`) and Dual Assets reward cards (`awardCards`, e.g. trial funds / zero-cost vouchers) for the given product category.
+Query the user's interest-rate coupons (`interestCards`) for the given product category.
 
 Returned cards include all states: `InUse`, `NotUse`, `Expired`, and `AlreadyUsed`.
 
 To apply a coupon when placing an order, pass its `awardId` and `specCode` in the `interestCard` field of the corresponding place-order request:
 - `FlexibleSaving` → [Place Order](./create-order)
-- `DualAssets` → [Place Order](../../advanced-earn/dual-asset/create-order)
 
 ### HTTP Request
 <APIEndpoint method="GET" url="/v5/earn/coupons" />
@@ -22,7 +21,7 @@ To apply a coupon when placing an order, pass its `awardId` and `specCode` in th
 ### Request Parameters
 | Parameter | Required | Type | Comments |
 |:----- |:-------|:-----|------ |
-|category|**true**|string|Product category: `FlexibleSaving`, `DualAssets`|
+|category|**true**|string|Product category: `FlexibleSaving`|
 
 ### Response Parameters
 | Parameter | Type | Comments |
@@ -41,20 +40,7 @@ To apply a coupon when placing an order, pass its `awardId` and `specCode` in th
 |> limitPnl|string|Bonus interest cap|
 |> positionEffectiveAmount|string|Effective principal amount for the bonus calculation|
 |> productId|integer|Linked product ID; populated for `InUse` / `AlreadyUsed`, `0` otherwise|
-|> category|string|Product category the coupon applies to: `FlexibleSaving`, `DualAssets`|
-|awardCards|array|Dual Assets reward card list (trial fund / zero-cost voucher)|
-|> awardId|integer|Reward card unique ID|
-|> specCode|string|Reward card spec code|
-|> claimedAt|integer|Claim time (Unix seconds)|
-|> usedAt|integer|Use time (Unix seconds); `0` if not yet used|
-|> expireAt|integer|Expiry time (Unix seconds)|
-|> status|string|Card status. Same semantics as `interestCards > status`|
-|> amount|string|Trial / zero-cost voucher amount|
-|> limitPnlPercentage|string|PnL percentage cap, e.g. `"0.23"` = 23%|
-|> baseCoin|string|Base coin name|
-|> quoteCoin|string|Quote coin name|
-|> direction|integer|Dual Assets direction: `1` = BuyLow, `2` = SellHigh|
-|> category|string|Product category the card applies to: `FlexibleSaving`, `DualAssets`|
+|> category|string|Product category the coupon applies to: `FlexibleSaving`|
 
 ---
 
@@ -113,8 +99,7 @@ X-BAPI-RECV-WINDOW: 5000
                 "productId": 0,
                 "category": "FlexibleSaving"
             }
-        ],
-        "awardCards": []
+        ]
     },
     "retExtInfo": {},
     "time": 1759983699446

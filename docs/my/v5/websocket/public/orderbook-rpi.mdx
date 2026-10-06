@@ -12,7 +12,7 @@ Subscribe to the orderbook stream including RPI quote
 Level 50 data, push frequency: **100ms**<br/>
 
 **Topic:**<br/>
-`orderbook.rpi.{symbol}` e.g., orderbook.rpi.BTCUSDT
+`orderbook.rpi.{symbol}` e.g., orderbook.rpi.BTCMYR
 
 ### Response Parameters
 | Parameter | Type | Comments|
@@ -43,7 +43,7 @@ Level 50 data, push frequency: **100ms**<br/>
 {
     "op": "subscribe",
     "args": [
-        "orderbook.rpi.BTCUSDT"
+        "orderbook.rpi.BTCMYR"
     ]
 }
 ```
@@ -67,11 +67,11 @@ Level 50 data, push frequency: **100ms**<br/>
 
 ```json
 {
-    "topic": "orderbook.rpi.BTCUSDT",
+    "topic": "orderbook.rpi.BTCMYR",
     "ts": 1752472188075,
     "type": "delta",
     "data": {
-        "s": "BTCUSDT",
+        "s": "BTCMYR",
         "b": [
             [
                 "121975.1",

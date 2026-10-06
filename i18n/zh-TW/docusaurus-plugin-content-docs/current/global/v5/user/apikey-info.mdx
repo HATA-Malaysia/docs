@@ -31,11 +31,7 @@ sidebar_position: 5
 |> Derivatives |array |`DerivativesTrade` |
 |> Exchange |array |兌換的權限 `ExchangeHistory`|
 |> Earn |array |理財產品的權限 `Earn`|
-|> FiatP2P |array |P2P `FiatP2POrder`, `Advertising` |
-|> FiatBitPay |array |Hata Pay `FaitPayOrder`。不支持子帳戶，總是 `[]`|
 |> FiatConvertBroker |array |數法兌換權限(僅支援經紀商) `FiatConvertBrokerOrder` |
-|> BitCard |array |Hata卡權限, `BitCard`. 不支持子帳戶，總是`[]`|
-|> ByXPost |array |社區帖子, `ByXPost`. 不支持子帳戶，總是`[]`|
 |> Affiliate |array |代理商權限. 僅代理商可以擁有此權限, 否則總是`[]` |
 |> BlockTrade |array |大宗交易的權限. 不支持子帳戶，總是[]|
 |ips |array |綁定的IP|
@@ -112,27 +108,12 @@ X-BAPI-SIGN: XXXXXX
             "Exchange": [
                 "ExchangeHistory"
             ],
-            "NFT": [],
             "Affiliate": [],
             "Earn": [
                 "Earn"
             ],
-            "FiatP2P": [
-                "FiatP2POrder",
-                "Advertising"
-            ],
             "FiatConvertBroker": [
                 "FiatConvertBrokerOrder"
-            ],
-            "FiatGlobalPay": [],
-            "FiatBitPay": [
-                "FaitPayOrder"
-            ],
-            "BitCard": [
-                "BitCard"
-            ],
-            "ByXPost": [
-                "ByXPost"
             ]
         },
         "ips": [

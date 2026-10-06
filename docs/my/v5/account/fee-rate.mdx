@@ -12,7 +12,7 @@ Get the trading fee rate.
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
 |category |**true** |string |Product type. `spot`|
-|symbol |false |string |Symbol name, like `BTCUSDT`, uppercase only|
+|symbol |false |string |Symbol name, like `BTCMYR`, uppercase only|
 
 ### Response Parameters
 | Parameter | Type | Comments|
@@ -32,7 +32,7 @@ Get the trading fee rate.
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/account/fee-rate?symbol=ETHUSDT HTTP/1.1
+GET /v5/account/fee-rate?symbol=ETHMYR HTTP/1.1
 Host: api.hata.io
 X-BAPI-SIGN: XXXXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
@@ -54,7 +54,7 @@ X-BAPI-RECV-WINDOW: 5000
     "result": {
         "list": [
             {
-                "symbol": "ETHUSDT",
+                "symbol": "ETHMYR",
                 "takerFeeRate": "0.0006",
                 "makerFeeRate": "0.0001"
             }

@@ -60,13 +60,7 @@ import TabItem from '@theme/TabItem';
             <td>> <a href="../enum#symboltype">symbolType</a></td><td>string</td><td> 交易對所屬區域</td>
         </tr>
         <tr>
-            <td>> xstockMultiplier</td><td>string</td><td>股票代幣係數<li>僅適用於"symbolType"=<code>xstocks</code>交易對<br/>關係: 股票價格 = 代幣價格 / 係數; 股票數量 = 代幣數量 * 係數</li><li>默認值: "1"</li></td>
-        </tr>
-        <tr>
             <td>> <a href="../enum#status">status</a></td><td>string</td><td>交易對狀態 </td>
-        </tr>
-        <tr>
-            <td>> <a href="../enum#margintrading">marginTrading</a></td><td>string</td><td>該幣對是否支持槓桿交易 <ul><li>該字段僅用於說明不同帳戶類型下某個幣對是否支持槓桿交易</li><li>您可能會遇到某個幣對支持槓桿交易, 但是不支持單邊買入或者賣出, 這種情況下您需要前往<a href="/my/v5/account/collateral-info">查詢抵押品信息 (UTA)</a>確認目標幣種是否可借貸</li></ul></td>
         </tr>
          <tr>
             <td>> stTag</td><td>string</td><td>幣對是否存在<a href="https://support.hata.io">特殊處理(ST)標籤</a>. <code>0</code>: 否, <code>1</code>: 是 </td>
@@ -127,7 +121,7 @@ import TabItem from '@theme/TabItem';
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/market/instruments-info?category=spot&symbol=BTCUSDT HTTP/1.1
+GET /v5/market/instruments-info?category=spot&symbol=BTCMYR HTTP/1.1
 Host: api.hata.io
 ```
 
@@ -150,12 +144,11 @@ Host: api.hata.io
         "list": [
             {
                 "symbolId": 9,
-                "symbol": "BTCUSDT",
+                "symbol": "BTCMYR",
                 "baseCoin": "BTC",
-                "quoteCoin": "USDT",
+                "quoteCoin": "MYR",
                 "innovation": "0",
                 "status": "Trading",
-                "marginTrading": "utaOnly",
                 "stTag": "0",
                 "lotSizeFilter": {
                     "basePrecision": "0.000001",
@@ -183,4 +176,3 @@ Host: api.hata.io
     "time": 1760027412300
 }
 ```
-

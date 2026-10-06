@@ -7,7 +7,7 @@ sidebar_position: 18
 Submit the originator's compliance information when a deposit triggers a Travel Rule review. After submission, the vendor completes the review and returns the resulting status.
 
 :::info
-Call this endpoint when a deposit record hits the Travel Rule compliance policy and the current `travel_rule_status` is `1` (pending counterparty info submission).
+Call this endpoint when a deposit record requires Travel Rule information and its `travelRuleStatus` is `1` (pending counterparty info submission).
 :::
 
 ### HTTP Request
@@ -18,7 +18,7 @@ Call this endpoint when a deposit record hits the Travel Rule compliance policy 
 |:----- |:-------|:-----|------ |
 |depositId |**true** |integer |Deposit record ID obtained from the deposit query API|
 |subAccountId |false |integer |Broker scenario: target sub-account UID. Pass `0` or omit to use the current account |
-|questionnaire |**true** |string |Travel Rule questionnaire info as a JSON string. Max 16384 bytes. Structure varies by compliance zone. See [Questionnaire](../withdraw/questionnaire) |
+|questionnaire |**true** |string |Travel Rule questionnaire as a JSON string, maximum 16,384 bytes. See [Questionnaire](../withdraw/questionnaire) |
 
 ### Response Parameters
 | Parameter | Type | Comments|
@@ -40,9 +40,9 @@ X-BAPI-SIGN: XXXXX
 Content-Type: application/json
 
 {
-    "deposit_id": 1234567890,
-    "sub_account_id": 0,
-    "questionnaire": "{\"walletType\":0,\"vaspCode\":\"BINANCEUS_VASP\",\"legalType\":\"individual\",\"firstName\":\"John\",\"lastName\":\"Smith\",\"transactionPurpose\":\"Personal investment in long-term holdings\"}"
+    "depositId": 1234567890,
+    "subAccountId": 0,
+    "questionnaire": "{\"walletType\":0,\"vaspCode\":\"others\",\"legalType\":\"individual\",\"isSelfWallet\":false,\"firstName\":\"Alex\",\"lastName\":\"Tan\",\"poiType\":\"PASSPORT\",\"poiNumber\":\"A12345678\",\"address\":\"10 Example Street\",\"addressPostalCode\":\"50000\",\"transactionPurpose\":\"Transfer from a personal trading account\"}"
 }
 ```
 
@@ -59,7 +59,7 @@ Content-Type: application/json
     "retCode": 0,
     "retMsg": "OK",
     "result": {
-        "travel_rule_status": 2
+        "travelRuleStatus": 2
     },
     "retExtInfo": {},
     "time": 1672197228408

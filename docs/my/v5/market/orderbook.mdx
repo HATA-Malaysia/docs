@@ -21,7 +21,7 @@ Query for orderbook depth data.
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
 |[category](../enum#category) |**true** |string |Product type. `spot` |
-|symbol |**true** |string |Symbol name, like `BTCUSDT`, uppercase only|
+|symbol |**true** |string |Symbol name, like `BTCMYR`, uppercase only|
 |limit |false |integer |Limit size for each bid and ask<ul><li>`spot`: [`1`, `1000`]. Default: `1`.</li></ul>|
 
 ### Response Parameters
@@ -48,7 +48,7 @@ Query for orderbook depth data.
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/market/orderbook?category=spot&symbol=BTCUSDT HTTP/1.1
+GET /v5/market/orderbook?category=spot&symbol=BTCMYR HTTP/1.1
 Host: api.hata.io
 ```
 
@@ -66,7 +66,7 @@ Host: api.hata.io
     "retCode": 0,
     "retMsg": "OK",
     "result": {
-        "s": "BTCUSDT",
+        "s": "BTCMYR",
         "a": [
             [
                 "65557.7",

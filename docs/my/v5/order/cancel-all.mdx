@@ -17,7 +17,7 @@ Cancel all open orders
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
 |[category](../enum#category) |**true** |string |Product type. `spot` |
-|symbol |false|string |Symbol name, like `BTCUSDT`, uppercase only|
+|symbol |false|string |Symbol name, like `BTCMYR`, uppercase only|
 |orderFilter |false |string |<ul><li>category=`spot`, you can pass `Order`, `tpslOrder`, `StopOrder`, `OcoOrder`, `BidirectionalTpslOrder`<br/>If not passed, `Order` by default</li></ul>|
 
 :::info
@@ -51,7 +51,7 @@ Content-Type: application/json
 
 {
   "category": "spot",
-  "symbol": "BTCUSDT"
+  "symbol": "BTCMYR"
 }
 ```
 

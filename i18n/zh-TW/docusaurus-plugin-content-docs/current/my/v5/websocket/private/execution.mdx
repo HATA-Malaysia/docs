@@ -49,7 +49,6 @@ sidebar_position: 2
 |> feeRate |string |手續費率|
 |> blockTradeId |string |大宗交易的订单 ID ，使用 paradigm 进行大宗交易时生成的 ID |
 |> closedSize |string |平倉數量 |
-|> extraFees |List |交易費率。目前，僅針對kyc=Indian用戶或在印尼網站的現貨訂單或在歐盟站的現貨法定貨幣訂單返回此數據。在其他情況下，傳回空字串。字段枚舉: [feeType](../../enum#extrafeesfeetype), [subFeeType](../../enum#extrafeessubfeetype)
 |> seq |long |序列號, 用於關聯成交和倉位的更新<ul><li>同一時間有多筆成交, seq相同</li><li>不同的幣對會存在相同seq, 可以使用seq + symbol來做唯一性識別</li></ul>|
 |> feeCurrency |string |交易費用貨幣|
 
@@ -75,7 +74,7 @@ sidebar_position: 2
     "data": [
         {
             "category": "spot",
-            "symbol": "XRPUSDT",
+            "symbol": "XRPMYR",
             "execFee": "0.005061",
             "execId": "7e2ae69c-4edf-5800-a352-893d52b446aa",
             "execPrice": "0.3374",
@@ -97,9 +96,8 @@ sidebar_position: 2
             "execTime": "1672364174443",
             "isLeverage": "0",
             "closedSize": "25",
-            "extraFees":[{"feeCoin":"USDT","feeType":"GST","subFeeType":"IND_GST","feeRate":"0.0000675","fee":"0.006403779"}],
             "seq": 4688002127,
-            "feeCurrency": "USDT"
+            "feeCurrency": "MYR"
         }
     ]
 }

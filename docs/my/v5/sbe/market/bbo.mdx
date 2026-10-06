@@ -25,12 +25,12 @@ sidebar_position: 1
 ```json
 {
   "op": "subscribe",
-  "args": ["ob.rpi.1.sbe.BTCUSDT"]
+  "args": ["ob.rpi.1.sbe.BTCMYR"]
 }
 ```
 
 - Topic format: `ob.rpi.1.sbe.<symbol>`
-- Example symbols: `BTCUSDT`, `ETHUSDT`, etc.
+- Example symbols: `BTCMYR`, `ETHMYR`, etc.
 
 ### Subscription confirmation
 
@@ -47,7 +47,7 @@ sidebar_position: 1
 ### Receive data
 
 ```text
-b"R\x00 N\x01\x00\x00\x00\xdb\x84\xd0k\x00\x00\x00\x00f\xb7\x003\x99\x01\x00\x00\x02\x06\xa1\xcb\xa1\x00\x00\x00\x00\x00\xe7\xda\x0b\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04\xc8\xa1\x00\x00\x00\x00\x00 N\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x008\x01\x00\x00\x00\x00\x00\x00v\xba\x003\x99\x01\x00\x00\x07BTCUSDT"
+b"R\x00 N\x01\x00\x00\x00\xdb\x84\xd0k\x00\x00\x00\x00f\xb7\x003\x99\x01\x00\x00\x02\x06\xa1\xcb\xa1\x00\x00\x00\x00\x00\xe7\xda\x0b\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04\xc8\xa1\x00\x00\x00\x00\x00 N\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x008\x01\x00\x00\x00\x00\x00\x00v\xba\x003\x99\x01\x00\x00\x07BTCMYR"
 ```
 
 ### Decode example
@@ -72,7 +72,7 @@ b"R\x00 N\x01\x00\x00\x00\xdb\x84\xd0k\x00\x00\x00\x00f\xb7\x003\x99\x01\x00\x00
   "bid_rpi_size": 0,
   "u": 312,
   "ts": 1757497309814,
-  "symbol": "BTCUSDT",
+  "symbol": "BTCMYR",
   "parsed_length": 98
 }
 ```
@@ -117,7 +117,7 @@ b"R\x00 N\x01\x00\x00\x00\xdb\x84\xd0k\x00\x00\x00\x00f\xb7\x003\x99\x01\x00\x00
 | 12 | bidRpiSize      | int64 | Best bid size (RPI) mantissa            |
 | 13 | priceExponent   | int8  | Price exponent                          |
 | 14 | sizeExponent    | int8  | Size exponent                           |
-| 55 | symbol          | varStr| Trading pair (e.g., `BTCUSDT`)          |
+| 55 | symbol          | varStr| Trading pair (e.g., `BTCMYR`)          |
 
 ---
 
@@ -207,7 +207,7 @@ logging.basicConfig(
 )
 
 # Change symbol/topic as you wish
-TOPIC = "ob.rpi.1.sbe.BTCUSDT"
+TOPIC = "ob.rpi.1.sbe.BTCMYR"
 WS_URL = "wss://stream.hata.io/v5/public-sbe/spot"
 
 

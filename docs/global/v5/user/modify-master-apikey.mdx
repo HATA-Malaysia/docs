@@ -8,7 +8,6 @@ Modify the settings of master api key. Use the api key pending to be modified to
 :::tip
 The API key must have one of the below permissions in order to call this endpoint..
 * master API key: "Account Transfer", "Subaccount Transfer", "Withdrawal"
-* For Read_Write apikey, adding or deleting FiatP2P, FiatBitPay, and FiatConvertBroker is prohibited.
 :::
 
 :::info
@@ -29,11 +28,7 @@ Only the api key that calls this interface can be modified
 |> Options |false |array |USDC Contract. ["OptionsTrade"]|
 |> Exchange |false |array |Convert. ["ExchangeHistory"] |
 |> Earn |false |array |Earn product. ["Earn"]|
-|> FiatP2P |false |array |P2P ["FiatP2POrder", "Advertising"] |
-|> FiatBitPay |false |array |Hata Pay ["FaitPayOrder"] |
 |> FiatConvertBroker |false |array |Fiat convert ["FiatConvertBrokerOrder"] |
-|> BitCard |false|array |Hata card permission, ["BitCard"]|
-|> ByXPost |false|array |Community post permission, ["ByXPost"]|
 |> Affiliate |false |array |Affiliate permission. ["Affiliate"] <ul><li>This permission is only useful for affiliate</li><li>If you need this permission, make sure you remove all other permissions</li></ul> |
 |> Derivatives |false |array |["DerivativesTrade"]|
 |> BlockTrade |false |array |["BlockTrade"] |
@@ -56,10 +51,7 @@ Only the api key that calls this interface can be modified
 |> Exchange |array |Permission of convert |
 |> Earn |array |Permission of earn |
 |> Affiliate |array |Affiliate permission|
-|> FiatP2P |array |Permission of P2P|
-|> FiatBitPay |array |Permission of Hata pay|
 |> FiatConvertBroker |array |Permission of fiat convert|
-|> NFT |array |**Deprecated**, always `[]`|
 |> CopyTrading |array |**Deprecated**, always `[]`|
 |ips |array |IP bound|
 
@@ -100,9 +92,6 @@ Content-Type: application/json
             "BlockTrade": [],
             "Exchange": [
                 "ExchangeHistory"
-            ],
-            "NFT": [
-                "NFTQueryProductList"
             ]
         }
 }
@@ -151,10 +140,7 @@ Content-Type: application/json
             "Exchange": [
                 "ExchangeHistory"
             ],
-            "Earn": [],
-            "NFT": [
-                "NFTQueryProductList"
-            ]
+            "Earn": []
         },
         "ips": [
             "*"

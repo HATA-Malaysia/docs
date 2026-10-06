@@ -10,15 +10,15 @@ sidebar_position: 2
 ### Request Parameters
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
-|symbol |**true** |string |Coin Pair, such as EUR-USDT|
+|symbol |**true** |string |Coin Pair, such as MYR-BTC|
 
 ### Response Parameters
 | Parameter | Type | Comments|
 |:----- |:-----|----- |
 |result |array|Array of quotes|
 |> symbol |string|Trading pair symbol |
-|> fiat |string|Fiat currency of the trading pair (e.g: "EUR")|
-|> crypto |string|Cryptocurrency of the trading pair (e.g:"USDT")|
+|> fiat |string|Fiat currency of the trading pair (e.g: "MYR")|
+|> crypto |string|Cryptocurrency of the trading pair (e.g:"BTC")|
 |> timestamp |string|Unix timestamp|
 |> buys |array|Array of buy quote objects|
 |>> unitPrice |string|unitPrice: 1 crypto=x fiat|
@@ -33,7 +33,7 @@ sidebar_position: 2
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/fiat/reference-price HTTP/1.1
+GET /v5/fiat/reference-price?symbol=MYR-BTC HTTP/1.1
 Host: api.hata.io
 X-BAPI-SIGN: XXXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
@@ -54,9 +54,9 @@ X-BAPI-RECV-WINDOW: 5000
     "retCode": 0,
     "retMsg": "",
     "result": {
-        "symbol": "EUR-USDT",
-        "fiat": "EUR",
-        "crypto": "USDT",
+        "symbol": "MYR-BTC",
+        "fiat": "MYR",
+        "crypto": "BTC",
         "timestamp": "1765181161",
         "buys": [
             {

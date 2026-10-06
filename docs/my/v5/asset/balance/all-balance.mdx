@@ -17,7 +17,7 @@ You could get all coin balance of all account types under the master account, an
 |:----- |:-------|:-----|------ |
 |memberId|false |string |User Id. It is <b>required</b> when you use master api key to check sub account coin balance |
 |[accountType](../../enum#accounttype)|<b>true</b> |string |Account type |
-|coin |false |string |Coin name, uppercase only <ul><li>Query all coins if not passed</li><li>Can query multiple coins, separated by comma. `USDT,USDC,ETH`</li></ul>**Note:** this field is **mandatory** for accountType=`UNIFIED`, and supports up to 10 coins each request|
+|coin |false |string |Coin name, uppercase only <ul><li>Query all coins if not passed</li><li>Can query multiple coins, separated by comma. `MYR,ETH`</li></ul>**Note:** this field is **mandatory** for accountType=`UNIFIED`, and supports up to 10 coins each request|
 |withBonus |false |integer |`0`(default): not query bonus. `1`: query bonus  |
 
 ### Response Parameters
@@ -40,7 +40,7 @@ You could get all coin balance of all account types under the master account, an
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/asset/transfer/query-account-coins-balance?accountType=FUND&coin=USDC HTTP/1.1
+GET /v5/asset/transfer/query-account-coins-balance?accountType=FUND&coin=MYR HTTP/1.1
 Host: api.hata.io
 X-BAPI-SIGN: XXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
@@ -65,7 +65,7 @@ X-BAPI-RECV-WINDOW: 5000
         "accountType": "FUND",
         "balance": [
             {
-                "coin": "USDC",
+                "coin": "MYR",
                 "transferBalance": "0",
                 "walletBalance": "0",
                 "bonus": ""

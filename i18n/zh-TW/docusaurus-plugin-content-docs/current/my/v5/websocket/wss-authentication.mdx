@@ -122,7 +122,7 @@ ws.send(JSON.stringify({"req_id": "100001", "op": "ping"}));
     "req_id": "test", // 可選
     "op": "subscribe",
     "args": [
-        "orderbook.1.BTCUSDT"
+        "orderbook.1.BTCMYR"
     ]
 }
 ```
@@ -134,9 +134,9 @@ ws.send(JSON.stringify({"req_id": "100001", "op": "ping"}));
     "req_id": "test", // 可選
     "op": "subscribe",
     "args": [
-        "orderbook.1.BTCUSDT",
-        "publicTrade.BTCUSDT",
-        "orderbook.1.ETHUSDT"
+        "orderbook.1.BTCMYR",
+        "publicTrade.BTCMYR",
+        "orderbook.1.ETHMYR"
     ]
 }
 ```

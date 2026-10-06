@@ -119,28 +119,10 @@ X-Bapi-Limit-Reset-Timestamp: 1672738134824
         <th>請求方式</th><th>路徑</th><th></th><th>頻率</th><th>是否可提頻</th>
     </tr>
     <tr>
-        <td rowSpan="18">GET</td><td>/v5/account/wallet-balance</td><td>accountType=UNIFIED</td><td>50/s</td><td align="center">N</td>
+        <td rowSpan="11">GET</td><td>/v5/account/wallet-balance</td><td>accountType=UNIFIED</td><td>50/s</td><td align="center">N</td>
     </tr>
     <tr>
         <td>/v5/account/withdrawal</td><td></td><td>50/s</td><td align="center">N</td>
-    </tr>
-    <tr>
-        <td>/v5/account/borrow-history</td><td></td><td>50/s</td><td align="center">N</td>
-    </tr>
-    <tr>
-        <td>/v5/account/borrow</td><td></td><td>1/s</td><td align="center">N</td>
-    </tr>
-    <tr>
-        <td>/v5/account/repay</td><td></td><td>1/s</td><td align="center">N</td>
-    </tr>
-    <tr>
-        <td>/v5/account/no-convert-repay</td><td></td><td>1/s</td><td align="center">N</td>
-    </tr>
-    <tr>
-        <td>/v5/account/collateral-info</td><td></td><td>50/s</td><td align="center">N</td>
-    </tr>
-    <tr>
-        <td>/v5/asset/coin-greeks</td><td></td><td>50/s</td><td align="center">N</td>
     </tr>
     <tr>
         <td>/v5/account/transaction-log</td><td>accountType=UNIFIED</td><td>25/s</td><td align="center">N</td>
@@ -158,9 +140,6 @@ X-Bapi-Limit-Reset-Timestamp: 1672738134824
         <td>/v5/account/mmp-state</td><td></td><td>-</td><td align="center">N</td>
     </tr>
     <tr>
-        <td>/v5/account/pay-info</td><td></td><td>50/s</td><td align="center">N</td>
-    </tr>
-    <tr>
         <td>/v5/account/query-dcp-info</td><td></td><td>5/s</td><td align="center">N</td>
     </tr>
     <tr>
@@ -173,31 +152,13 @@ X-Bapi-Limit-Reset-Timestamp: 1672738134824
         <td>/v5/account/user-setting-config</td><td></td><td>50/s</td><td align="center">N</td>
     </tr>
     <tr>
-        <td rowSpan="10">POST</td><td>/v5/account/mmp-modify</td><td></td><td>5/s</td><td align="center">N</td>
+        <td rowSpan="4">POST</td><td>/v5/account/mmp-modify</td><td></td><td>5/s</td><td align="center">N</td>
     </tr>
     <tr>
         <td>/v5/account/mmp-reset</td><td></td><td>5/s</td><td align="center">N</td>
     </tr>
     <tr>
-        <td>/v5/account/quick-repayment</td><td></td><td>1/s</td><td align="center">N</td>
-    </tr>
-    <tr>
-        <td>/v5/account/set-collateral-switch</td><td></td><td>-</td><td align="center">N</td>
-    </tr>
-    <tr>
-        <td>/v5/account/set-collateral-switch-batch</td><td></td><td>5/s</td><td align="center">N</td>
-    </tr>
-    <tr>
-        <td>/v5/account/set-delta-mode</td><td></td><td>-</td><td align="center">N</td>
-    </tr>
-    <tr>
-        <td>/v5/account/set-hedging-mode</td><td></td><td>-</td><td align="center">N</td>
-    </tr>
-    <tr>
         <td>/v5/account/set-limit-px-action</td><td></td><td>10/s</td><td align="center">N</td>
-    </tr>
-    <tr>
-        <td>/v5/account/set-margin-mode</td><td></td><td>5/s</td><td align="center">N</td>
     </tr>
     <tr>
         <td>/v5/account/upgrade-to-uta</td><td></td><td>1/s</td><td align="center">N</td>
@@ -407,4 +368,3 @@ X-Bapi-Limit-Reset-Timestamp: 1672738134824
 - 若1s內的最後一次請求的批量訂單，部分超限，則超過的部分會失敗（報錯超過上限），未超過的部分會成功。例如，這1s中，limit還剩5，但是此時下了一個包含8個orders的批量請求，
 那麼前5個orders會下單成功，第6-8的orders，會報錯超過上限，下單失敗。
 :::
-

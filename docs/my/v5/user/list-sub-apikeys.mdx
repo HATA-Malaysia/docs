@@ -39,8 +39,6 @@ Query all api keys information of a sub UID.
 |>> Earn |array |Permission of earn product `Earn` |
 |>> Affiliate |array |Not applicable to sub account, always `[]` |
 |>> BlockTrade |array |Not applicable to subaccount, always `[]`|
-|>> NFT |array |**Deprecated**, always `[]`|
-|>> CopyTrading |array |**Deprecated**, always `[]`|
 |> secret |string |Always `"******"` |
 |> readOnly |boolean |`true`, `false`|
 |> deadlineDay |integer |The remaining valid days of api key. Only for those api key with no IP bound or the password has been changed |
@@ -98,15 +96,10 @@ Content-Type: application/json
                         "AccountTransfer",
                         "SubMemberTransferList"
                     ],
-                    "Options": [
-                        "OptionsTrade"
-                    ],
-                    "CopyTrading": [],
                     "BlockTrade": [],
                     "Exchange": [
                         "ExchangeHistory"
                     ],
-                    "NFT": [],
                     "Affiliate": [],
                     "Earn": []
                 },

@@ -12,7 +12,7 @@ Query aggregated **spot trade** analysis data for a symbol, including execution 
 ### Request Parameters
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
-|symbol |**true** |string |Symbol name, e.g. `BTCUSDT`, `ETHUSDT`|
+|symbol |**true** |string |Symbol name, e.g. `BTCMYR`, `ETHMYR`|
 |startTime |false |long |Query start time (ms)|
 |endTime |false |long |Query end time (ms)|
 
@@ -48,7 +48,7 @@ Query aggregated **spot trade** analysis data for a symbol, including execution 
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/account/trade-info-for-analysis?symbol=ETHUSDT HTTP/1.1
+GET /v5/account/trade-info-for-analysis?symbol=ETHMYR HTTP/1.1
 Host: api.hata.io
 X-BAPI-SIGN: XXXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
@@ -87,7 +87,7 @@ X-BAPI-RECV-WINDOW: 5000
         "sumSellExecFee": "0",
         "netExecQty": "0",
         "sumExecQty": "0",
-        "settleCoin": "USDT",
+        "settleCoin": "MYR",
         "sumExecValue": "0",
         "sumSellExecValue": "0",
         "sumBuyOrderQty": "0",

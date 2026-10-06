@@ -15,8 +15,7 @@ API key需要"理財""權限
 ### 請求參數
 | 參數名稱   | 必填    | 類型     | 說明                                                                                     |
 |:-----------|:--------|:---------|-----------------------------------------------------------------------------------------|
-| category   | **true**| string   | `FlexibleSaving`,`OnChain`                                                    |
-| productId  | false   | string   | 產品 ID。**當 `category=OnChain` 時不支持傳入此參數**，否則會報錯。                    |
+| category   | **true**| string   | `OnChain`                                                    |
 | startTime  | false   | integer  | 開始時間戳 (ms)<ul><li>如果未提供 startTime 和 endTime，默認返回最近 7 天的數據。</li><li> 如果提供了 startTime 和 endTime，則結束時間與開始時間的差值必須小於或等於 7 天。</li></ul> |
 | endTime    | false   | integer  | 結束時間戳 (ms)                                                                         |
 | limit      | false   | integer  | 每頁數據大小限制. 範圍：[1, 100]。默認值：50                                            |
@@ -34,7 +33,7 @@ API key需要"理財""權限
 | > yieldType           | string   | 收益類型：`Normal`，`Bonus`（靈活僅支援 `Normal`）                                  |
 | > distributionMode    | string   | 分配類型：`Auto`，`Manual`，`Reinvest`<ul><li>`Auto`：每日自動分配 </li><li>`Manual`：用戶贖回時分配 </li><li>`Reinvest`：复投（尚不可用）</li> </ul> |
 |>effectiveStakingAmount | string | 有效持倉金額，例如：1000.00                                                             |
-| > orderId             | string   | 贖回訂單 UUID，对于`FlexibleSaving`,僅當 `distribution_mode` 為 `Manual` 時返回訂單 ID                        |
+| > orderId             | string   | 贖回訂單 UUID，对于`OnChain`,僅當 `distribution_mode` 為 `Manual` 時返回訂單 ID                        |
 | > status              | string   | 訂單狀態：`Pending`，`Success`，`Fail`                                                  |
 | > createdAt           | string   | 訂單創建時間 (ms)，例如：1684738540561                                                  |
 
@@ -44,7 +43,7 @@ API key需要"理財""權限
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/earn/yield?category=FlexibleSaving HTTP/1.1
+GET /v5/earn/yield?category=OnChain HTTP/1.1
 Host: api.hata.io
 X-BAPI-SIGN: XXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
@@ -73,7 +72,7 @@ Content-Type: application/json
         "yield": [
             {
                 "productId": "428",
-                "coin": "USDT",
+                "coin": "BTC",
                 "id": "1002096",
                 "amount": "0.0608",
                 "yieldType": "Normal",

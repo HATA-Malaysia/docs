@@ -12,7 +12,7 @@ The bot must be in a closeable state. Bots that are currently mid-investment cyc
 
 - **Settlement mode (`close_mode`):**<br/>
 `2`: Base token mode — convert all holdings to base tokens<br/>
-`3`: Quote token mode — convert all holdings to quote token (e.g. USDT)
+`3`: Quote token mode — convert all holdings to quote token (e.g. MYR)
 
 - **Rate limit:**<br/>
 3 requests per second per UID.
@@ -25,7 +25,7 @@ The bot must be in a closeable state. Bots that are currently mid-investment cyc
 | Parameter | Required | Type | Comments |
 |:----------|:---------|:-----|---------|
 |bot_id |**true** |string |DCA bot ID to close, obtained from [Create Spot DCA Bot](./create) response|
-|close_mode |**true** |string |Asset settlement mode: `2` Base token, `3` Quote token (e.g. USDT)|
+|close_mode |**true** |string |Asset settlement mode: `2` Base token, `3` Quote token (e.g. MYR)|
 
 ### Response Parameters
 | Parameter | Type | Comments |

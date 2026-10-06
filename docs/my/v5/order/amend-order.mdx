@@ -14,7 +14,7 @@ You can only modify **unfilled** or **partially filled** orders.
 | Parameter | Required | Type | Comments|
 |:----- |:-------|:-----|------ |
 |[category](../enum#category) |**true** |string |Product type `spot`|
-|symbol |**true** |string |Symbol name, like `BTCUSDT`, uppercase only |
+|symbol |**true** |string |Symbol name, like `BTCMYR`, uppercase only |
 |orderId |false |string |Order ID. Either `orderId` or `orderLinkId` is required |
 |orderLinkId |false |string |User customised order ID. Either `orderId` or `orderLinkId` is required |
 |triggerPrice |false |string |<ul><li>For spot, it is the TP/SL and Conditional order trigger price</li></ul>|
@@ -56,7 +56,7 @@ Content-Type: application/json
 
 {
     "category": "spot",
-    "symbol": "ETHUSDT",
+    "symbol": "ETHMYR",
     "orderLinkId": "spot-004",
     "triggerPrice": "1145",
     "qty": "0.15",

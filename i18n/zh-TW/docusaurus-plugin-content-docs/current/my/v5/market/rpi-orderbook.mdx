@@ -20,7 +20,7 @@ sidebar_position: 5.5
 | 參數 | 是否必需 | 類型 | 說明|
 |:----- |:-------|:-----|------ |
 |[category](../enum#category) |false |string |產品類型. `spot`|
-|symbol |**true** |string |交易對名稱，例如“BTCUSDT”，僅限大寫|
+|symbol |**true** |string |交易對名稱，例如“BTCMYR”，僅限大寫|
 |limit |**true** |integer |深度限制: [1, 50]|
 
 ### 響應參數
@@ -48,7 +48,7 @@ sidebar_position: 5.5
 <TabItem value="http" label="HTTP">
 
 ```http
-GET /v5/market/rpi_orderbook?category=spot&symbol=BTCUSDT HTTP/1.1
+GET /v5/market/rpi_orderbook?category=spot&symbol=BTCMYR HTTP/1.1
 Host: api.hata.io
 ```
 
@@ -80,7 +80,7 @@ Host: api.hata.io
     "retCode": 0,
     "retMsg": "OK",
     "result": {
-        "s": "BTCUSDT",
+        "s": "BTCMYR",
         "a": [
             [
                 "116600.00",

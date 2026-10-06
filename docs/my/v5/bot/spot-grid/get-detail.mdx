@@ -35,9 +35,9 @@ Only present for bots in `RUNNING` state.
 |debug_msg |string |Debug message (testnet only)|
 |detail |object |Grid bot detail object (see below)|
 |> grid_id |integer |Grid bot ID|
-|> symbol |string |Trading pair (e.g. `BTCUSDT`)|
+|> symbol |string |Trading pair (e.g. `BTCMYR`)|
 |> base_token |string |Base token symbol (e.g. `BTC`)|
-|> quote_token |string |Quote token symbol (e.g. `USDT`)|
+|> quote_token |string |Quote token symbol (e.g. `MYR`)|
 |> status |string |Bot lifecycle status: `RAW`, `REJECTED`, `NEW`, `INITIALIZING`, `RUNNING`, `CANCELLING`, `COMPLETED`|
 |> max_price |string |Grid upper price bound (decimal string)|
 |> min_price |string |Grid lower price bound (decimal string)|
@@ -101,9 +101,9 @@ Content-Type: application/json
         "status_code": 200,
         "detail": {
             "grid_id": "612340768081708828",
-            "symbol": "MNTUSDT",
+            "symbol": "MNTMYR",
             "base_token": "MNT",
-            "quote_token": "USDT",
+            "quote_token": "MYR",
             "total_investment": "200",
             "total_profit": "40.4186",
             "max_price": "1.0968",
