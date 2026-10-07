@@ -1,0 +1,67 @@
+---
+title: Padam Kunci API Subakaun
+sidebar_label: Padam Kunci API Subakaun
+sidebar_position: 9
+---
+
+Padam kunci API subakaun. Gunakan kunci API subakaun yang ingin dipadam untuk memanggil titik akhir ini, atau gunakan kunci API akaun induk
+untuk memadam kunci API subakaun yang berkenaan
+
+:::tip
+Kunci API mesti mempunyai sekurang-kurangnya satu kebenaran berikut untuk memanggil titik akhir ini.
+* Kunci API subakaun: "Account Transfer", "Sub Member Transfer"
+* Kunci API akaun induk: "Account Transfer", "Sub Member Transfer", "Withdrawal"
+:::
+
+:::danger
+AWAS! Kunci API subakaun akan terus menjadi tidak sah selepas titik akhir ini dipanggil.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/user/delete-sub-api" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|apikey |false |string |Kunci API subakaun <ul><li>Anda mesti memberikan parameter ini apabila menggunakan akaun induk untuk mengurus tetapan kunci API subakaun</li><li>Jika anda memanggil titik akhir ini dengan kunci API Sub UID yang berkenaan, parameter `apikey` tidak boleh diberikan; jika tidak, ralat akan dipulangkan</li></ul> |
+
+### Parameter Respons
+Tiada
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/user/delete-sub-api HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1676431922953
+X-BAPI-RECV-WINDOW: 5000
+X-BAPI-SIGN: XXXXXX
+Content-Type: application/json
+
+{
+
+}
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {},
+    "retExtInfo": {},
+    "time": 1676431924719
+}
+```
+

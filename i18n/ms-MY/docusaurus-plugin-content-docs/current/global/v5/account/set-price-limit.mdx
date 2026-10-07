@@ -1,0 +1,93 @@
+---
+title: Tetapkan Tingkah Laku Had Harga
+sidebar_label: Tetapkan Tingkah Laku Had Harga
+sidebar_position: 20
+---
+Anda boleh mengkonfigurasi tindakan sistem apabila harga pesanan had anda melebihi bida tertinggi atau ask terendah.
+Anda boleh menyemak konfigurasi semasa melalui [Dapatkan Tetapan Tingkah Laku Dagangan](/global/v5/account/get-user-setting-config).
+Ketahui lebih lanjut tentang had harga [spot](https://support.hata.io) dan [niaga hadapan](https://support.hata.io) di pusat bantuan.
+
+---
+
+Dengan x% ialah [priceLimitRatioX](/global/v5/market/instrument) dan y% ialah [priceLimitRatioY](/global/v5/market/instrument):
+
+Spot
+* **Harga belian maksimum**: *Min[Max(Index Price, Index Price × (1 + x%) + 2-Minute Average Premium), Index Price × (1 + y%)]*
+* **Harga jualan minimum**: *Max[Min(Index Price, Index Price × (1 – x%) + 2-Minute Average Premium), Index Price × (1 – y%)]*
+
+Niaga hadapan
+* **Harga belian maksimum** = *min(Mark × (1 + Y), max(Index, Mark × (1 + X) + α × max(0, Premium_avg)))*
+* **Harga jualan minimum** = *max(Mark × (1 - Y), min(Index, Mark × (1 - X) + α × min(0, Premium_avg)))*
+
+Dengan:
+* **Premium_avg**: Purata premium buku pesanan sepanjang 30 saat lalu, dikira setiap saat: *avg((Best Ask Price + Best Bid Price) / 2 − Mark Price)*
+* **α**: Faktor pemberat bagi premium purata. Nilai lalai ialah `1`. Hata boleh melaraskan parameter ini secara dinamik mengikut keadaan pasaran.
+
+:::info Tetapan Lalai
+*	Spot:
+**modifyEnable = false.** Jika harga pesanan melebihi had, sistem menolak permintaan. <br/>
+Sejajar dengan [Dapatkan Tingkah Laku Had Harga](./get-user-setting-config), dengan **lpaSpot = false, lpaPerp = true**
+
+*	Niaga hadapan:
+**modifyEnable = true.** Jika harga pesanan melebihi had, sistem akan melaraskan harga secara automatik kepada harga dibenarkan yang terdekat (iaitu bida tertinggi atau ask terendah).<br/>
+Sejajar dengan [Dapatkan Tingkah Laku Had Harga](./get-user-setting-config), dengan **lpaSpot = true, lpaPerp = false**
+
+* Menetapkan sama ada `linear` atau `inverse` akan mengubah tingkah laku untuk **semua niaga hadapan**.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/account/set-limit-px-action" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|category |**true** |string |`linear`, `inverse`, `spot`|
+|modifyEnable |**true** |boolean |`true`: benarkan sistem mengubah harga pesanan<br/>`false`: tolak permintaan pesanan anda|
+
+### Parameter Respons
+Tiada
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/account/set-limit-px-action HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1753255927950
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 52
+
+{
+    "category": "spot",
+    "modifyEnable": true
+}
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {},
+    "retExtInfo": {},
+    "time": 1753255927952
+}
+```

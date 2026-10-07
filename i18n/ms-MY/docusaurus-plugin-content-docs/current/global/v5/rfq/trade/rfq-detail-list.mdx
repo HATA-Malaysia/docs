@@ -1,0 +1,206 @@
+---
+title: Dapatkan Butiran RFQ
+sidebar_label: Dapatkan Butiran RFQ
+sidebar_position: 10.5
+---
+Dapatkan butiran RFQ terdahulu. **Sehingga 50 permintaan sesaat**
+:::info
+- Maklumat RFQ terdahulu diperoleh daripada pangkalan data, jadi mungkin terdapat kelewatan.
+- Jika kedua-dua rfqId dan rfqLinkId diberikan, hanya rfqId diambil kira.
+- Diisih mengikut createdAt secara menurun.
+:::
+
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/rfq/rfq-detail-list" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|rfqId |false |string |ID RFQ|
+|rfqLinkId |false |string |ID RFQ tersuai. Jika rfqLinkId dinyatakan, hanya data tiga bulan terakhir akan dicari|
+|status |false |string |Status RFQ: `Active` `PendingFill` `Canceled` `Filled` `Expired` `Failed`|
+|traderType |false |string |Jenis pedagang: `quote`, `request`. Lalai: `request` <ul><li>`request`: Pihak peminta, mencari RFQ yang anda hantar</li><li>`quote`: Pihak pemberi sebut harga, mencari RFQ yang anda terima</li></ul>|
+|startTime |false |integer |Masa mula dalam milisaat|
+|endTime |false |integer |Masa tamat dalam milisaat|
+|limit |false |integer |Bilangan item yang dikembalikan. [`1`, `100`]. Lalai: `50`|
+|cursor |false |string |Untuk penomboran halaman, gunakan cursor yang dikembalikan. Gunakan data asal yang dikembalikan semasa menandatangani dan URLEncode semasa menghantar permintaan|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|result |object ||
+|> cursor |string |Rujuk parameter permintaan `cursor`|
+|> list |array |Tatasusunan RFQ|
+|>> rfqId |string |ID RFQ|
+|>> rfqLinkId |string |ID RFQ tersuai. Maklumat pelanggan yang sensitif ini tidak didedahkan kepada umum. Rentetan kosong dikembalikan kepada pihak pemberi sebut harga|
+|>> counterparties |array of strings |Senarai pemberi sebut harga|
+|>> expiresAt |string |Masa tamat tempoh RFQ (ms)|
+|>> strategyType |string |Label RFQ|
+|>> status |string |Status RFQ: `Active` `PendingFill` `Canceled` `Filled` `Expired` `Failed`|
+|>> acceptOtherQuoteStatus |boolean |Sama ada menerima sebut harga bukan LP. Nilai lalai ialah `false`. `false`: Jangan terima sebut harga bukan LP. `true`: Terima sebut harga bukan LP|
+|>> execQuoteId |string |Dikembalikan untuk RFQ yang telah diisi. ID sebut harga yang dilaksanakan|
+|>> execQuoteSide |string |Dikembalikan untuk RFQ yang telah diisi. Arah sebut harga yang dilaksanakan: `Buy` atau `Sell`|
+|>> deskCode |string |Kod pengecam unik peminta RFQ, tidak dipaparkan jika `anonymous` ialah `true`|
+|>> anonymous |boolean |Sama ada RFQ tanpa nama|
+|>> createdAt |string |Masa dagangan dibuat dalam bentuk epoch (ms), contohnya 1650380963|
+|>> updatedAt |string |Masa dagangan dikemas kini dalam bentuk epoch (ms), contohnya 1650380964|
+|>> legs |array of objects |Transaksi gabungan|
+|>>> category |string |Kategori. Nilai sah termasuk `linear`, `option` dan `spot`|
+|>>> symbol |string |ID instrumen unik|
+|>>> side |string |Arah RFQ. Nilai sah ialah `Buy` dan `Sell`|
+|>>> qty |string |Kuantiti pesanan instrumen|
+|>> hedge |array of objects |Objek bahagian lindung nilai delta|
+|>>> category |string |Jenis produk. Pada mulanya hanya `linear` disokong (niaga hadapan kekal / penghantaran linear)|
+|>>> symbol |string |Nama kontrak lindung nilai, contohnya `BTCUSDT` (kekal) atau `BTC-27JUN25` (niaga hadapan penghantaran linear). Aset pendasar mesti sepadan dengan bahagian strategi utama. Lindung nilai merentas aset tidak disokong|
+|>>> side |string |Arah transaksi RFQ: `Buy`, `Sell`|
+|>>> qty |string |Kuantiti dagangan. Jika melebihi saiz posisi, posisi akan dibuka pada arah bertentangan|
+|>>> price |string |Harga pelaksanaan lindung nilai delta yang dikehendaki oleh pengambil, disampaikan kepada pembuat pasaran sebagai rujukan sahaja. Pembuat boleh menggantikan harga ini dalam `create-quote`. Pengesahan harga menggunakan logik harga had derivatif sedia ada; nilai di luar julat dibetulkan secara automatik|
+|>> quoteList |array of objects |Senarai sebut harga aktif. Hanya dikembalikan apabila `traderType` ialah `request`|
+|>>> quoteId |string |ID sebut harga|
+|>>> deskCode |string |Kod pengecam unik pemberi sebut harga, tidak dipaparkan jika `anonymous` ialah `true`|
+|>>> anonymous |boolean |Sama ada sebut harga tanpa nama|
+|>>> status |string |Status sebut harga: `Active` `PendingFill` `Canceled` `Filled` `Expired` `Failed`|
+|>>> createdAt |string |Masa sebut harga dibuat dalam bentuk epoch (ms), contohnya 1650380963|
+|>>> updatedAt |string |Masa sebut harga dikemas kini dalam bentuk epoch (ms), contohnya 1650380964|
+|>>> expiresAt |string |Masa tamat tempoh sebut harga (ms)|
+|>>> quoteBuyList |array of objects |Sebut harga arah `Buy`. Hanya dikembalikan apabila `traderType` ialah `request`|
+|>>>> category |string |Jenis produk: `spot`, `linear`, `option`|
+|>>>> symbol |string |ID instrumen unik|
+|>>>> price |string |Harga pesanan dalam mata wang sebut harga instrumen|
+|>>>> qty |string |Kuantiti pesanan instrumen|
+|>>>> isHedge |boolean |Sama ada bahagian ini bahagian lindung nilai|
+|>>> quoteSellList |array of objects |Sebut harga arah `Sell`. Hanya dikembalikan apabila `traderType` ialah `request`|
+|>>>> category |string |Jenis produk: `spot`, `linear`, `option`|
+|>>>> symbol |string |ID instrumen unik|
+|>>>> price |string |Harga pesanan dalam mata wang sebut harga instrumen|
+|>>>> qty |string |Kuantiti pesanan instrumen|
+|>>>> isHedge |boolean |Sama ada bahagian ini bahagian lindung nilai|
+|>> tradeLegs |array of objects |Maklumat pelaksanaan dagangan. Hanya bahagian dagangan anda sendiri dikembalikan|
+|>>> category |string |Kategori. Nilai sah termasuk `linear`, `option` dan `spot`|
+|>>> orderId |string |ID pesanan Hata|
+|>>> symbol |string |ID instrumen unik|
+|>>> side |string |Arah. Nilai sah ialah `Buy` dan `Sell`|
+|>>> price |string |Harga pelaksanaan|
+|>>> qty |string |Kuantiti pelaksanaan|
+|>>> markPrice |string |Harga tanda pada masa pelaksanaan. Bagi spot: harga indeks. Bagi opsyen: harga tanda aset pendasar|
+|>>> execFee |string |Yuran dalam mata wang asas yang dibayar oleh pengambil atau pembuat kepada bursa yang melaksanakan dagangan blok|
+|>>> extraFees |string |Yuran tambahan|
+|>>> execId |string |ID pelaksanaan (dagangan) unik daripada bursa|
+|>>> resultCode |integer |Kod status pesanan ini. `0` bermakna berjaya|
+|>>> resultMessage |string |Mesej ralat bagi `resultCode`. Kosong jika `resultCode` ialah `0`|
+|>>> rejectParty |string |Kosong jika status ialah `Filled`. `Taker` atau `Maker` jika status ialah `Rejected`. `hata` menunjukkan ralat di pihak Hata|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/rfq/rfq-detail-list HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1676430842094
+X-BAPI-RECV-WINDOW: 5000
+X-BAPI-SIGN: XXXXXX
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "cursor": "",
+        "list": [
+            {
+                "rfqId": "1756885055799241492396882271696580",
+                "rfqLinkId": "V2-Integration-Test-RFQ",
+                "counterparties": ["SPMAKERTEST"],
+                "expiresAt": "1756885655801",
+                "strategyType": "custom",
+                "status": "Filled",
+                "acceptOtherQuoteStatus": false,
+                "execQuoteId": "1757405933130044334361923221559805",
+                "execQuoteSide": "Buy",
+                "deskCode": "1nu9d1",
+                "anonymous": false,
+                "createdAt": "1756885055801",
+                "updatedAt": "1756885655802",
+                "legs": [
+                    {
+                        "category": "option",
+                        "symbol": "BTC-25JUL25-100000-C",
+                        "side": "Buy",
+                        "qty": "100"
+                    }
+                ],
+                "hedge": [
+                    {
+                        "category": "linear",
+                        "symbol": "BTCUSDT",
+                        "side": "Sell",
+                        "qty": "46",
+                        "price": "121500.0"
+                    }
+                ],
+                "quoteList": [
+                    {
+                        "quoteId": "1757405933130044334361923221559805",
+                        "deskCode": "SPMAKERTEST",
+                        "anonymous": false,
+                        "status": "Filled",
+                        "createdAt": "1757405933126",
+                        "updatedAt": "1757405999156",
+                        "expiresAt": "1757405993126",
+                        "quoteBuyList": [
+                            {
+                                "category": "option",
+                                "symbol": "BTC-25JUL25-100000-C",
+                                "price": "1250.5",
+                                "qty": "100",
+                                "isHedge": false
+                            },
+                            {
+                                "category": "linear",
+                                "symbol": "BTCUSDT",
+                                "price": "121500.0",
+                                "qty": "46",
+                                "isHedge": true
+                            }
+                        ],
+                        "quoteSellList": []
+                    }
+                ],
+                "tradeLegs": [
+                    {
+                        "category": "option",
+                        "orderId": "1234567890123456789",
+                        "symbol": "BTC-25JUL25-100000-C",
+                        "side": "Buy",
+                        "price": "1250.5",
+                        "qty": "100",
+                        "markPrice": "1248.0",
+                        "execFee": "0.5",
+                        "extraFees": "",
+                        "execId": "abcdef1234567890abcdef",
+                        "resultCode": 0,
+                        "resultMessage": "",
+                        "rejectParty": ""
+                    }
+                ]
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1756885352116
+}
+```
+

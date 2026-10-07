@@ -1,0 +1,94 @@
+---
+title: Dapatkan Buku Pesanan
+sidebar_label: Dapatkan Buku Pesanan
+sidebar_position: 8
+---
+
+Dapatkan gambaran penuh buku pesanan (kedalaman bida/tanya) bagi token hasil ramalan. Berguna untuk menganggarkan kesan terhadap harga sebelum membuat pesanan besar.
+
+:::info
+- Maksimum 20 ID token bagi setiap permintaan
+- Memulangkan semua aras harga berserta kuantiti tersedia
+- Jika hanya memerlukan harga terbaik semasa, gunakan [Dapatkan Harga Token](token-price)
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/alpha/prediction/order-book" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|tokenIds |**true** |array |Senarai ID token hasil. Maksimum 20|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|------ |
+|tokenId |string |ID token hasil|
+|bids |array |Pesanan belian diisih mengikut harga secara menurun|
+|> price |string |Harga bida|
+|> size |string |Kuantiti tersedia (unit pegangan)|
+|asks |array |Pesanan jualan diisih mengikut harga secara menaik|
+|> price |string |Harga tanya|
+|> size |string |Kuantiti tersedia (unit pegangan)|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/alpha/prediction/order-book HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1704067200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "tokenIds": ["token_yes_123"]
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": [
+        {
+            "tokenId": "token_yes_123",
+            "bids": [
+                {"price": "0.64", "size": "1000"},
+                {"price": "0.63", "size": "2500"}
+            ],
+            "asks": [
+                {"price": "0.66", "size": "800"},
+                {"price": "0.67", "size": "1500"}
+            ]
+        }
+    ],
+    "retExtInfo": {},
+    "time": 1704067200000
+}
+```
+

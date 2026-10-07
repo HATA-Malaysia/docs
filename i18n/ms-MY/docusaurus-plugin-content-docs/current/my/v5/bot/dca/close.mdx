@@ -1,0 +1,72 @@
+---
+title: Tutup Bot DCA
+sidebar_label: Tutup Bot DCA
+sidebar_position: 2
+---
+
+Tutup bot DCA (purata kos dolar) yang sedang berjalan dengan mod penyelesaian yang ditetapkan.
+
+:::info
+- **Syarat status bot:**<br/>
+Bot mesti berada dalam keadaan yang boleh ditutup. Bot yang sedang berada di tengah kitaran pelaburan mungkin tidak boleh ditutup (mengembalikan status_code=503).
+
+- **Mod penyelesaian (`close_mode`):**<br/>
+`2`: Mod token asas — tukarkan semua pegangan kepada token asas<br/>
+`3`: Mod token sebut harga — tukarkan semua pegangan kepada token sebut harga (cth. MYR)
+
+- **Had kadar:**<br/>
+3 permintaan sesaat bagi setiap UID.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/dca/close-bot" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----------|:---------|:-----|---------|
+|bot_id |**true** |string |ID bot DCA yang hendak ditutup, diperoleh daripada respons [Cipta Bot DCA Spot](./create)|
+|close_mode |**true** |string |Mod penyelesaian aset: `2` Token asas, `3` Token sebut harga (cth. MYR)|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----------|:-----|---------|
+|status_code |integer |`200` = berjaya, selain sifar = ralat|
+|bot_id |string |ID bot DCA yang ditutup|
+|close_mode |string |Mod penyelesaian yang digunakan, `DCA_BASE_MODE`, `DCA_QUOTE_MODE`|
+|debug_msg |string |Mesej nyahpepijat (testnet sahaja)|
+
+---
+
+### Contoh Permintaan
+
+```http
+POST /v5/dca/close-bot HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672211928338
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "bot_id": "612349292702654770",
+    "close_mode": 2
+}
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "status_code": 200,
+        "bot_id": "612349292702654770",
+        "close_mode": "DCA_BASE_MODE",
+        "debug_msg": ""
+    },
+    "retExtInfo": {},
+    "time": 1774518356929
+}
+```

@@ -1,0 +1,78 @@
+---
+title: Bayar Balik dengan Cagaran
+sidebar_label: Bayar Balik dengan Cagaran
+sidebar_position: 12
+---
+> Kebenaran: "Spot trade"<br/>
+> Had kadar UID: 1 permintaan / saat
+
+Jumlah bayaran balik bagi satu transaksi tertakluk pada had.
+Sila baca [pengumuman](https://hata.io/en/gb/announcements) ini sebelum membayar balik menggunakan cagaran. <br/>
+Apabila membayar balik menggunakan cagaran, Hata mengenakan yuran bayaran balik. Kadar yang dikenakan ialah kadar yang lebih tinggi antara yuran bayaran balik aset cagaran dengan aset hutang.
+Anda boleh memanggil endpoint ini: [Lihat kadar yuran mengikut aset](https://hata.io) untuk mendapatkan "reapyFee" apabila "pledgeEnable" = 1 bagi kadar yuran bayaran balik syiling.
+
+:::info
+** Logik pengimbangan mata wang tetap**
+* 1. Mengikut mata wang <ul><li>Pesanan dengan tarikh matang terdekat akan diisih secara menurun.</li><li> Jika tarikh matang sama, pesanan berkadar faedah lebih tinggi diberi keutamaan.</li><li> Jika kadar faedah juga sama, pesanan diproses secara rawak. Pesanan diproses satu demi satu. Bagi setiap pesanan, faedah dibayar dahulu, diikuti pokok.</li></ul>
+* 2. Mengikut pesanan <ul><li> Faedah dibayar dahulu, diikuti pokok.</li></ul>
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/crypto-loan-fixed/repay-collateral" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|loanId |false |string |ID kontrak pinjaman. Jika tidak diberikan, logik pengimbangan mata wang tetap akan digunakan.|
+|loanCurrency |**true** |string |Nama syiling pinjaman|
+|collateralCoin |**true** |string |Mata wang cagaran: Pisahkan beberapa mata wang cagaran dengan koma|
+|amount |**true** |string |Jumlah bayaran balik|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+Tiada
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/crypto-loan-fixed/repay-collateral HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1752656296791
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 50
+{
+  "loanCurrency": "ETH",
+  "amount": "0.1",
+  "collateralCoin":"USDT"
+}
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "ok",
+    "result": {},
+    "retExtInfo": {},
+    "time": 1756973819393
+}
+```

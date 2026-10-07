@@ -1,0 +1,156 @@
+---
+title: Dapatkan Butiran Pelan Pelaburan yang Menunggu Langganan
+sidebar_label: Dapatkan Butiran Pelan Pelaburan yang Menunggu Langganan
+sidebar_position: 2
+---
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/pwm/investment-plan/new-plan" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|planId|**true**|string|ID pelan pelaburan. Mestilah berstatus `PendingSubscription`|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|planId|string|Pengecam unik pelan pelaburan|
+|planName|string|Nama pelan pelaburan|
+|planType|string|Jenis pelan: `stable` / `advanced`|
+|status|string|Status pelan, sentiasa `PendingSubscription`|
+|source|string|Sumber pembuatan: `consultant` / `direct` / `institution`|
+|totalConfiguredAmountUsd|string|Jumlah pelaburan yang ditetapkan untuk pelan ini (penilaian USD)|
+|products|object|Butiran konfigurasi mengikut kategori produk|
+|> multiCoinsEarning|object|Konfigurasi simpanan fleksibel|
+|>> configuredAmountUsd|string|Jumlah yang ditetapkan untuk kategori ini (USD)|
+|>> items|array|Senarai konfigurasi produk|
+|>>> category|string|Jenis produk|
+|>>> productId|string|ID produk|
+|>>> coin|string|Syiling|
+|>>> configuredAmount|string|Jumlah pelaburan yang ditetapkan (syiling asas)|
+|>>> apr|string|Kadar pulangan tahunan semasa (nilai rujukan)|
+|> fixedYield|object|Konfigurasi pulangan tetap|
+|>> configuredAmountUsd|string|Jumlah yang ditetapkan untuk kategori ini (USD)|
+|>> items|array|Senarai konfigurasi produk|
+|>>> category|string|Jenis produk|
+|>>> productId|string|ID produk|
+|>>> coin|string|Syiling|
+|>>> configuredAmount|string|Jumlah pelaburan yang ditetapkan (syiling asas)|
+|>>> apr|string|Kadar pulangan tahunan|
+|>>> duration|int|Tempoh terkunci dalam hari|
+|> equityFunds|object|Konfigurasi dana ekuiti|
+|>> configuredAmountUsd|string|Jumlah yang ditetapkan untuk kategori ini (USD)|
+|>> items|array|Senarai konfigurasi dana|
+|>>> category|string|Jenis produk|
+|>>> productId|string|ID dana|
+|>>> fundName|string|Nama dana|
+|>>> coin|string|Syiling denominasi dana|
+|>>> configuredAmount|string|Jumlah pelaburan yang ditetapkan (syiling asas)|
+|>>> tags|array[string]|Tag dana|
+|>>> introduction|object|Maklumat pengenalan dana|
+|>>>> description|string|Penerangan pengenalan dana (dalam bahasa Inggeris)|
+|>>>> historicalYieldRateMax|string|Had atas kadar pulangan sejarah|
+|>>>> historicalYieldRateMin|string|Had bawah kadar pulangan sejarah|
+|>>>> sharpRatio|string|Nisbah Sharpe|
+|>>>> maxDrawback|string|Susut nilai maksimum (nilai negatif)|
+|>>>> lockupPeriod|string|Penerangan tempoh terkunci (dalam bahasa Inggeris)|
+|> onchainEarn|object|Konfigurasi pulangan dalam rantaian|
+|>> configuredAmountUsd|string|Jumlah yang ditetapkan untuk kategori ini (USD)|
+|>> items|array|Senarai konfigurasi produk|
+|>>> category|string|Jenis produk|
+|>>> productId|string|ID produk|
+|>>> coin|string|Syiling|
+|>>> configuredAmount|string|Jumlah pelaburan yang ditetapkan (syiling asas)|
+|>>> apr|string|Kadar pulangan tahunan semasa (nilai rujukan)|
+|createdTime|string|Cap masa pembuatan pelan (milisaat)|
+
+---
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/pwm/investment-plan/new-plan?planId=10003 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1741651200000
+X-BAPI-RECV-WINDOW: 5000
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "result": {
+        "planId": "10003",
+        "planName": "Aggressive Growth Plan",
+        "planType": "advanced",
+        "status": "PendingSubscription",
+        "source": "consultant",
+        "totalConfiguredAmountUsd": "500000.00",
+        "products": {
+            "multiCoinsEarning": {
+                "configuredAmountUsd": "100000.00",
+                "items": [
+                    {
+                        "category": "flexibleSavings",
+                        "productId": "430",
+                        "coin": "USDT",
+                        "configuredAmount": "100000.00",
+                        "apr": "0.05"
+                    }
+                ]
+            },
+            "fixedYield": {
+                "configuredAmountUsd": "80000.00",
+                "items": [
+                    {
+                        "category": "fundPoolPremium",
+                        "productId": "430",
+                        "coin": "USDT",
+                        "configuredAmount": "80000.00",
+                        "apr": "0.08",
+                        "duration": 30
+                    }
+                ]
+            },
+            "equityFunds": {
+                "configuredAmountUsd": "270000.00",
+                "items": [
+                    {
+                        "category": "equityFund",
+                        "productId": "2005",
+                        "fundName": "Market Neutral Alpha",
+                        "coin": "USDT",
+                        "configuredAmount": "270000.00",
+                        "tags": ["Delta Neutral", "Funding Rate"],
+                        "introduction": {
+                            "description": "A market-neutral strategy fund that generates stable returns through long-short hedging",
+                            "historicalYieldRateMax": "0.15",
+                            "historicalYieldRateMin": "0.08",
+                            "sharpRatio": "2.3",
+                            "maxDrawback": "-0.035",
+                            "lockupPeriod": "30 days"
+                        }
+                    }
+                ]
+            },
+            "onchainEarn": {
+                "configuredAmountUsd": "50000.00",
+                "items": [
+                    {
+                        "category": "onchainEarn",
+                        "productId": "430",
+                        "coin": "USDT",
+                        "configuredAmount": "50000.00",
+                        "apr": "0.075"
+                    }
+                ]
+            }
+        },
+        "createdTime": "1700800000000"
+    }
+}
+```

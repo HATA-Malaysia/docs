@@ -1,0 +1,88 @@
+---
+title: Dapatkan Sejarah Hasil Setiap Jam
+sidebar_label: Dapatkan Sejarah Hasil Setiap Jam
+sidebar_position: 6
+---
+:::info
+Kunci API memerlukan kebenaran "Earn"
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/hourly-yield" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|category|**true**|string|`OnChain`|
+| productId   | false    | string    | ID produk                                                                                                                      |
+| startTime   | false    | integer  | Cap masa mula (ms).<ul><li> 1. Jika kedua-duanya tidak diberikan, data 7 hari terakhir dipulangkan secara lalai.</li><li>2. Jika kedua-duanya diberikan, perbezaan antara endTime dan startTime tidak boleh melebihi 7 hari. </li></ul>                                                                                           |
+| endTime     | false    | integer  | Cap masa endTime (ms)                                                                                                              |
+| limit       | false    | integer  | Had bilangan rekod setiap halaman. Julat: [1, 100]. Lalai: 50                                                                            |
+| cursor      | false    | string  | Kursor; gunakan `nextPageCursor` yang dipulangkan untuk mendapatkan data halaman seterusnya.                                                       |
+
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|nextPageCursor |string |Rujuk parameter permintaan `cursor` |
+| list                    | array  | Objek                                                                                                     |
+| > productId             | string  | ID produk                                                                                                 |
+| > coin                  | string | Nama syiling: "BTC", "ETH"                                                                                               |
+| > id                    | string | Kunci unik (dijamin unik hanya bagi pengguna yang sama)                                              |
+| > amount                | string | Amaun hasil. Contoh: 10                                                                                                |
+| > effectiveStakingAmount| string | Amaun langganan berkuat kuasa, contohnya 1000.00                                                                    |
+| > status                | string | Status pesanan: `Pending`, `Success`, `Fail`                                                                 |
+| > hourlyDate               | string | Masa hasil setiap jam (ms), contohnya: 1755478800000                                                                                  |
+| > createdAt             | string | Masa pesanan dibuat dalam milisaat, contohnya 1684738540561                                                   |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/earn/hourly-yield?category=OnChain HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1739937044221
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "list": [
+            {
+                "productId": "428",
+                "coin": "BTC",
+                "amount": "0.060810502283105022",
+                "effectiveStakingAmount": "1000",
+                "hourlyDate": "1759989600000",
+                "status": "Success",
+                "createdAt": "1759989603000"
+            }
+        ],
+        "nextPageCursor": ""
+    },
+    "retExtInfo": {},
+    "time": 1759993045287
+}
+```

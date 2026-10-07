@@ -1,0 +1,80 @@
+---
+title: Dompet
+sidebar_label: Dompet
+sidebar_position: 4
+---
+
+Langgan aliran dompet untuk melihat perubahan pada dompet anda secara **masa nyata**.
+
+:::info
+* Tiada peristiwa petikan keadaan dihantar apabila langganan berjaya
+* Perubahan untung rugi belum direalisasikan tidak mencetuskan peristiwa
+:::
+
+
+**Topik:** `wallet`
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|id |string |ID mesej|
+|topic |string |Nama topik |
+|creationTime |number |Cap masa data dicipta (ms) |
+|data |array |Objek |
+|> accountType |string |Jenis akaun `UNIFIED`|
+|> totalEquity |string |Jumlah ekuiti akaun (MYR): ∑ nilai ekuiti setiap aset dalam MYR|
+|> totalWalletBalance |string |Jumlah baki dompet akaun (MYR): ∑ nilai baki dompet setiap aset dalam MYR|
+|> totalAvailableBalance |string |Baki tersedia akaun (MYR)|
+|> coin |array |Objek |
+|>> coin |string |Nama mata wang kripto, seperti BTC, ETH, MYR |
+|>> equity |string |Ekuiti mata wang kripto. Ekuiti aset dalam mata wang ini|
+|>> myrValue |string |Nilai mata wang kripto dalam MYR. Jika mata wang ini tidak boleh dijadikan cagaran, nilainya ialah 0|
+|>> walletBalance |string |Baki dompet mata wang kripto |
+|>> locked |string |Baki terkunci akibat pesanan Spot yang masih terbuka |
+|>> unrealisedPnl |string |Untung rugi belum direalisasikan |
+|>> cumRealisedPnl |string |Untung rugi direalisasikan terkumpul |
+|>> bonus |string |Bonus|
+|>> availableToWithdraw |string |Baki yang boleh dipindahkan. Lihat [Dapatkan Jumlah Boleh Pindah (Bersepadu)](/my/v5/account/unified-trans-amnt) |
+
+### Contoh Langganan
+```json
+{
+    "op": "subscribe",
+    "args": [
+        "wallet"
+    ]
+}
+```
+
+
+
+### Contoh Aliran
+
+```json
+{
+    "id": "592324d2bce751-ad38-48eb-8f42-4671d1fb4d4e",
+    "topic": "wallet",
+    "creationTime": 1700034722104,
+    "data": [
+        {
+            "totalEquity": "10262.91335023",
+            "totalWalletBalance": "9684.46297164",
+            "totalAvailableBalance": "9556.6056555",
+            "coin": [
+                {
+                    "coin": "BTC",
+                    "equity": "0.00102964",
+                    "myrValue": "36.70759517",
+                    "walletBalance": "0.00102964",
+                    "availableToWithdraw": "0.00102964",
+                    "unrealisedPnl": "0",
+                    "cumRealisedPnl": "-0.00000973",
+                    "bonus": "0",
+                    "locked": "0"
+                }
+            ],
+            "accountType": "UNIFIED"
+        }
+    ]
+}
+```

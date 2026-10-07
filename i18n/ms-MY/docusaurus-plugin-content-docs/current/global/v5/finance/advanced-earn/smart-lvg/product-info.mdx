@@ -1,0 +1,77 @@
+---
+title: Dapatkan Maklumat Produk
+sidebar_label: Dapatkan Maklumat Produk
+sidebar_position: 1
+---
+:::info
+Pengesahan tidak diperlukan. **Sehingga 50 permintaan** sesaat bagi setiap IP.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/advance/product" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|category|**true**|string|Kategori produk. `SmartLeverage`|
+|coin|false|string|Tapis mengikut aset pendasar, huruf besar sahaja, contohnya `BTC`, `ETH`|
+|duration|false|string|Tempoh produk, contohnya `1d`, `3d`, `6d`, `12d`|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+| category|string|Kategori produk|
+| list|array|Objek|
+| > category|string|Kategori produk|
+| > productId|string|ID produk|
+| > investCoin|string|Syiling pelaburan, contohnya `USDT`|
+| > underlyingAsset|string|Aset pendasar (rujukan harga), contohnya `BTC`, `ETH`|
+| > direction|string|Arah dagangan: `Long`, `Short`|
+| > leverage|string|Pengganda leveraj tetap, contohnya `3`, `5`|
+| > duration|string|Tempoh produk, contohnya `1d`, `3d`|
+| > subscribeStartAt|string|Masa mula langganan, cap masa Unix dalam ms|
+| > subscribeEndAt|string|Masa tamat langganan, cap masa Unix dalam ms|
+| > settlementTime|string|Masa penyelesaian, cap masa Unix dalam ms|
+| > expectReceiveAt|string|Jangkaan masa menerima pindahan, cap masa Unix dalam ms|
+| > minPurchaseAmount|string|Amaun minimum satu pesanan|
+| > remainingAmount|string|Kuota tersedia yang berbaki|
+| > orderPrecisionDigital|int|Ketepatan amaun pesanan|
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/advance/product?category=SmartLeverage&coin=BTC HTTP/1.1
+Host: api-global.hata.io
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "category": "SmartLeverage",
+        "list": [
+            {
+                "category": "SmartLeverage",
+                "productId": "13015",
+                "investCoin": "USDT",
+                "underlyingAsset": "BTC",
+                "direction": "Short",
+                "leverage": "10",
+                "duration": "7d",
+                "expectReceiveAt": "1775635800000",
+                "subscribeStartAt": "1775001600000",
+                "subscribeEndAt": "1775087999000",
+                "settlementTime": "1775635200000",
+                "minPurchaseAmount": "10",
+                "remainingAmount": "9994748366.907",
+                "orderPrecisionDigital": 4
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1775001977686
+}
+```

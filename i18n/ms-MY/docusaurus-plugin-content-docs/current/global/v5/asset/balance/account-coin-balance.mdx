@@ -1,0 +1,86 @@
+---
+title: Dapatkan Baki Satu Syiling
+sidebar_label: Dapatkan Baki Satu Syiling
+sidebar_position: 1
+---
+
+Dapatkan baki syiling tertentu dalam [jenis akaun](../../enum#accounttype) tertentu. Baki sub-UID juga boleh disemak.
+
+:::note important
+* Sewaktu turun naik pasaran yang melampau, endpoint ini mungkin mengalami kependaman yang lebih tinggi atau kelewatan sementara dalam penghantaran data.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/asset/transfer/query-account-coin-balance" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|memberId |false |string |UID. **Wajib** apabila menyemak baki sub-UID menggunakan kunci API akaun utama |
+|toMemberId |false |string |UID. **Wajib** apabila menyemak baki boleh pindah antara UID berbeza |
+|[accountType](../../enum#accounttype) |**true** |string |Jenis akaun|
+|[toAccountType](../../enum#accounttype) |false |string |Jenis akaun sasaran. **Wajib** apabila menyemak baki boleh pindah antara jenis akaun berbeza|
+|coin |**true** |string |Syiling, huruf besar sahaja|
+|withBonus |false |integer |`0`(lalai): tidak mendapatkan bonus. `1`: mendapatkan bonus|
+|withTransferSafeAmount|false |integer |Sama ada mahu menyemak jumlah selamat bagi pengeluaran/pindahan tertangguh <ul><li>`0`(lalai): false, `1`: true</li><li>Apakah [jumlah pengeluaran tertangguh](delay-amount#)?</li></ul> |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|accountType |string |Jenis akaun|
+|bizType |integer |Jenis perniagaan|
+|accountId |string |ID akaun|
+|memberId |string |UID|
+|balance |Object | |
+|> coin |string |Syiling|
+|> walletBalance |string |Baki dompet|
+|> transferBalance |string |Baki boleh pindah|
+|> bonus |string |bonus|
+|> transferSafeAmount |string |Jumlah selamat untuk dipindahkan. `""` jika tidak disemak|
+
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/asset/transfer/query-account-coin-balance?accountType=UNIFIED&coin=USDT&toAccountType=FUND HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: xxxxx
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1690254520644
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "accountType": "UNIFIED",
+        "bizType": 1,
+        "accountId": "1631385",
+        "memberId": "1631373",
+        "balance": {
+            "coin": "USDT",
+            "walletBalance": "11999",
+            "transferBalance": "11999",
+            "bonus": "0",
+            "transferSafeAmount": ""
+        }
+    },
+    "retExtInfo": {},
+    "time": 1690254521256
+}
+```

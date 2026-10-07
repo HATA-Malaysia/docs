@@ -1,0 +1,74 @@
+---
+title: Tetapkan Pembatalan Semua Pesanan Apabila Terputus
+sidebar_label: Tetapkan DCP
+sidebar_position: 11
+---
+
+:::info
+## Apakah Perlindungan Terputus Sambungan (DCP)?
+Berdasarkan sambungan websocket peribadi dan mekanisme denyut nadi, Hata menyediakan fungsi perlindungan apabila sambungan terputus.
+Pemasa bermula apabila sambungan terputus buat kali pertama. Jika pelayan Hata tidak menerima sambungan semula daripada klien
+dan denyut nadi "ping" tidak disambung semula dalam tempoh lebih daripada 10 saat (lalai), klien berada dalam keadaan "perlindungan terputus sambungan";
+semua pesanan aktif **niaga hadapan / spot / option** klien akan dibatalkan secara automatik. Jika klien menyambung semula dalam masa 10 saat
+dan meneruskan denyut nadi "ping", pemasa akan ditetapkan semula dan bermula semula apabila sambungan terputus seterusnya.
+
+## Cara mengaktifkan DCP
+* Untuk mengaktifkan atau menyahaktifkannya, hubungi pengurus pelanggan anda bagi mendapatkan nasihat dan membuat permohonan. Tetingkap masa lalai ialah 10 saat.
+* Ciri DCP hanya tersedia untuk klien Ins. Klien VIP tidak boleh menggunakan ciri ini.
+
+## Produk yang terpakai
+Berkuat kuasa untuk **Perpetual Inverse / Niaga Hadapan Inverse / Perpetual USDT / Niaga Hadapan USDT / Perpetual USDC / Niaga Hadapan USDC / Spot / option**
+:::
+
+:::tip
+Selepas permintaan berjaya dihantar, sistem memerlukan sedikit masa untuk menguatkuasakan tetapan. Disyorkan supaya anda menyemak atau menetapkannya semula selepas 10 saat.
+:::
+
+* Gunakan [endpoint ini](/global/v5/account/dcp-info) untuk mendapatkan konfigurasi DCP semasa anda.
+* Sambungan websocket peribadi anda **mesti** melanggan [topik "dcp"](../websocket/private/dcp) agar DCP dapat dicetuskan.
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/order/disconnected-cancel-all" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|product |false |string |`OPTIONS`(lalai), `DERIVATIVES`, `SPOT`|
+|timeWindow |**true** |integer |Tempoh tetingkap sebelum sambungan dianggap terputus. [`3`, `300`], unit: saat |
+
+### Parameter Respons
+Tiada
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST v5/order/disconnected-cancel-all HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1675852742375
+X-BAPI-RECV-WINDOW: 50000
+Content-Type: application/json
+
+{
+  "timeWindow": 40
+}
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success"
+}
+```

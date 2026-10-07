@@ -1,0 +1,112 @@
+---
+title: Dapatkan Maklumat Mata Wang
+sidebar_label: Dapatkan Maklumat Mata Wang
+sidebar_position: 13.5
+---
+
+Semak maklumat mata wang, termasuk butiran rantaian serta status pengeluaran dan deposit.
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/asset/coin/query-info" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|coin |false |string |Mata wang, huruf besar sahaja |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|rows |array|Objek |
+|> name |string |Nama mata wang |
+|> coin |string |Mata wang |
+|> chains |array |Objek |
+|>> chain |string |Rantaian |
+|>> chainType |string |Jenis rantaian |
+|>> confirmation |string |Bilangan pengesahan deposit: apabila bilangan ini dicapai, dana dikreditkan ke akaun anda dan tersedia untuk dagangan|
+|>> withdrawFee |string |Yuran pengeluaran. _Jika medan ini kosong, mata wang tersebut tidak menyokong pengeluaran_ |
+|>> depositMin |string |Deposit minimum |
+|>> withdrawMin |string |Pengeluaran minimum |
+|>> minAccuracy |string |Ketepatan jumlah pengeluaran atau deposit |
+|>> chainDeposit |string |Status deposit pada rantaian. `0`: digantung. `1`: normal |
+|>> chainWithdraw |string |Status pengeluaran pada rantaian. `0`: digantung. `1`: normal |
+|>> withdrawPercentageFee |string |Peratus yuran pengeluaran. Ini nilai perpuluhan sebenar; contohnya 0.022 bermakna 2.2%  |
+|>> contractAddress |string |Alamat kontrak. `""` bermakna tiada alamat kontrak|
+|>> safeConfirmNumber |string |Bilangan pengesahan keselamatan: apabila bilangan ini dicapai, dana bersamaan nilai MYR anda dibuka sepenuhnya dan boleh dikeluarkan.|
+|>> withdrawMax |string |Jumlah maksimum yang boleh dikeluarkan setiap transaksi pada rantaian ini; -1 bermakna tiada had|
+|> remainAmount |string |Medan **tidak digunakan lagi**; sila abaikan|
+
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/asset/coin/query-info?coin=MNT HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672194580887
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "rows": [
+            {
+                "name": "MNT",
+                "coin": "MNT",
+                "remainAmount": "10000000",
+                "chains": [
+                    {
+                        "chainType": "Ethereum",
+                        "confirmation": "6",
+                        "withdrawFee": "3",
+                        "depositMin": "0",
+                        "withdrawMin": "3",
+                        "chain": "ETH",
+                        "chainDeposit": "1",
+                        "chainWithdraw": "1",
+                        "minAccuracy": "8",
+                        "withdrawPercentageFee": "0",
+                        "contractAddress": "0x3c3a81e81dc49a522a592e7622a7e711c06bf354",
+                        "safeConfirmNumber": "65",
+                        "withdrawMax": "10000000"
+                    },
+                    {
+                        "chainType": "Mantle Network",
+                        "confirmation": "100",
+                        "withdrawFee": "0",
+                        "depositMin": "0",
+                        "withdrawMin": "10",
+                        "chain": "MANTLE",
+                        "chainDeposit": "1",
+                        "chainWithdraw": "1",
+                        "minAccuracy": "8",
+                        "withdrawPercentageFee": "0",
+                        "contractAddress": "",
+                        "safeConfirmNumber": "100",
+                        "withdrawMax": "10000000"
+                    }
+                ]
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1736395486989
+}
+```

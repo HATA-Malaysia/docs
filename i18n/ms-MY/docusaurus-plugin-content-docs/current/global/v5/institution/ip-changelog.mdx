@@ -1,0 +1,78 @@
+---
+title: Dapatkan Log Perubahan IP Institusi
+sidebar_label: Dapatkan Log Perubahan IP
+sidebar_position: 1
+---
+
+:::info
+Titik akhir ini mesti diminta menggunakan kunci API akaun utama.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/ins/ip/changelog" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|startTime |false |string |Tapis masa mula, cap masa Unix dalam milisaat |
+|endTime |false |string |Tapis masa tamat, cap masa Unix dalam milisaat |
+|limit |false |integer |Bilangan rekod setiap halaman. Julat: [1, 50]. Lalai: 20 |
+|cursor |false |string |Kursor halaman. Gunakan nilai `nextPageCursor` daripada respons sebelumnya |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|------ |
+|list |array |Tatasusunan rekod perubahan IP |
+|> operationType |string |Jenis tindakan: `ADD`, `REMOVE`, `ENABLE` atau `DISABLE` |
+|> ipAddress |string |Alamat IP yang terjejas oleh operasi |
+|> domainType |string |Protokol sambungan. `GW` untuk nama hos HTTP, `WS` untuk nama hos WebSocket |
+|> changeReason |string |Sebab perubahan|
+|> createdAt |string |Cap masa operasi dalam UTC+0, format ISO 8601 |
+|nextPageCursor |string |Token untuk mendapatkan halaman hasil seterusnya |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/ins/ip/changelog?limit=3 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1779362662315
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "list": [
+            {
+                "operationType": "DISABLE",
+                "ipAddress": "193.118.167.247",
+                "domainType": "WS",
+                "changeReason": "do not meet the requirement",
+                "createdAt": "2026-05-21T06:02:36Z"
+            },
+            {
+                "operationType": "DISABLE",
+                "ipAddress": "18.99.43.128/25",
+                "domainType": "WS",
+                "changeReason": "do not meet the requirement",
+                "createdAt": "2026-05-21T06:02:36Z"
+            }
+        ],
+        "nextPageCursor": "eyJpZCI6NDE0LCJjcmVhdGVkQXQiOiIyMDI2LTA1LTIxVDA2OjAyOjM2In0="
+    },
+    "time": 1779362027705
+}
+```
+

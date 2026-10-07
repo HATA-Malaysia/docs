@@ -1,0 +1,86 @@
+---
+title: Dapatkan Jumlah Pinjaman Maksimum
+sidebar_label: Dapatkan Jumlah Pinjaman Maksimum
+sidebar_position: 5
+---
+
+> Kebenaran: "Spot trade"<br/>
+> Had kadar UID: 5 permintaan / saat
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/crypto-loan-common/max-loan" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|currency |**true** |string |Syiling untuk dipinjam|
+|collateralList |false |array&lt;object&gt; ||
+|> amount |**true** |string |Jumlah cagaran. Hanya baki akaun pembiayaan diperiksa|
+|> ccy |**true** |string |Syiling cagaran. Kedua-dua `amount` & `ccy` diperlukan apabila "collateralList" diberikan|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|currency |string |Syiling untuk dipinjam|
+|maxLoan |string |Berdasarkan cagaran semasa anda, dengan pilihan menambah cagaran, anda boleh meminjam sehingga `maxLoan`|
+|notionalUsd |string |Nilai nosional dalam USD|
+|remainingQuota |string |Had pinjaman individu platform yang **masih ada** (dikongsi antara akaun utama dan subakaun)|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/crypto-loan-common/max-loan HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1768532512103
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 208
+
+{
+    "currency": "BTC",
+    "collateralList": [
+        {
+            "ccy": "XRP",
+            "amount": "1000"
+        },
+        {
+            "ccy": "USDT",
+            "amount": "1000"
+        }
+    ]
+}
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "ok",
+    "result": {
+        "currency": "BTC",
+        "maxLoan": "0.1722",
+        "notionalUsd": "16456.06",
+        "remainingQuota": "9999999.9421"
+    },
+    "retExtInfo": {},
+    "time": 1768533990031
+}
+```

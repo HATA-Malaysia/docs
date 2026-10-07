@@ -1,0 +1,103 @@
+---
+title: Dapatkan Harga Rujukan
+sidebar_label: Dapatkan Harga Rujukan
+sidebar_position: 2
+---
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/fiat/reference-price" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|symbol |**true** |string |Pasangan syiling, seperti EUR-USDT|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|result |array|Tatasusunan sebut harga|
+|> symbol |string|Simbol pasangan dagangan |
+|> fiat |string|Mata wang fiat pasangan dagangan (contohnya "EUR")|
+|> crypto |string|Mata wang kripto pasangan dagangan (contohnya "USDT")|
+|> timestamp |string|Cap masa Unix|
+|> buys |array|Tatasusunan objek sebut harga belian|
+|>> unitPrice |string|unitPrice: 1 kripto=x fiat|
+|>> paymentMethod |string|Jenis syiling asal. `fiat` atau `crypto`|
+|> sells |array|Tatasusunan objek sebut harga jualan|
+|>> unitPrice |string|unitPrice: 1 kripto=x fiat |
+|>> paymentMethod |string|Jenis syiling asal. `fiat` atau `crypto`|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/fiat/reference-price HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1720074159814
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "symbol": "EUR-USDT",
+        "fiat": "EUR",
+        "crypto": "USDT",
+        "timestamp": "1765181161",
+        "buys": [
+            {
+                "unitPrice": "0.8581",
+                "paymentMethod": "Cash Balance"
+            },
+            {
+                "unitPrice": "0.9297487",
+                "paymentMethod": "Credit Card"
+            },
+            {
+                "unitPrice": "0.9807915",
+                "paymentMethod": "Apple Pay"
+            },
+            {
+                "unitPrice": "0.8631747",
+                "paymentMethod": "Google Pay"
+            }
+        ],
+        "sells": [
+            {
+                "unitPrice": "0.8581",
+                "paymentMethod": "Cash Balance"
+            },
+            {
+                "unitPrice": "0.9297487",
+                "paymentMethod": "Credit Card"
+            },
+            {
+                "unitPrice": "0.9807915",
+                "paymentMethod": "Apple Pay"
+            },
+            {
+                "unitPrice": "0.8631747",
+                "paymentMethod": "Google Pay"
+            },
+            {
+                "unitPrice": "0.8584759",
+                "paymentMethod": "SEPA"
+            }
+        ]
+    }
+}
+```

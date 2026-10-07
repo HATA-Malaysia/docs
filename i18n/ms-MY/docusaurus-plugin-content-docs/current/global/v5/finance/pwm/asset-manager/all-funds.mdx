@@ -1,0 +1,88 @@
+---
+title: Dapatkan Semua Dana
+sidebar_label: Dapatkan Semua Dana
+sidebar_position: 0.5
+---
+
+:::info
+Hasil diisih mengikut ID dana secara **menurun** (yang terbaru dahulu).
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/pwm/asset-manager/all-funds" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|coin|false|string|Tapis mengikut syiling|
+|fundId|false|string|Tapis mengikut ID dana. Hanya dana yang dibuat oleh institusi melalui Open API boleh dicari|
+|status|false|string|Tapis mengikut status: `PendingSubscribe` / `Active` / `Closing` / `Closed`|
+|limit|false|integer|Saiz halaman. Lalai: `20`, maksimum: `50`|
+|cursor|false|string|Kursor penomboran halaman (menggunakan ID dana sebagai kursor)|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|list|array|Senarai dana|
+|> fundId|string|Pengecam unik dana|
+|> fundName|string|Nama dana|
+|> coin|string|Syiling denominasi dana|
+|> status|string|Status dana: `PendingSubscribe` / `Active` / `Closing` / `Closed`|
+|> totalEquity|string|Jumlah ekuiti dana (syiling asas)|
+|> totalShares|string|Jumlah unit dana|
+|> currentNav|string|NAV semasa (= shareValue / initialShareValue)|
+|> currentAPR|string|APR 30 hari semasa|
+|> accountUid|string|UID subakaun utama dana|
+|> subAccountList|array|UID subakaun yang dipautkan kepada dana ini|
+|>> (element)|string|UID subakaun|
+|> profitShareRate|string|Kadar perkongsian keuntungan (%), cth. `"20.00"` bermaksud 20%|
+|> managementFeeRate|string|Kadar yuran pengurusan (tahunan %), cth. `"2.00"` bermaksud 2%|
+|> uncollectedProfit|string|Jumlah perkongsian keuntungan yang belum diselesaikan (syiling asas)|
+|> collectedProfit|string|Jumlah perkongsian keuntungan yang telah diselesaikan sebelum ini (syiling asas)|
+|> totalLoan|string|Jumlah leveraj semasa yang belum diselesaikan (syiling asas)|
+|> createdTime|string|Cap masa dana dibuat (milisaat)|
+|nextPageCursor|string|Kursor halaman seterusnya. Rentetan kosong bermaksud tiada lagi data|
+
+---
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/pwm/asset-manager/all-funds HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1741651200000
+X-BAPI-RECV-WINDOW: 5000
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "list": [
+            {
+                "fundId": "123",
+                "fundName": "BTC Alpha Fund",
+                "coin": "BTC",
+                "status": "active",
+                "totalEquity": "10.5",
+                "totalShares": "1000.00",
+                "currentNav": "1.05",
+                "accountUid": "456789",
+                "subAccountList": ["456790", "456791"],
+                "profitShareRate": "20.00",
+                "managementFeeRate": "2.00",
+                "uncollectedProfit": "0.5",
+                "collectedProfit": "1.2",
+                "totalLoan": "0",
+                "createdTime": "1640000000000"
+            }
+        ],
+        "nextPageCursor": "32"
+    }
+}
+```

@@ -1,0 +1,91 @@
+---
+title: Dapatkan Maklumat Pesanan
+sidebar_label: Dapatkan Maklumat Pesanan
+sidebar_position: 8
+---
+
+:::info
+* Pengesahan diperlukan. **Sehingga 10 permintaan** sesaat bagi setiap UID. Kunci API memerlukan kebenaran Earn.
+* Berikan `orderId` atau `orderLinkId` sahaja untuk mendapatkan satu pesanan. Abaikan kedua-duanya untuk mendapatkan senarai pesanan dengan penapis pilihan.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/liquidity-mining/order" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|orderId|false|string|ID pesanan. Berikan untuk mendapatkan satu pesanan (tidak boleh digunakan bersama `orderLinkId` untuk carian tepat)|
+|orderLinkId|false|string|ID pesanan tersuai pengguna. Berikan untuk mendapatkan satu pesanan|
+|productId|false|string|Tapis mengikut ID produk |
+|orderType|false|string|Tapis mengikut jenis pesanan: `AddLiquidity`, `RemoveLiquidity`, `Reinvest`, `AddMargin` |
+|startTime|false|string|Masa mula (masa pesanan dibuat), cap masa Unix dalam milisaat |
+|endTime|false|string|Masa tamat, cap masa Unix dalam milisaat|
+|status|false|string|Tapis mengikut status: `Success`, `Processing`. Mengembalikan semua status akhir jika tidak dinyatakan|
+|limit|false|integer|Bilangan item setiap halaman. Lalai: `20`, Maksimum: `50` |
+|cursor|false|string|Kursor pembahagian halaman. Gunakan `nextPageCursor` daripada respons sebelumnya |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|orders|array|Senarai pesanan|
+|> orderId|string|ID pesanan|
+|> orderLinkId|string|ID pesanan tersuai pengguna|
+|> productId|string|ID produk|
+|> orderType|string|Jenis pesanan: `AddLiquidity`, `RemoveLiquidity`, `Reinvest`, `AddMargin`|
+|> baseCoin|string|Syiling asas|
+|> quoteCoin|string|Syiling sebut harga|
+|> quoteAmount|string|Amaun quoteCoin|
+|> baseAmount|string|Amaun baseCoin|
+|> status|string|Status pesanan: `Success`, `Processing`, `Fail`|
+|> removeType|string|Mod pengeluaran (sahaja bagi `RemoveLiquidity`): `Normal`, `SingleQuoteCoin`, `SingleBaseCoin`|
+|> removeRate|integer|Peratusan pengeluaran, integer (sahaja bagi `RemoveLiquidity`)|
+|> leverage|string|Pengganda leveraj semasa pesanan dibuat (sahaja bagi `AddLiquidity`)|
+|> slippageValue|string|Amaun potongan gelinciran (hanya bagi `AddLiquidity`, diisi selepas `Success`)|
+|> createdTime|string|Masa pesanan dibuat, cap masa Unix dalam milisaat|
+|nextPageCursor|string|Kursor halaman seterusnya. Rentetan kosong bermaksud tiada lagi data|
+
+---
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/liquidity-mining/order?orderLinkId=lm-001 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1741651200000
+X-BAPI-RECV-WINDOW: 5000
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "orders": [
+            {
+                "orderId": "5e651d09-6169-4f72-a609-8622ff421d19",
+                "orderLinkId": "lm-001",
+                "productId": "36",
+                "orderType": "AddLiquidity",
+                "baseCoin": "TON",
+                "quoteCoin": "USDT",
+                "quoteAmount": "200",
+                "baseAmount": "0",
+                "status": "Success",
+                "removeType": "Normal",
+                "removeRate": 0,
+                "leverage": "2",
+                "slippageValue": "0.02",
+                "createdTime": "1775123507000"
+            }
+        ],
+        "nextPageCursor": ""
+    },
+    "retExtInfo": {},
+    "time": 1775123797220
+}
+```

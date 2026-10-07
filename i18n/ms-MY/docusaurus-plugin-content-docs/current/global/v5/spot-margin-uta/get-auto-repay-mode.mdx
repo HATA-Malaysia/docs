@@ -1,0 +1,68 @@
+---
+title: Dapatkan Mod Pembayaran Balik Automatik
+sidebar_label: Dapatkan Mod Pembayaran Balik Automatik
+sidebar_position: 12
+---
+Dapatkan mod pembayaran balik automatik Spot
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/spot-margin-trade/get-auto-repay-mode" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|currency |false| string |Nama syiling, huruf besar sahaja. Jika `currency` tidak diberikan, mod pembayaran balik automatik bagi semua mata wang akan dikembalikan. |
+
+---
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|data |array |Objek|
+|> currency | string |Nama syiling, huruf besar sahaja. |
+|> autoRepayMode | string |<ul><li>`1`: Hidup</li><li>`0`: Mati</li></ul>|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/spot-margin-trade/get-auto-repay-mode?currency=ETH HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672299806626
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "Success",
+    "result": {
+        "data": [
+            {
+                "autoRepayMode": "1",
+                "currency": "ETH"
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1766977353904
+}
+```

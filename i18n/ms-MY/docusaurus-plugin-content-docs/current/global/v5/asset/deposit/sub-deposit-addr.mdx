@@ -1,0 +1,79 @@
+---
+title: Dapatkan Alamat Deposit Subakaun
+sidebar_label: Dapatkan Alamat Deposit Subakaun
+sidebar_position: 13.2
+---
+
+Dapatkan maklumat alamat deposit SUBAKAUN.
+
+:::info
+* Gunakan **hanya** kunci API UID akaun utama.
+* Alamat deposit subakaun jagaan tidak boleh didapatkan.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/asset/deposit/query-sub-member-address" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|coin |**true** |string |Syiling, huruf besar sahaja|
+|chainType |**true** |string |Gunakan nilai `chain` daripada endpoint [maklumat syiling](../coin-info#)|
+|subMemberId |**true** |string |ID pengguna subakaun |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|coin |string |Syiling|
+|chains |array |Objek|
+|> chainType |string |Jenis rantaian|
+|> addressDeposit |string |Alamat deposit|
+|> tagDeposit |string |Tag deposit|
+|> chain |string |Rantaian|
+|> batchReleaseLimit|string|Had deposit bagi syiling ini dalam rantaian ini. `"-1"` bermaksud tiada had|
+|> contractAddress|string|Alamat kontrak syiling. Hanya 6 aksara terakhir dipaparkan; jika tiada alamat kontrak, `""` dipaparkan|
+
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/asset/deposit/query-sub-member-address?coin=USDT&chainType=TRX&subMemberId=592334 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672194349421
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "coin": "USDT",
+        "chains": {
+            "chainType": "TRC20",
+            "addressDeposit": "XXXXXX",
+            "tagDeposit": "",
+            "chain": "TRX",
+            "batchReleaseLimit": "-1",
+            "contractAddress": "gjLj6t"
+        }
+    },
+    "retExtInfo": {},
+    "time": 1736394845821
+}
+```

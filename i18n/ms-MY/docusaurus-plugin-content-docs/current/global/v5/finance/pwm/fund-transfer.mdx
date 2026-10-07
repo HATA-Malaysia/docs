@@ -1,0 +1,62 @@
+---
+title: Pindahan Dana antara Subakaun
+sidebar_label: Pindahan Dana antara Subakaun
+sidebar_position: 0
+---
+
+:::info
+Endpoint ini mesti dipanggil menggunakan kunci API subakaun penjaga dana.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/earn/pwm/fund-transfer" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|transferId|**true**|string|ID permintaan pindahan|
+|fromUserId|**true**|int64|UID sumber. Mestilah subakaun penjaga bagi dana semasa|
+|toUserId|**true**|int64|UID destinasi. Mestilah subakaun penjaga bagi dana semasa|
+|amount|**true**|string|Jumlah pindahan|
+|coin|**true**|string|Nama syiling|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|transferId|string|ID pindahan|
+|status|string|Status pindahan: `SUCCESS` / `FAILED` / `PROCESSING`|
+
+---
+
+### Contoh Permintaan
+
+```http
+POST /v5/earn/pwm/fund-transfer HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1741651200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "transferId": "4fdf-re-4343-frewr",
+    "fromUserId": 800001,
+    "toUserId": 800002,
+    "amount": "1.00",
+    "coin": "BTC"
+}
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "transferId": "4fdf-re-4343-frewr",
+        "status": "SUCCESS"
+    }
+}
+```

@@ -1,0 +1,59 @@
+---
+title: Had Harga Pesanan
+sidebar_label: Had Harga Pesanan
+sidebar_position: 10
+---
+
+Langgan untuk mendapatkan had harga pesanan.
+
+Untuk had harga pesanan dagangan derivatif, rujuk <a href="https://hata.io/en/gb/announcements">pengumuman</a><br/>
+Untuk had harga pesanan dagangan spot, rujuk <a href="https://hata.io/en/gb/announcements">pengumuman</a><br/>
+
+
+Kekerapan penghantaran: **300ms**
+
+**Topik:**<br/>
+`priceLimit.{symbol}`<br/>
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|topic |string |Nama topik |
+|ts |number |Cap masa (ms) ketika sistem menjana data |
+|data |array |Objek. |
+|> symbol |string |Nama simbol |
+|> buyLmt |string |Harga bida tertinggi |
+|> sellLmt |string |Harga tawaran terendah |
+
+### Contoh Langganan
+
+<Tabs groupId="programming-languages">
+<TabItem value="json" label="JSON">
+
+```json
+{
+    "op": "subscribe",
+    "args": [
+        "priceLimit.BTCUSDT"
+    ]
+}
+```
+
+</TabItem>
+
+</Tabs>
+
+
+### Contoh Respons
+
+```json
+{
+    "topic": "priceLimit.BTCUSDT",
+    "data": {
+        "symbol": "BTCUSDT",
+        "buyLmt": "114450.00",
+        "sellLmt": "103550.00"
+    },
+    "ts": 1750059683782
+}
+```

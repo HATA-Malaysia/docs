@@ -1,0 +1,26 @@
+---
+title: DCP
+sidebar_label: DCP
+sidebar_position: 6
+---
+
+Langgan aliran dcp untuk mengaktifkan fungsi DCP.
+
+Contohnya, sambungan A melanggan "dcp.xxx", sambungan B tidak melanggan, manakala sambungan C melanggan "dcp.xxx".
+1. Jika A aktif, B terputus dan C aktif, DCP tidak akan dicetuskan.
+2. Jika A aktif, B terputus dan C terputus, DCP tidak akan dicetuskan.
+3. Jika A terputus, B aktif dan C terputus, DCP dicetuskan apabila ambang timeWindow dicapai.
+
+Ringkasnya, DCP dicetuskan apabila semua sambungan peribadi yang melanggan topik "dcp" terputus.
+
+**Topik:** `dcp.spot`
+
+### Contoh Langganan
+```json
+{
+    "op": "subscribe",
+    "args": [
+        "dcp.spot"
+    ]
+}
+```

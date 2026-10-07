@@ -1,0 +1,91 @@
+---
+title: Naik Taraf kepada Akaun Bersepadu Pro
+sidebar_label: Naik Taraf kepada Akaun Bersepadu Pro
+sidebar_position: 22
+---
+
+:::tip Panduan Naik Taraf
+Semak status akaun semasa anda dengan memanggil [Dapatkan Maklumat Akaun](account-info)
+
+* Jika unifiedMarginStatus=5, akaun itu ialah UTA2.0. Anda boleh memanggil endpoint berikut untuk menaik taraf kepada UTA2.0 Pro. Semak
+[Dapatkan Maklumat Akaun](account-info) selepas seketika; jika unifiedMarginStatus=6, akaun berjaya dinaik taraf kepada UTA2.0 Pro.
+* Bagi akaun utama, pengguna boleh menaik taraf kepada UTA PRO jika mereka berada pada tahap VIP atau PRO.
+* Bagi subakaun, hanya akaun induk pada tahap VIP atau PRO dibenarkan menaik taraf kepada UTA PRO.
+:::
+
+:::info
+Sila ambil perhatian perkara berikut:
+1. Elakkan naik taraf dalam tempoh berikut:
+
+| | |
+|:----- |:-----|
+|setiap jam | minit ke-50 hingga minit ke-5 jam berikutnya |
+
+2. Naik taraf daripada UTA PUBLIC kepada UTA PRO tidak dibenarkan setiap hari antara **07:55 hingga 08:05 UTC+0**<br/><br/>
+3. Pastikan tiada pesanan terbuka semasa menaik taraf daripada UTA2.0 kepada UTA2.0 Pro<br/><br/>
+3. Semasa proses naik taraf akaun, data daripada **Rest API/strim Websocket** mungkin tidak tepat kerana data aset berkaitan akaun
+sedang diproses. Sebaiknya semak dan gunakan data selepas naik taraf selesai.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/account/upgrade-to-uta" />
+
+### Parameter Permintaan
+Tiada
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|unifiedUpdateStatus |string | Status naik taraf. `FAIL`,`PROCESS`,`SUCCESS` |
+|unifiedUpdateMsg |Object |Jika `PROCESS` atau `SUCCESS`, `null` dikembalikan |
+|> msg |array |Tatasusunan mesej ralat. Hanya `FAIL` mempunyai medan ini |
+
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/account/upgrade-to-uta HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672125123533
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{}
+```
+
+</TabItem>
+
+
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "unifiedUpdateStatus": "FAIL",
+        "unifiedUpdateMsg": {
+            "msg": [
+                "Update account failed. You have outstanding liabilities in your Spot account.",
+                "Update account failed. Please close the usdc perpetual positions in USDC Account.",
+                "unable to upgrade, please cancel the usdt perpetual open orders in USDT account.",
+                "unable to upgrade, please close the usdt perpetual positions in USDT account."
+            ]
+    }
+},
+    "retExtInfo": {},
+    "time": 1672125124195
+}
+```

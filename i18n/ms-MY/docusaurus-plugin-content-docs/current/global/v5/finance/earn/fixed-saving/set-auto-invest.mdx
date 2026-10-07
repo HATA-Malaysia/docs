@@ -1,0 +1,60 @@
+---
+title: Tetapkan Pelaburan Semula Automatik
+sidebar_label: Tetapkan Pelaburan Semula Automatik
+sidebar_position: 5
+---
+
+Kebenaran kunci API: `Earn`<br/>
+Had kadar API: 5 permintaan/s
+
+:::info
+* Pelaburan semula automatik hanya boleh diaktifkan untuk produk yang `allowAutoReinvest` bernilai `true`.
+* Posisi mesti aktif dan tidak sedang melalui proses penebusan awal.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/earn/fixed-term/position/auto-invest" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|productId|**true**|string|ID produk|
+|category|**true**|string|Subjenis produk: `FixedTermSaving`, `FundPool`, `FundPoolPremium`|
+|positionId|**true**|string|ID posisi|
+|status|**true**|string|Tetapan pelaburan semula automatik: `Enable` atau `Disable`|
+
+### Parameter Respons
+Tiada
+
+---
+
+### Contoh Permintaan
+
+```http
+POST /v5/earn/fixed-term/position/auto-invest HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1741651200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "productId": "23",
+    "category": "FundPool",
+    "positionId": "19454",
+    "status": "Enable"
+}
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {},
+    "retExtInfo": {},
+    "time": 1776075584538
+}
+```

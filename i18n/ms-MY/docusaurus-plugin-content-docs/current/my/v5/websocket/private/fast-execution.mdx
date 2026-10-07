@@ -1,0 +1,68 @@
+---
+title: Pelaksanaan Pantas
+sidebar_label: Pelaksanaan Pantas
+sidebar_position: 2.1
+---
+
+Aliran pelaksanaan pantas mengurangkan kependaman data dengan ketara berbanding aliran "execution" asal. Walau bagaimanapun, aliran ini hanya menghantar 
+jenis pelaksanaan dagangan tertentu dan lebih sedikit medan data.
+
+**Topik Semua-dalam-Satu:** `execution.fast`<br/>
+**Topik Mengikut Kategori:** `execution.fast.spot`<br/>
+
+:::info
+* Menyokong pelaksanaan Spot
+* Anda hanya boleh menerima kemas kini [execType](../../enum#exectype)=Trade
+:::
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|topic |string |Nama topik |
+|creationTime |number |Cap masa data dicipta (ms) |
+|data |array |Objek |
+|> [category](../../enum#category) | string | Jenis produk `spot`|
+|> symbol |string   |Nama simbol |
+|> orderId |string |ID pesanan |
+|> isMaker |boolean |`true`: pembuat, `false`: pengambil |
+|> orderLinkId |string |ID pesanan yang ditetapkan pengguna <ul><li>Dagangan pembuat sentiasa bernilai `""`</li><li>Jika pesanan pembuat dalam buku pesanan bertukar menjadi pengambil (akibat pindaan harga), orderLinkId juga bernilai `""`</li></ul> |
+|> execId |string |ID pelaksanaan |
+|> execPrice |string |Harga pelaksanaan |
+|> execQty |string |Kuantiti pelaksanaan |
+|> side |string |Sisi. `Buy`,`Sell` |
+|> execTime |string |Cap masa pelaksanaan (ms)  |
+|> seq |long |Jujukan silang untuk mengaitkan setiap pengisian dengan setiap kemas kini posisi<ul><li>Nilai seq adalah sama jika beberapa transaksi diselesaikan pada masa yang sama</li><li>Simbol berbeza mungkin mempunyai nilai seq yang sama; gunakan seq + symbol untuk memastikan keunikan</li></ul>|
+
+### Contoh Langganan
+```json
+{
+    "op": "subscribe",
+    "args": [
+        "execution.fast"
+    ]
+}
+```
+
+### Contoh Aliran
+
+```json
+{
+    "topic": "execution.fast",
+    "creationTime": 1716800399338,
+    "data": [
+        {
+            "category": "spot",
+            "symbol": "ICPMYR",
+            "execId": "3510f361-0add-5c7b-a2e7-9679810944fc",
+            "execPrice": "12.015",
+            "execQty": "3000",
+            "orderId": "443d63fa-b4c3-4297-b7b1-23bca88b04dc",
+            "isMaker": false,
+            "orderLinkId": "test-00001",
+            "side": "Sell",
+            "execTime": "1716800399334",
+            "seq": 34771365464
+        }
+    ]
+}
+```

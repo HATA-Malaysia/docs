@@ -7,14 +7,21 @@
    COLOR VARIABLES — Light Mode
    ============================================================ */
 :root {
-  /* Primary amber/gold ramp */
-  --ifm-color-primary: #F7A60F;
-  --ifm-color-primary-dark: #DE950D;
-  --ifm-color-primary-darker: #D28D0C;
-  --ifm-color-primary-darkest: #AD740A;
-  --ifm-color-primary-light: #F9B22D;
-  --ifm-color-primary-lighter: #FAB83C;
-  --ifm-color-primary-lightest: #FBC960;
+  /* HATA Malaysia PRD palette */
+  --hata-primary-50: #E3EAFF;
+  --hata-primary-300: #B0C4FF;
+  --hata-primary-500: #7C9DFF;
+  --hata-primary-700: #315FE8;
+  --hata-primary-900: #1A43BC;
+  --hata-primary-1000: #172348;
+  --hata-secondary-700: #F89300;
+  --ifm-color-primary: var(--hata-primary-700);
+  --ifm-color-primary-dark: #2753D1;
+  --ifm-color-primary-darker: var(--hata-primary-900);
+  --ifm-color-primary-darkest: var(--hata-primary-1000);
+  --ifm-color-primary-light: var(--hata-primary-500);
+  --ifm-color-primary-lighter: var(--hata-primary-300);
+  --ifm-color-primary-lightest: var(--hata-primary-50);
 
   /* Typography */
   --ifm-font-size-base: 15px;
@@ -26,8 +33,8 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 
   /* Links */
-  --ifm-link-color: #D28D0C;
-  --ifm-link-hover-color: #F7A60F;
+  --ifm-link-color: var(--hata-primary-900);
+  --ifm-link-hover-color: var(--hata-primary-700);
 
   /* Layout */
   --ifm-navbar-height: 60px;
@@ -40,14 +47,14 @@
    COLOR VARIABLES — Dark Mode
    ============================================================ */
 [data-theme='dark'] {
-  /* Primary amber/gold ramp (same values, readable on dark) */
-  --ifm-color-primary: #F7A60F;
-  --ifm-color-primary-dark: #DE950D;
-  --ifm-color-primary-darker: #D28D0C;
-  --ifm-color-primary-darkest: #AD740A;
-  --ifm-color-primary-light: #F9B22D;
-  --ifm-color-primary-lighter: #FAB83C;
-  --ifm-color-primary-lightest: #FBC960;
+  /* Lighter primary tones remain legible on dark surfaces */
+  --ifm-color-primary: var(--hata-primary-300);
+  --ifm-color-primary-dark: var(--hata-primary-500);
+  --ifm-color-primary-darker: var(--hata-primary-700);
+  --ifm-color-primary-darkest: var(--hata-primary-900);
+  --ifm-color-primary-light: #C8D6FF;
+  --ifm-color-primary-lighter: var(--hata-primary-50);
+  --ifm-color-primary-lightest: #FFFFFF;
 
   /* Hata brand backgrounds */
   --ifm-background-color: #0B0B0E;
@@ -67,16 +74,16 @@
   --ifm-color-content-secondary: #9999AA;
 
   /* Links */
-  --ifm-link-color: #F9B22D;
-  --ifm-link-hover-color: #FBC960;
+  --ifm-link-color: var(--hata-primary-300);
+  --ifm-link-hover-color: var(--hata-primary-50);
 
   /* Code */
   --ifm-code-background: #1C1B22;
-  --docusaurus-highlighted-code-line-bg: rgba(247, 166, 15, 0.12);
+  --docusaurus-highlighted-code-line-bg: rgba(124, 157, 255, 0.12);
 
   /* Sidebar interaction */
-  --ifm-menu-color-background-active: rgba(247, 166, 15, 0.10);
-  --ifm-menu-color-background-hover: rgba(247, 166, 15, 0.06);
+  --ifm-menu-color-background-active: rgba(124, 157, 255, 0.13);
+  --ifm-menu-color-background-hover: rgba(124, 157, 255, 0.07);
 
   /* Navbar shadow */
   --ifm-navbar-shadow: 0 1px 0 0 #2A2A33;
@@ -89,7 +96,7 @@
 /* Latin/Extended — Inter */
 @font-face {
   font-family: 'HataFont';
-  src: url('/font/Inter-Regular.ttf') format('truetype');
+  src: url('../../static/font/Inter-Regular.ttf') format('truetype');
   font-display: swap;
   unicode-range: U+0000-024F, U+0250-02AF, U+1E00-1EFF, U+2000-206F;
 }
@@ -97,7 +104,7 @@
 /* Traditional Chinese — Noto Sans TC */
 @font-face {
   font-family: 'HataFont';
-  src: url('/font/NotoSansTC-Regular.otf') format('opentype');
+  src: url('../../static/font/NotoSansTC-Regular.otf') format('opentype');
   font-display: swap;
   unicode-range: U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F;
 }
@@ -155,7 +162,7 @@ html {
 }
 
 [data-theme='dark'] .dropdown__link:hover {
-  background-color: rgba(247, 166, 15, 0.08);
+  background-color: rgba(124, 157, 255, 0.10);
   color: var(--ifm-color-primary);
 }
 
@@ -176,12 +183,12 @@ html {
 }
 
 [data-theme='dark'] .menu__link:hover {
-  background-color: rgba(247, 166, 15, 0.07);
+  background-color: rgba(124, 157, 255, 0.07);
   color: var(--ifm-color-primary-lightest);
 }
 
 [data-theme='dark'] .menu__link--active:not(.menu__link--sublist) {
-  background-color: rgba(247, 166, 15, 0.12) !important;
+  background-color: rgba(124, 157, 255, 0.13) !important;
   color: var(--ifm-color-primary) !important;
   font-weight: 600;
   border-left: 2px solid var(--ifm-color-primary);
@@ -193,7 +200,7 @@ html {
 }
 
 [data-theme='dark'] .menu__list-item-collapsible:hover {
-  background-color: rgba(247, 166, 15, 0.05);
+  background-color: rgba(124, 157, 255, 0.06);
 }
 
 /* ============================================================
@@ -258,7 +265,7 @@ table td code {
 }
 
 [data-theme='dark'] table tr:hover td {
-  background-color: rgba(247, 166, 15, 0.04);
+  background-color: rgba(124, 157, 255, 0.05);
   transition: background-color 0.1s ease;
 }
 
@@ -305,14 +312,14 @@ table td code {
 [data-theme='dark'] code:not([class*='language-']) {
   background-color: #1C1B22;
   border: 1px solid #2A2A33;
-  color: #F9B22D;
+  color: var(--hata-primary-300);
   border-radius: 4px;
   padding: 0.1em 0.45em;
 }
 
 /* Code block highlighted line */
 [data-theme='dark'] .docusaurus-highlight-code-line {
-  background-color: rgba(247, 166, 15, 0.12);
+  background-color: rgba(124, 157, 255, 0.12);
   display: block;
   margin: 0 calc(-1 * var(--ifm-pre-padding));
   padding: 0 var(--ifm-pre-padding);
@@ -335,8 +342,8 @@ table td code {
 }
 
 [data-theme='dark'] .alert--success {
-  background-color: rgba(247, 166, 15, 0.08);
-  border-left: 3px solid #F7A60F;
+  background-color: rgba(42, 171, 116, 0.10);
+  border-left: 3px solid #2AAB74;
 }
 
 [data-theme='dark'] .alert--success .admonition-heading h5 {
@@ -456,7 +463,7 @@ h4 {
 
 [data-theme='dark'] .pagination-nav__link:hover {
   border-color: var(--ifm-color-primary);
-  background-color: rgba(247, 166, 15, 0.05);
+  background-color: rgba(124, 157, 255, 0.06);
 }
 
 [data-theme='dark'] .pagination-nav__sublabel {
@@ -515,8 +522,8 @@ h4 {
 }
 
 .api-endpoint--post .api-endpoint__method {
-  background-color: #F7A60F;
-  color: #0B0B0E;
+  background-color: var(--hata-primary-700);
+  color: #FFFFFF;
 }
 
 .api-endpoint__url {

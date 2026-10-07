@@ -1,0 +1,97 @@
+---
+title: Dapatkan Maklumat Produk
+sidebar_label: Dapatkan Maklumat Produk
+sidebar_position: 1
+---
+:::info
+Pengesahan tidak diperlukan. **Sehingga 50 permintaan** sesaat bagi setiap IP.
+:::
+
+[Soalan Lazim Aset Dual Hata](https://support.hata.io)
+
+### Permintaan HTTP
+GET `/v5/earn/advance/product`
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|[category](../../../enum#advanced-earn-category)|**true**|string|Kategori produk,`DualAssets`|
+|coin|false|string|Nama syiling, huruf besar sahaja |
+|duration|false|string|Tempoh produk, contohnya:8h, 1d, 3d, 6d, 12d|
+
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|[category](../../../enum#advanced-earn-category)|string |`DualAssets`|
+|list|array|Objek|
+|> [category](../../../enum#advanced-earn-category)|string |`DualAssets`|
+|> productId|string |ID produk|
+|> baseCoin|string |Syiling asas|
+|> quoteCoin|string |Syiling sebut harga|
+|> expectReceiveAt|string |Jangkaan masa menerima pindahan, cap masa Unix dalam milisaat|
+|> duration|string|Tempoh produk, contohnya:8h, 1d, 3d|
+|> [status](../../../enum#advanced-earn-product-status)|string|`Available`,`NotAvailable`|
+|> isVipProduct|boolean|Sama ada ini produk VIP|
+|> subscribeStartAt|string |Masa mula langganan, cap masa Unix dalam ms|
+|> subscribeEndAt|string |Masa tamat langganan, cap masa Unix dalam ms |
+|> applyStartAt|string |Masa mula akruan faedah, cap masa Unix dalam ms|
+|> settlementTime|string |Masa tamat akruan faedah, cap masa Unix dalam ms|
+|> minPurchaseQuoteAmount|string |Amaun pembelian minimum dalam mata wang sebut harga |
+|> minPurchaseBaseAmount|string |Amaun pembelian minimum dalam mata wang asas |
+|> remainingAmountQuote|string |Kuota berbaki bagi arah Buy Low |
+|> remainingAmountBase|string |Kuota berbaki bagi arah Sell High |
+|> orderPrecisionDigitalQuote|int |Ketepatan bagi arah Buy Low |
+|> orderPrecisionDigitalBase|int |Ketepatan bagi arah Sell High |
+
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/earn/advance/product?category=DualAssets&coin=XRP HTTP/1.1
+Host: api-global.hata.io
+```
+
+</TabItem>
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "category": "DualAssets",
+        "list": [
+            {
+                "category": "DualAssets",
+                "productId": "36340",
+                "baseCoin": "XRP",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1773908399000",
+                "duration": "1d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1773734400000",
+                "subscribeEndAt": "1773820799000",
+                "applyStartAt": "1773734400000",
+                "settlementTime": "1773907199000",
+                "minPurchaseQuoteAmount": "10",
+                "minPurchaseBaseAmount": "10",
+                "remainingAmountQuote": "1000000",
+                "remainingAmountBase": "10000",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 2
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1773814359231
+}
+
+```

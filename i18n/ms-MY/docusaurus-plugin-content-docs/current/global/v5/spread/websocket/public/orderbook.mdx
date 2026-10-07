@@ -1,0 +1,75 @@
+---
+title: Buku Pesanan
+sidebar_label: Buku Pesanan
+sidebar_position: 1
+---
+
+Langgan strim buku pesanan spread.
+### Kedalaman
+Data 25 peringkat, kekerapan penghantaran: **20ms**
+
+**Topik:**<br/>
+`orderbook.{depth}.{symbol}` contohnya, orderbook.25.SOLUSDT_SOL/USDT
+
+### Proses snapshot/delta
+
+Untuk memproses mesej `snapshot` dan `delta`, ikuti peraturan berikut:
+
+Selepas berjaya melanggan, anda akan menerima `snapshot`. WebSocket akan terus menghantar mesej `delta` setiap kali buku pesanan berubah. Jika anda menerima mesej `snapshot` baharu, tetapkan semula buku pesanan setempat anda. Jika berlaku masalah di pihak Hata, `snapshot` akan dihantar semula dan dijamin mengandungi data terkini.
+
+Untuk menerapkan kemas kini `delta`:
+
+* Jika anda menerima jumlah bernilai `0`, padamkan entri tersebut
+* Jika anda menerima jumlah bagi entri yang belum wujud, masukkan entri tersebut
+* Jika entri sudah wujud, kemas kini nilainya
+
+Lihat contoh kod yang menunjukkan logik ini dalam [Soalan Lazim](../../../../faq#how-can-i-process-websocket-snapshot-and-delta-messages).
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|topic |string |Nama topik |
+|type |string |Jenis data. `snapshot`,`delta` |
+|ts |number |Cap masa (ms) ketika sistem menjana data |
+|data |map |Objek |
+|> s |string |Nama simbol |
+|> b |array |Bida. Untuk strim `snapshot`. Diisih mengikut harga secara menurun  |
+|>> b[0] |string |Harga bida |
+|>> b[1] |string |Saiz bida <ul><li>Data delta mempunyai size=0, yang bermaksud semua sebut harga pada harga ini telah dipenuhi atau dibatalkan</li></ul>|
+|> a |array |Tawar. Untuk strim `snapshot`. Diisih mengikut harga secara menaik  |
+|>> a[0] |string |Harga tawar |
+|>> a[1] |string |Saiz tawar <ul><li>Data delta mempunyai size=0, yang bermaksud semua sebut harga pada harga ini telah dipenuhi atau dibatalkan</li></ul> |
+|> u |integer |ID kemas kini<ul><li>Adakalanya anda menerima "u"=1, iaitu data snapshot akibat perkhidmatan dimulakan semula. Oleh itu, gantikan buku pesanan setempat anda</li></ul>|
+|> seq |integer |Nombor jujukan silang|
+|cts |number |Cap masa daripada enjin padanan ketika data buku pesanan ini dihasilkan. Boleh dipadankan dengan `T` daripada [saluran dagangan awam](trade#) |
+
+### Contoh Langganan
+
+```json
+{
+    "op": "subscribe",
+    "args": ["orderbook.25.SOLUSDT_SOL/USDT"]
+}
+```
+
+### Contoh Peristiwa
+```json
+{
+    "topic": "orderbook.25.SOLUSDT_SOL/USDT",
+    "ts": 1744165512257,
+    "type": "delta",
+    "data": {
+        "s": "SOLUSDT_SOL/USDT",
+        "b": [],
+        "a": [
+            [
+                "22.3755",
+                "4.7"
+            ]
+        ],
+        "u": 64892,
+        "seq": 299084
+    },
+    "cts": 1744165512234
+}
+```

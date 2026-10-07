@@ -1,0 +1,66 @@
+---
+title: Dapatkan Rekod Hasil Setiap Jam
+sidebar_label: Dapatkan Rekod Hasil Setiap Jam
+sidebar_position: 6
+---
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/token/hourly-yield" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|coin|**true**|string|Syiling token. Buat masa ini hanya `BYUSDT` disokong|
+|startTime|false|integer|Cap masa mula dalam saat|
+|endTime|false|integer|Cap masa tamat dalam saat|
+|cursor|false|string|Kursor penomboran halaman. Gunakan `nextPageCursor` daripada respons sebelumnya|
+|limit|false|integer|Bilangan item setiap halaman. Lalai: `20`|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|list|array|Senarai rekod hasil setiap jam|
+|> effectiveAmount|string|Amaun prinsipal yang digunakan untuk mengira hasil bagi jam ini|
+|> yield|string|Amaun hasil bagi jam ini|
+|> rewardType|integer|Jenis hasil: `0` = hasil asas, `1` = hasil bonus|
+|> aprE8|string|APR sebenar yang digunakan bagi jam ini dengan ketepatan e8. Bahagikan dengan 10^8 untuk mendapatkan kadar sebenar|
+|> hourlyDate|string|Permulaan jam hasil, cap masa Unix dalam saat|
+|> createdTime|string|Masa rekod dibuat, cap masa Unix dalam saat|
+|nextPageCursor|string|Kursor halaman seterusnya. Rentetan kosong bermaksud tiada lagi data|
+
+---
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/token/hourly-yield?coin=BYUSDT&limit=20 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1741651200000
+X-BAPI-RECV-WINDOW: 5000
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "list": [
+            {
+                "effectiveAmount": "500.00",
+                "yield": "0.02",
+                "rewardType": 0,
+                "aprE8": "500000000",
+                "hourlyDate": "1710691200",
+                "createdTime": "1710694800"
+            }
+        ],
+        "nextPageCursor": "eyJpZCI6MTIzNDU2fQ=="
+    },
+    "retExtInfo": {},
+    "time": 1741651200000
+}
+```

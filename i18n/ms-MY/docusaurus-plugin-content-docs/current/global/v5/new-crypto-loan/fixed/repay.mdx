@@ -1,0 +1,68 @@
+---
+title: Bayar Balik
+sidebar_label: Bayar Balik
+sidebar_position: 11
+---
+> Kebenaran: "Spot trade"<br/>
+> Had kadar UID: 1 permintaan / saat
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/crypto-loan-fixed/fully-repay" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|loanId |false |string |ID kontrak pinjaman. Sama ada `loanId` atau `loanCurrency` mesti diberikan|
+|loanCurrency |false |string |Syiling pinjaman. Sama ada `loanId` atau `loanCurrency` mesti diberikan|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|repayId |string |ID transaksi bayaran balik|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/crypto-loan-fixed/fully-repay HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1752656296791
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 50
+
+{
+    "loanId": "570",
+    "loanCurrency": "ETH"
+}
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "ok",
+    "result": {
+        "repayId": "1771"
+    },
+    "retExtInfo": {},
+    "time": 1752569614549
+}
+```

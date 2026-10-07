@@ -1,0 +1,131 @@
+---
+title: Soal Selidik
+sidebar_label: Soal Selidik
+sidebar_position: 19
+---
+
+Medan `questionnaire` ialah rentetan JSON yang mengandungi maklumat pihak lawan Travel Rule untuk [Serahkan Maklumat Pemula Deposit](../deposit/submit-info) dan [Pengeluaran](/my/v5/asset/withdraw). Gunakan kunci lowerCamelCase. Medan ini mengatasi medan pengeluaran lama jika kedua-duanya diberikan.
+
+:::info
+Rentetan JSON yang disirikan tidak boleh melebihi **16,384 bait**. Nilai negara menggunakan kod **ISO 3166-1 alpha-3** (contohnya `MYS`); tarikh menggunakan `YYYY-MM-DD`.
+:::
+
+### Medan Umum
+
+| Medan | Jenis | Keperluan | Keterangan |
+|:------|:-----|:------------|:------------|
+|walletType |integer |Wajib |`0`: dompet kustodian/VASP; `1`: dompet tanpa kustodian |
+|vaspCode |string(64) |Wajib jika `walletType=0` |Kod pihak lawan daripada [senarai VASP](./vasp-list); gunakan `others` jika tiada dalam senarai |
+|legalType |string |Wajib |`individual` atau `company` |
+|isSelfWallet |boolean |Wajib |`true` jika dompet milik pengguna; `false` jika milik orang lain atau syarikat |
+|transactionPurpose |string |Wajib |Tujuan pindahan |
+
+### Pihak Lawan Individu
+
+Pihak lawan ialah penerima bagi pengeluaran dan pemula bagi deposit. Medan di bawah terpakai apabila `legalType=individual`.
+
+| Medan | Jenis | Pengeluaran kepada VASP | Deposit daripada VASP | Dompet tanpa kustodian milik orang lain | Keterangan |
+|:------|:-----|:-------------------|:------------------|:---------------------------------|:------------|
+|firstName |string(128) |Wajib |Wajib |Wajib |Nama pertama |
+|lastName |string(128) |Wajib |Wajib |Wajib |Nama keluarga |
+|poiType |string(32) |Pilihan |Wajib |Wajib |Jenis dokumen pengenalan |
+|poiNumber |string(64) |Pilihan |Wajib |Wajib |Nombor dokumen pengenalan |
+|poiIssuingCountry |string(10) |Pilihan |Pilihan |Wajib |Kod negara ISO alpha-3 |
+|poiExpiredDate |string(20) |Pilihan |Pilihan |Pilihan |Tarikh luput dokumen, `YYYY-MM-DD` |
+|addressCity |string |Pilihan |Pilihan |Pilihan |Bandar tempat tinggal |
+|addressState |string |Pilihan |Pilihan |Pilihan |Negeri atau wilayah |
+|addressBuilding |string |Pilihan |Pilihan |Pilihan |Nama bangunan |
+|addressCountry |string |Pilihan |Pilihan |Pilihan |Kod negara ISO alpha-3 |
+|address |string |Pilihan |Wajib |Pilihan |Alamat jalan |
+|addressPostalCode |string |Pilihan |Wajib |Pilihan |Poskod |
+|fullAddress |string |Pilihan |Pilihan |Wajib |Alamat penuh |
+|dateOfBirth |string |Pilihan |Pilihan |Pilihan |`YYYY-MM-DD` |
+|placeOfBirth |string |Pilihan |Pilihan |Pilihan |Tempat lahir |
+
+### Pihak Lawan Syarikat
+
+Medan di bawah terpakai apabila `legalType=company`.
+
+| Medan | Jenis | Pengeluaran kepada VASP | Deposit daripada VASP | Dompet tanpa kustodian milik syarikat lain | Keterangan |
+|:------|:-----|:-------------------|:------------------|:----------------------------------|:------------|
+|companyName |string(256) |Wajib |Wajib |Wajib |Nama syarikat berdaftar |
+|registrationNumber |string |Wajib |Wajib |Wajib |Nombor pendaftaran syarikat |
+|representativeFirstName |string(128) |Pilihan |Pilihan |Pilihan |Nama pertama wakil |
+|representativeLastName |string(128) |Pilihan |Pilihan |Pilihan |Nama keluarga wakil |
+|representativePoiType |string |Pilihan |Pilihan |Wajib |Kad pengenalan, pasport, lesen memandu, permit kediaman, nombor pengenalan perniagaan atau dokumen lain |
+|representativePoiNumber |string |Pilihan |Pilihan |Wajib |Nombor dokumen wakil |
+|representativePoiIssuingCountry |string |Pilihan |Pilihan |Wajib |Kod negara ISO alpha-3 |
+|poiExpiredDate |string |Pilihan |Pilihan |Pilihan |Tarikh luput dokumen, `YYYY-MM-DD` |
+|addressCity |string |Pilihan |Pilihan |Pilihan |Bandar |
+|addressState |string |Pilihan |Pilihan |Pilihan |Negeri atau wilayah |
+|addressBuilding |string |Pilihan |Pilihan |Pilihan |Nama bangunan |
+|addressCountry |string |Pilihan |Pilihan |Pilihan |Kod negara ISO alpha-3 |
+|registeredAddress |string |Wajib |Wajib |Tidak berkenaan |Alamat berdaftar atau perniagaan |
+|addressPostalCode |string |Wajib |Wajib |Pilihan |Poskod |
+|fullAddress |string |Pilihan |Pilihan |Wajib |Alamat penuh |
+|dateOfBirth |string |Pilihan |Pilihan |Pilihan |`YYYY-MM-DD` jika berkenaan |
+|placeOfBirth |string |Pilihan |Pilihan |Pilihan |Tempat lahir jika berkenaan |
+
+### Contoh
+
+Contoh ini menunjukkan objek soal selidik sebelum disirikan menjadi rentetan `questionnaire` dalam permintaan API.
+
+#### Individu — pengeluaran ke dompet kustodian
+
+```json
+{
+  "walletType": 0,
+  "vaspCode": "others",
+  "legalType": "individual",
+  "isSelfWallet": false,
+  "firstName": "Alex",
+  "lastName": "Tan",
+  "transactionPurpose": "Transfer to a personal trading account"
+}
+```
+
+#### Individu — dompet tanpa kustodian milik orang lain
+
+```json
+{
+  "walletType": 1,
+  "legalType": "individual",
+  "isSelfWallet": false,
+  "firstName": "Alex",
+  "lastName": "Tan",
+  "poiType": "PASSPORT",
+  "poiNumber": "A12345678",
+  "poiIssuingCountry": "MYS",
+  "fullAddress": "10 Example Street, Kuala Lumpur, Malaysia",
+  "transactionPurpose": "Transfer to a family member"
+}
+```
+
+#### Syarikat — pengeluaran ke dompet kustodian
+
+```json
+{
+  "walletType": 0,
+  "vaspCode": "others",
+  "legalType": "company",
+  "isSelfWallet": false,
+  "companyName": "Example Trading Sdn. Bhd.",
+  "registrationNumber": "202001234567",
+  "registeredAddress": "10 Example Street, Kuala Lumpur, Malaysia",
+  "addressPostalCode": "50000",
+  "transactionPurpose": "Business treasury transfer"
+}
+```
+
+#### Individu — dompet tanpa kustodian sendiri
+
+```json
+{
+  "walletType": 1,
+  "legalType": "individual",
+  "isSelfWallet": true,
+  "firstName": "Alex",
+  "lastName": "Tan",
+  "transactionPurpose": "Transfer between my own wallets"
+}
+```

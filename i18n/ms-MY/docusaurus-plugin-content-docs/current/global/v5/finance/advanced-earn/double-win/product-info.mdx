@@ -1,0 +1,84 @@
+---
+title: Dapatkan Maklumat Produk
+sidebar_label: Dapatkan Maklumat Produk
+sidebar_position: 1
+---
+
+:::info
+Pengesahan tidak diperlukan.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/advance/product" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|category|**true**|string|Kategori produk. `DoubleWin`|
+|coin|false|string|Tapis mengikut aset pendasar, huruf besar sahaja, contohnya `BTC`, `ETH`|
+|duration|false|string|Tempoh produk, contohnya `1d`, `2d`, `3d`|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|category|string|Kategori produk. `DoubleWin`|
+|list|array|Objek|
+|> category|string|Kategori produk|
+|> productId|string|ID produk|
+|> investCoin|string|Syiling pelaburan, contohnya `USDT`|
+|> underlyingAsset|string|Aset pendasar, contohnya `BTC`, `ETH`|
+|> duration|string|Tempoh produk, contohnya `1d`, `2d`, `3d`|
+|> subscribeStartAt|string|Masa mula langganan, cap masa Unix dalam ms|
+|> subscribeEndAt|string|Masa tamat langganan, cap masa Unix dalam ms|
+|> settlementTime|string|Masa penyelesaian, cap masa Unix dalam ms|
+|> expectReceiveAt|string|Jangkaan masa menerima dana penyelesaian, cap masa Unix dalam ms|
+|> minPurchaseAmount|string|Amaun minimum satu pesanan|
+|> orderPrecisionDigital|int|Ketepatan amaun pesanan (tempat perpuluhan)|
+|> isRfqProduct|bool|`false`: produk julat harga tetap; `true`: produk julat harga tersuai RFQ|
+|> lowerPriceBuffer|string|**Julat tetap sahaja** (`isRfqProduct=false`). Ofset penimbal harga bawah. Harga bawah sebenar = `initialPrice - lowerPriceBuffer`|
+|> upperPriceBuffer|string|**Julat tetap sahaja** (`isRfqProduct=false`). Ofset penimbal harga atas. Harga atas sebenar = `initialPrice + upperPriceBuffer`|
+|> minDeviationRatio|string|**RFQ sahaja** (`isRfqProduct=true`). Nisbah sisihan minimum yang dibenarkan bagi harga tersuai berbanding harga semasa|
+|> maxDeviationRatio|string|**RFQ sahaja** (`isRfqProduct=true`). Nisbah sisihan maksimum yang dibenarkan bagi harga tersuai berbanding harga semasa|
+|> priceTickSize|string|**RFQ sahaja** (`isRfqProduct=true`). Saiz tik harga. Harga bawah dan atas tersuai mesti gandaan nilai ini|
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/advance/product?category=DoubleWin&coin=BTC HTTP/1.1
+Host: api-global.hata.io
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "category": "DoubleWin",
+        "list": [
+            {
+                "category": "DoubleWin",
+                "productId": "14092",
+                "investCoin": "USDT",
+                "underlyingAsset": "BTC",
+                "duration": "2d",
+                "expectReceiveAt": "1775290500000",
+                "minPurchaseAmount": "10",
+                "subscribeStartAt": "1775088000000",
+                "subscribeEndAt": "1775174399000",
+                "settlementTime": "1775289600000",
+                "orderPrecisionDigital": 4,
+                "isRfqProduct": true,
+                "lowerPriceBuffer": "",
+                "upperPriceBuffer": "",
+                "minDeviationRatio": "0.01",
+                "maxDeviationRatio": "0.15",
+                "priceTickSize": "500"
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1775100184409
+}
+```

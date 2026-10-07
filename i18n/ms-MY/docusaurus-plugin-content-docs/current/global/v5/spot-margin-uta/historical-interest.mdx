@@ -1,0 +1,89 @@
+---
+title: Dapatkan Kadar Faedah Sejarah
+sidebar_label: Dapatkan Kadar Faedah Sejarah
+sidebar_position: 3
+---
+Anda boleh menyemak kadar faedah pinjaman dagangan margin bagi tempoh sehingga enam bulan.
+
+:::info
+* Pengesahan diperlukan; kunci API mesti mempunyai kebenaran "Spot"
+* Hanya menyokong akaun bersepadu 
+* Ini data awam; pengguna berbeza pada peringkat VIP/Pro yang sama menerima kadar faedah sejarah yang sama
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/spot-margin-trade/interest-rate-history" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|currency|**true**|string|Nama syiling, huruf besar sahaja |
+|[vipLevel](../enum#viplevel)|false|string|Peringkat VIP <ul><li>Ambil perhatian bahawa "No VIP" perlu diberikan sebagai "No%20VIP" dalam rentetan pertanyaan</li><li>Jika tidak diberikan, data peringkat VIP akaun anda dikembalikan</li></ul>|
+|startTime|false|integer|Cap masa mula (ms) <ul><li>Kedua-dua parameter masa mesti diberikan bersama atau tidak diberikan langsung.</li><li>Mengembalikan data 7 hari jika kedua-duanya tidak diberikan</li><li>Menyokong selang sehingga 30 hari jika kedua-duanya diberikan</li></ul>|
+|endTime|false|integer|Cap masa tamat (ms)|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list|array&lt;object&gt;||
+|> timestamp|long|Cap masa|
+|> currency|string|Nama syiling|
+|> hourlyBorrowRate|string|Kadar pinjaman sejam|
+|> vipLevel|string|Peringkat VIP/Pro|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/spot-margin-trade/interest-rate-history?currency=USDC&vipLevel=No%20VIP&startTime=1721458800000&endTime=1721469600000 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1721891663064
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "list": [
+            {
+                "timestamp": 1721469600000,
+                "currency": "USDC",
+                "hourlyBorrowRate": "0.000014621596",
+                "vipLevel": "No VIP"
+            },
+            {
+                "timestamp": 1721466000000,
+                "currency": "USDC",
+                "hourlyBorrowRate": "0.000014621596",
+                "vipLevel": "No VIP"
+            },
+            {
+                "timestamp": 1721462400000,
+                "currency": "USDC",
+                "hourlyBorrowRate": "0.000014621596",
+                "vipLevel": "No VIP"
+            },
+            {
+                "timestamp": 1721458800000,
+                "currency": "USDC",
+                "hourlyBorrowRate": "0.000014621596",
+                "vipLevel": "No VIP"
+            }
+        ]
+    },
+    "retExtInfo": "{}",
+    "time": 1721899048991
+}
+```

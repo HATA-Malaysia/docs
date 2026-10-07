@@ -1,0 +1,71 @@
+---
+title: Tambah Pelaburan
+sidebar_label: Tambah Pelaburan
+sidebar_position: 7
+---
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/earn/pwm/investment-plan/invest-more" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|planId|**true**|string|ID pelan pelaburan. Mestilah berstatus `Active`|
+|accountType|false|string|Jenis akaun sumber. Lalai: `FUND`|
+|category|**true**|string|Jenis produk|
+|productId|**true**|string|ID produk|
+|amount|**true**|string|Jumlah pelaburan tambahan (syiling asas)|
+|orderLinkId|**true**|string|ID pesanan yang ditetapkan pengguna, maksimum 36 aksara, untuk mengelakkan pemprosesan berulang|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|planId|string|ID pelan pelaburan|
+|category|string|Jenis produk|
+|productId|string|ID produk|
+|coin|string|Syiling langganan|
+|amount|string|Jumlah pelaburan tambahan (syiling asas)|
+|status|string|Status langganan: `Success` / `Pending` / `failed`|
+|orderLinkId|string|ID pesanan yang ditetapkan pengguna|
+|orderId|string|ID pesanan yang dijana oleh sistem|
+
+---
+
+### Contoh Permintaan
+
+```http
+POST /v5/earn/pwm/investment-plan/invest-more HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1741651200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "planId": "10001",
+    "accountType": "FUND",
+    "category": "equityFund",
+    "productId": "2001",
+    "amount": "20000.00",
+    "orderLinkId": "xxx"
+}
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "result": {
+        "planId": "10001",
+        "category": "equityFund",
+        "productId": "2001",
+        "coin": "USDT",
+        "amount": "20000.00",
+        "status": "Pending",
+        "orderId": "ORD20241115002",
+        "orderLinkId": "xxx"
+    }
+}
+```

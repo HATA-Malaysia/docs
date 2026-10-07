@@ -1,0 +1,81 @@
+---
+title: Dapatkan Status Penukaran
+sidebar_label: Dapatkan Status Penukaran
+sidebar_position: 4
+---
+Anda boleh menyemak hasil pertukaran menggunakan quoteTxId.
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/asset/exchange/convert-result-query" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|quoteTxId |**true** |string |ID transaksi sebut harga|
+|[accountType](/my/v5/enum#convertaccounttype) |**true** |string |Jenis dompet|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|result |object||
+|> [accountType](/my/v5/enum#convertaccounttype) |string|Jenis dompet |
+|> exchangeTxId |string |ID transaksi pertukaran, sama seperti ID transaksi sebut harga |
+|> userId |string |ID pengguna |
+|> fromCoin |string|Mata wang asal|
+|> fromCoinType |string|Jenis mata wang asal. `crypto`|
+|> toCoin |string|Mata wang destinasi|
+|> toCoinType |string|Jenis mata wang destinasi. `crypto`|
+|> fromAmount |string|Jumlah mata wang asal (jumlah yang hendak dijual)|
+|> toAmount |string|Jumlah mata wang destinasi (jumlah yang hendak dibeli mengikut kadar pertukaran)|
+|> exchangeStatus |string|Status pertukaran <ul><li>init</li><li>processing</li><li>success</li><li>failure</li></ul>|
+|> extInfo |object|Medan simpanan, diabaikan buat masa ini|
+|> convertRate |string|Kadar pertukaran|
+|> createdAt |string|Masa sebut harga dibuat|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/asset/exchange/convert-result-query?quoteTxId=10100108106409343501030232064&accountType=eb_convert_funding HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1720073659847
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "ok",
+    "result": {
+        "result": {
+            "accountType": "eb_convert_funding",
+            "exchangeTxId": "10100108106409343501030232064",
+            "userId": "XXXXX",
+            "fromCoin": "ETH",
+            "fromCoinType": "crypto",
+            "fromAmount": "0.1",
+            "toCoin": "BTC",
+            "toCoinType": "crypto",
+            "toAmount": "0.00534882723991",
+            "exchangeStatus": "success",
+            "extInfo": {},
+            "convertRate": "0.0534882723991",
+            "createdAt": "1720071899995"
+        }
+    },
+    "retExtInfo": {},
+    "time": 1720073660696
+}
+```

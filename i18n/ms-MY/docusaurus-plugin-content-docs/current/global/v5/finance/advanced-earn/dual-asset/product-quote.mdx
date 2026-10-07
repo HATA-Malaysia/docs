@@ -1,0 +1,136 @@
+---
+title: Dapatkan Sebut Harga Produk
+sidebar_label: Dapatkan Sebut Harga Produk
+sidebar_position: 2
+---
+:::info
+Pengesahan tidak diperlukan. **Sehingga 50 permintaan** sesaat bagi setiap IP.
+:::
+
+
+### Permintaan HTTP
+GET `/v5/earn/advance/product-extra-info`
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|productId|**true**|string |ID produk|
+|[category](../../../enum#advanced-earn-category) |**true**|string|Kategori produk,`DualAssets`|
+
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|[category](../../../enum#advanced-earn-category)|string |`DualAssets`|
+|list|array|Objek|
+|> productId|string|ID produk|
+|> currentPrice|string|Harga pasaran semasa|
+|> buyLowPrice|array|Senarai harga tersedia bagi arah Buy Low|
+|>> selectPrice|string|Harga sasaran pilihan|
+|>> apyE8|string|Hasil Peratusan Tahunan (ketepatan e8, iaitu APY × 10^8)|
+|>> maxInvestmentAmount|string|Amaun pelaburan maksimum pada harga ini|
+|>> expiredAt|string|Masa tamat tempoh, cap masa Unix dalam ms|
+|> sellHighPrice|array|Senarai harga tersedia bagi arah Sell High|
+|>> selectPrice|string|Harga sasaran pilihan|
+|>> apyE8|string|Hasil Peratusan Tahunan (ketepatan e8)|
+|>> maxInvestmentAmount|string|Amaun pelaburan maksimum pada harga ini|
+|>> expiredAt|string|Masa tamat tempoh, cap masa Unix dalam ms|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/earn/advance/product-extra-info?category=DualAssets&productId=36340 HTTP/1.1
+Host: api-global.hata.io
+```
+
+</TabItem>
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "category": "DualAssets",
+        "list": [
+            {
+                "productId": "36340",
+                "currentPrice": "1.5275",
+                "buyLowPrice": [
+                    {
+                        "selectPrice": "1.52",
+                        "apyE8": "810810000",
+                        "maxInvestmentAmount": "2000",
+                        "expiredAt": "1773814863140"
+                    },
+                    {
+                        "selectPrice": "1.51",
+                        "apyE8": "770310000",
+                        "maxInvestmentAmount": "2000",
+                        "expiredAt": "1773814863140"
+                    },
+                    {
+                        "selectPrice": "1.5",
+                        "apyE8": "729810000",
+                        "maxInvestmentAmount": "2000",
+                        "expiredAt": "1773814863140"
+                    },
+                    {
+                        "selectPrice": "1.4",
+                        "apyE8": "33927427",
+                        "maxInvestmentAmount": "15982.7136",
+                        "expiredAt": "1773814764000"
+                    },
+                    {
+                        "selectPrice": "1.45",
+                        "apyE8": "47326344",
+                        "maxInvestmentAmount": "15982.7136",
+                        "expiredAt": "1773814764000"
+                    },
+                    {
+                        "selectPrice": "1.527398",
+                        "apyE8": "259263094",
+                        "maxInvestmentAmount": "15982.7136",
+                        "expiredAt": "1773814770000"
+                    }
+                ],
+                "sellHighPrice": [
+                    {
+                        "selectPrice": "1.54",
+                        "apyE8": "729810000",
+                        "maxInvestmentAmount": "1309.92",
+                        "expiredAt": "1773814863140"
+                    },
+                    {
+                        "selectPrice": "1.55",
+                        "apyE8": "49979611",
+                        "maxInvestmentAmount": "10480",
+                        "expiredAt": "1773814764000"
+                    },
+                    {
+                        "selectPrice": "1.52",
+                        "apyE8": "810810000",
+                        "maxInvestmentAmount": "1309.92",
+                        "expiredAt": "1773814863140"
+                    },
+                    {
+                        "selectPrice": "1.53",
+                        "apyE8": "770310000",
+                        "maxInvestmentAmount": "1309.92",
+                        "expiredAt": "1773814863140"
+                    }
+                ]
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1773814753684
+}
+
+```

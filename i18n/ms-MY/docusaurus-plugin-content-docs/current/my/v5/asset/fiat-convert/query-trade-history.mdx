@@ -1,0 +1,79 @@
+---
+title: Dapatkan Sejarah Penukaran
+sidebar_label: Dapatkan Sejarah Penukaran
+sidebar_position: 5
+---
+Memulangkan semua rekod sejarah penukaran.
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/fiat/query-trade-history" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|index |false |integer |Nombor halaman bermula dari 1; lalai: 1|
+|limit |false |integer |Saiz halaman [20-100]; lalai 20 rekod, maksimum 100 rekod. Jika melebihi 100, 100 rekod dipulangkan|
+|startTime |false |string |Masa mula pertanyaan (cap masa milisaat)|
+|endTime |false |string |Masa tamat pertanyaan (cap masa milisaat)|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|result |array|Tatasusunan sebut harga|
+|> tradeNo |string|Nombor pesanan dagangan|
+|> status |string|Status dagangan:<ul><li>processing</li><li>success</li><li>failed</li></ul>|
+|> quoteTxId |string|ID transaksi sebut harga yang dijana oleh sistem dan digunakan untuk mengesahkan sebut harga|
+|> exchangeRate |string|Kadar pertukaran|
+|> fromCoin |string|Syiling asal penukaran (syiling yang dijual)|
+|> fromCoinType |string|Jenis syiling asal. `fiat` atau `crypto`|
+|> toCoin |string|Syiling tujuan penukaran (syiling yang dibeli)|
+|> toCoinType |string|Jenis syiling tujuan. `fiat` atau `crypto`|
+|> fromAmount |string|Amaun syiling asal (amaun yang dijual)|
+|> toAmount |string|Amaun syiling tujuan (amaun yang dibeli mengikut kadar pertukaran)|
+|> createdAt |string|Masa dagangan dibuat (cap masa milisaat)|
+|> subUserId |string|ID subpengguna pengguna dalam Hata|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/fiat/trade-query-history HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1720074159814
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": [
+        {
+            "tradeNo": "TradeNo123456",
+            "status": "success",
+            "quoteTaxId": "QuoteTaxId123456",
+            "exchangeRate": "1.0",
+            "fromCoin": "MYR",
+            "fromCoinType": "fiat",
+            "toCoin": "BTC",
+            "toCoinType": "crypto",
+            "fromAmount": "100",
+            "toAmount": "100",
+            "createdAt": "1764560093588",
+            "subUserId": "123456"
+        }
+    ]
+}
+```

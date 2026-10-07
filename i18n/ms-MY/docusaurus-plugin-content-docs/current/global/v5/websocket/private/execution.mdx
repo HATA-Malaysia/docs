@@ -1,0 +1,117 @@
+---
+title: Pelaksanaan
+sidebar_label: Pelaksanaan
+sidebar_position: 2
+---
+
+Langgan aliran pelaksanaan untuk melihat pelaksanaan dagangan anda secara **masa nyata**.
+
+:::tip
+Satu mesej mungkin mengandungi beberapa pelaksanaan bagi satu pesanan.
+:::
+
+**Topik Semua-dalam-Satu:** `execution`<br/>
+**Topik Mengikut Kategori:** `execution.spot`, `execution.linear`, `execution.inverse`, `execution.option`
+
+:::info
+* Topik Semua-dalam-Satu dan topik mengikut kategori **tidak boleh** digabungkan dalam satu permintaan langganan.
+* Topik Semua-dalam-Satu: Menerima kemas kini websocket bagi semua kategori (spot, linear, inverse, option).
+* Topik Mengikut Kategori: Hanya menerima kemas kini websocket bagi kategori tertentu.
+:::
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|id |string |ID mesej|
+|topic |string |Nama topik |
+|creationTime |number |Cap masa data dicipta (ms) |
+|data |array |Objek |
+|> [category](../../enum#category) | string  | Jenis produk `spot`, `linear`, `inverse`, `option`|
+|> symbol |string   |Nama simbol |
+|> isLeverage |string |Sama ada membuat pinjaman. `0`: false, `1`: true|
+|> orderId |string |ID pesanan |
+|> orderLinkId |string |ID pesanan yang ditetapkan pengguna |
+|> side |string |Arah transaksi. `Buy`,`Sell` |
+|> orderPrice |string |Harga pesanan|
+|> orderQty |string |Kuantiti pesanan|
+|> leavesQty |string |Baki kuantiti yang belum dilaksanakan|
+|> [createType](../../enum#createtype) |string |Jenis pembuatan pesanan <ul><li>Spot dan Option tidak mempunyai medan ini</li></ul> |
+|> [orderType](../../enum#ordertype) |string |Jenis pesanan. `Market`,`Limit`|
+|> [stopOrderType](../../enum#stopordertype) |string |Jenis pesanan henti. Jika pesanan bukan pesanan henti, tiada jenis dikembalikan|
+|> execFee |string |Fi dagangan yang dikenakan. Rujuk panduan mata wang fi spot [di sini](../../enum#spot-fee-currency-instruction)<br/>|
+|> execId |string |ID pelaksanaan |
+|> execPrice |string |Harga pelaksanaan |
+|> execQty |string |Kuantiti pelaksanaan |
+|> execPnl |string |Untung rugi bagi setiap pelaksanaan penutupan kedudukan. Nilainya selaras dengan medan "cashFlow" dalam [Dapatkan Log Transaksi](../../account/transaction-log)|
+|> [execType](../../enum#exectype) |string |Jenis pelaksanaan|
+|> execValue |string |Nilai pesanan yang dilaksanakan|
+|> execTime |string |Cap masa pelaksanaan (ms)  |
+|> isMaker |boolean |Sama ada pesanan pembuat pasaran. `true`: maker, `false`: taker|
+|> feeRate |string |Kadar fi dagangan|
+|> tradeIv |string |Kemeruapan tersirat. Sah untuk `option` |
+|> markIv |string |Kemeruapan tersirat harga penanda. Sah untuk `option`|
+|> markPrice |string |Harga penanda simbol semasa pelaksanaan. Sah untuk `option` |
+|> indexPrice |string |Harga indeks simbol semasa pelaksanaan. Sah untuk `option` |
+|> underlyingPrice |string |Harga aset pendasar simbol semasa pelaksanaan. Sah untuk `option`|
+|> blockTradeId |string |ID dagangan blok Paradigm|
+|> closedSize |string |Saiz kedudukan yang ditutup |
+|> seq |long |Urutan silang untuk mengaitkan setiap pelaksanaan dengan setiap kemas kini kedudukan<ul><li>seq sama bagi transaksi yang diselesaikan serentak</li><li>Simbol berbeza mungkin berkongsi seq; gunakan seq + symbol untuk mengenal pasti secara unik</li></ul>|
+|> feeCurrency |string |Mata wang fi dagangan|
+
+### Contoh Langganan
+```json
+{
+    "op": "subscribe",
+    "args": [
+        "execution"
+    ]
+}
+```
+
+
+
+### Contoh Aliran
+
+```json
+{
+    "topic": "execution",
+    "id": "386825804_BTCUSDT_140612148849382",
+    "creationTime": 1746270400355,
+    "data": [
+        {
+            "category": "linear",
+            "symbol": "BTCUSDT",
+            "closedSize": "0.5",
+            "execFee": "26.3725275",
+            "execId": "0ab1bdf7-4219-438b-b30a-32ec863018f7",
+            "execPrice": "95900.1",
+            "execQty": "0.5",
+            "execType": "Trade",
+            "execValue": "47950.05",
+            "feeRate": "0.00055",
+            "tradeIv": "",
+            "markIv": "",
+            "blockTradeId": "",
+            "markPrice": "95901.48",
+            "indexPrice": "",
+            "underlyingPrice": "",
+            "leavesQty": "0",
+            "orderId": "9aac161b-8ed6-450d-9cab-c5cc67c21784",
+            "orderLinkId": "",
+            "orderPrice": "94942.5",
+            "orderQty": "0.5",
+            "orderType": "Market",
+            "stopOrderType": "UNKNOWN",
+            "side": "Sell",
+            "execTime": "1746270400353",
+            "isLeverage": "0",
+            "isMaker": false,
+            "seq": 140612148849382,
+            "marketUnit": "",
+            "execPnl": "0.05",
+            "createType": "CreateByUser",
+            "feeCurrency": "USDT"
+        }
+    ]
+}
+```

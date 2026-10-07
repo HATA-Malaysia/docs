@@ -1,0 +1,67 @@
+---
+title: Pelaksanaan Pantas
+sidebar_label: Pelaksanaan Pantas
+sidebar_position: 2.1
+---
+
+Aliran pelaksanaan pantas mengurangkan kependaman data dengan ketara berbanding aliran "execution" asal. Namun, hanya jenis pelaksanaan dagangan tertentu dihantar dan bilangan medan data lebih sedikit.
+
+**Topik Semua-dalam-Satu:** `execution.fast`<br/>
+**Topik Mengikut Kategori:** `execution.fast.linear`, `execution.fast.inverse`, `execution.fast.spot`, `execution.fast.option`<br/>
+
+:::info
+* Menyokong pelaksanaan semua Perps, Futures, Spot dan Options.
+* Anda hanya menerima kemas kini [execType](../../enum#exectype)=Trade.
+:::
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|topic |string |Nama topik |
+|creationTime |number |Cap masa data dicipta (ms) |
+|data |array |Objek |
+|> [category](../../enum#category) | string  | Jenis produk `linear`, `inverse`, `spot`, `option`|
+|> symbol |string   |Nama simbol |
+|> orderId |string |ID pesanan |
+|> isMaker |boolean |`true`: Maker, `false`: Taker |
+|> orderLinkId |string |ID pesanan yang ditetapkan pengguna <ul><li>Bagi dagangan maker, nilainya sentiasa `""`</li><li>Jika pesanan maker dalam buku pesanan bertukar menjadi taker (akibat pindaan harga), orderLinkId juga `""`</li><li>Untuk option: dagangan maker sentiasa `""`, manakala dagangan taker sentiasa mengembalikan orderLinkId</li></ul> |
+|> execId |string |ID pelaksanaan |
+|> execPrice |string |Harga pelaksanaan |
+|> execQty |string |Kuantiti pelaksanaan |
+|> side |string |Arah transaksi. `Buy`,`Sell` |
+|> execTime |string |Cap masa pelaksanaan (ms)  |
+|> seq |long |Urutan silang untuk mengaitkan setiap pelaksanaan dengan setiap kemas kini kedudukan<ul><li>seq sama bagi transaksi yang diselesaikan serentak</li><li>Simbol berbeza mungkin berkongsi seq; gunakan seq + symbol untuk mengenal pasti secara unik</li></ul>|
+
+### Contoh Langganan
+```json
+{
+    "op": "subscribe",
+    "args": [
+        "execution.fast"
+    ]
+}
+```
+
+### Contoh Aliran
+
+```json
+{
+    "topic": "execution.fast",
+    "creationTime": 1716800399338,
+    "data": [
+        {
+            "category": "linear",
+            "symbol": "ICPUSDT",
+            "execId": "3510f361-0add-5c7b-a2e7-9679810944fc",
+            "execPrice": "12.015",
+            "execQty": "3000",
+            "orderId": "443d63fa-b4c3-4297-b7b1-23bca88b04dc",
+            "isMaker": false,
+            "orderLinkId": "test-00001",
+            "side": "Sell",
+            "execTime": "1716800399334",
+            "seq": 34771365464
+        }
+    ]
+}
+```

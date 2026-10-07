@@ -1,0 +1,67 @@
+---
+title: Dapatkan Sejarah NAV Dana
+sidebar_label: Dapatkan Sejarah NAV Dana
+sidebar_position: 5
+---
+
+:::info
+Julat masa maksimum yang dibenarkan antara `startTime` dan `endTime` ialah **180 hari**.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/pwm/investment-plan/fund-nav" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|fundId|**true**|string|ID dana|
+|startTime|false|int|Cap masa mula (ms). Lalai: masa semasa tolak 7 hari|
+|endTime|false|int|Cap masa tamat (ms). Lalai: masa semasa|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|fundId|string|ID dana|
+|fundName|string|Nama dana|
+|coin|string|Syiling denominasi dana|
+|currentNav|string|NAV terkini (= currentShareValue / initialShareValue)|
+|dataPoints|array|Senarai titik data NAV, diisih mengikut tarikh secara menaik|
+|> date|string|Tarikh dalam format `YYYY-MM-DD`|
+|> nav|string|NAV pada hari tersebut, berdasarkan petikan penyelesaian harian|
+
+---
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/pwm/investment-plan/fund-nav?fundId=2001 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1741651200000
+X-BAPI-RECV-WINDOW: 5000
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "result": {
+        "fundId": "2001",
+        "fundName": "Market Neutral Alpha",
+        "coin": "USDT",
+        "currentNav": "1.035",
+        "dataPoints": [
+            {
+                "date": "2024-11-01",
+                "nav": "1.028"
+            },
+            {
+                "date": "2024-11-02",
+                "nav": "1.031"
+            }
+        ]
+    }
+}
+```

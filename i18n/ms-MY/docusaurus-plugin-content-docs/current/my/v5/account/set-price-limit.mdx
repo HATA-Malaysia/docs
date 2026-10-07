@@ -1,0 +1,77 @@
+---
+title: Tetapkan Tingkah Laku Had Harga
+sidebar_label: Tetapkan Tingkah Laku Had Harga
+sidebar_position: 20
+---
+Anda boleh mengkonfigurasikan tingkah laku sistem apabila harga pesanan had anda melebihi harga bida tertinggi atau harga tanya terendah.
+Anda boleh menyemak konfigurasi semasa melalui [Dapatkan Tetapan Tingkah Laku Dagangan](/my/v5/account/get-user-setting-config).
+Ketahui lebih lanjut tentang [had harga](https://support.hata.io) di pusat bantuan.
+
+---
+
+Dengan x% ialah [priceLimitRatioX](/my/v5/market/instrument) dan y% ialah [priceLimitRatioY](/my/v5/market/instrument):
+
+* **Harga belian maksimum**: *Min[Max(Harga Indeks, Harga Indeks × (1 + x%) + Purata Premium 2 Minit), Harga Indeks × (1 + y%)]*
+* **Harga jualan minimum**: *Max[Min(Harga Indeks, Harga Indeks × (1 – x%) + Purata Premium 2 Minit), Harga Indeks × (1 – y%)]*
+
+:::info Tetapan Lalai
+**modifyEnable = false.** Jika harga pesanan melebihi had, sistem menolak permintaan. <br/>
+Seperti dalam [Dapatkan Tingkah Laku Had Harga](./get-user-setting-config), apabila **lpaSpot = false**
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/account/set-limit-px-action" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|category |**true** |string |`spot`|
+|modifyEnable |**true** |boolean |`true`: benarkan sistem mengubah harga pesanan<br/>`false`: tolak permintaan pesanan anda|
+
+### Parameter Respons
+Tiada
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/account/set-limit-px-action HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1753255927950
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 52
+
+{
+    "category": "spot",
+    "modifyEnable": true
+}
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {},
+    "retExtInfo": {},
+    "time": 1753255927952
+}
+```

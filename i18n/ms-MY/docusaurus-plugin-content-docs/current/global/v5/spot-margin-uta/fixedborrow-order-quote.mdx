@@ -1,0 +1,98 @@
+---
+title: Dapatkan Sebut Harga Pesanan Pinjaman Kadar Tetap
+sidebar_label: Dapatkan Sebut Harga Pesanan Pinjaman Kadar Tetap
+sidebar_position: 13
+---
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/spot-margin-trade/fixedborrow-order-quote" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|orderCurrency |**true** |string |Nama syiling |
+|term |false |string |Tempoh tetap. `7`: 7 hari; `14`: 14 hari; `30`: 30 hari; `90`: 90 hari; `180`: 180 hari |
+|orderBy |false |string |Medan isihan. `apy`: kadar tahunan; `term`: tempoh; `quantity`: kuantiti |
+|sort |false |integer |Arah isihan. `0`: menaik (lalai); `1`: menurun |
+|limit |false |integer |Had bilangan data setiap halaman. [1, 100]. Lalai: `10` |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list |array |Objek |
+|> orderCurrency |string |Nama syiling |
+|> term |integer |Tempoh tetap. `7`: 7 hari; `14`: 14 hari; `30`: 30 hari; `90`: 90 hari; `180`: 180 hari |
+|> annualRate |string |Kadar tahunan |
+|> qty |string |Kuantiti |
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/spot-margin-trade/fixedborrow-order-quote?orderCurrency=ETH&orderBy=apy&limit=10 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1692696840996
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "list": [
+            {
+                "orderCurrency": "ETH",
+                "term": 30,
+                "annualRate": "0.026",
+                "qty": "0.1"
+            },
+            {
+                "orderCurrency": "ETH",
+                "term": 60,
+                "annualRate": "0.033",
+                "qty": "0.1"
+            },
+            {
+                "orderCurrency": "ETH",
+                "term": 90,
+                "annualRate": "0.038",
+                "qty": "0.1"
+            },
+            {
+                "orderCurrency": "ETH",
+                "term": 30,
+                "annualRate": "0.1",
+                "qty": "0.6"
+            },
+            {
+                "orderCurrency": "ETH",
+                "term": 60,
+                "annualRate": "0.1",
+                "qty": "0.1"
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1775617874744
+}
+```

@@ -1,0 +1,90 @@
+---
+title: Dapatkan Buku Pesanan
+sidebar_label: Dapatkan Buku Pesanan
+sidebar_position: 5
+---
+
+Kueri data kedalaman buku pesanan.
+> **Meliputi: Spot**
+
+* Spot: data buku pesanan sehingga 1000 aras
+
+:::info
+* Respons diberikan dalam format petikan keadaan.
+* Pesanan [Penambahbaikan Harga Runcit (RPI)](https://support.hata.io) tidak disertakan dalam respons dan tidak kelihatan melalui API.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/market/orderbook" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|[category](../enum#category) |**true** |string |Jenis produk. `spot` |
+|symbol |**true** |string |Nama simbol, seperti `BTCMYR`; huruf besar sahaja|
+|limit |false |integer |Had bilangan aras bagi setiap sisi bidaan dan tawaran<ul><li>`spot`: [`1`, `1000`]. Lalai: `1`.</li></ul>|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|s |string |Nama simbol |
+|b |array |Bidaan pembeli. Diisih mengikut harga secara menurun |
+|> b[0] |string |Harga bidaan |
+|> b[1] |string |Saiz bidaan |
+|a |array |Tawaran penjual. Diisih mengikut harga secara menaik |
+|> a[0] |string |Harga tawaran |
+|> a[1] |string |Saiz tawaran |
+|ts |integer |Cap masa (ms) ketika sistem menjana data |
+|u |integer |ID kemas kini, sentiasa mengikut turutan<ul><li>Bagi kontrak, sepadan dengan `u` dalam [aliran WebSocket buku pesanan](../websocket/public/orderbook) 1000 aras</li><li>Bagi Spot, sepadan dengan `u` dalam [aliran WebSocket buku pesanan](../websocket/public/orderbook) 1000 aras</li></ul> |
+|seq |integer |Jujukan silang <ul><li>Gunakan medan ini untuk membandingkan data buku pesanan pada aras berbeza; nilai seq yang lebih kecil bermakna data dijana lebih awal. </li></ul>|
+|cts |integer |Cap masa daripada enjin pemadanan ketika data buku pesanan ini dihasilkan. Boleh dipadankan dengan `T` daripada [saluran dagangan awam](../websocket/public/trade#)|
+
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/market/orderbook?category=spot&symbol=BTCMYR HTTP/1.1
+Host: api.hata.io
+```
+
+</TabItem>
+
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "s": "BTCMYR",
+        "a": [
+            [
+                "65557.7",
+                "16.606555"
+            ]
+        ],
+        "b": [
+            [
+                "65485.47",
+                "47.081829"
+            ]
+        ],
+        "ts": 1716863719031,
+        "u": 230704,
+        "seq": 1432604333,
+        "cts": 1716863718905
+    },
+    "retExtInfo": {},
+    "time": 1716863719382
+}
+```

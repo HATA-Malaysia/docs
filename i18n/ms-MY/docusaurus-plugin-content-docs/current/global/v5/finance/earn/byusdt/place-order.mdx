@@ -1,0 +1,67 @@
+---
+title: Buat Pesanan
+sidebar_label: Buat Pesanan
+sidebar_position: 1
+---
+
+:::info
+* Pesanan diproses secara tak segerak. Respons berjaya bermaksud pesanan diterima, bukan telah diselesaikan. Gunakan [Dapatkan Senarai Pesanan](./order) untuk menjejak statusnya.
+* `orderLinkId` digunakan untuk idempotensi — menghantar semula `orderLinkId` yang sama akan menghasilkan ralat bahawa pesanan sudah wujud.
+* **Mint**: Memindahkan USDT daripada akaun Flexible Saving anda untuk mencetak byUSDT.
+* **Redeem**: Membakar byUSDT dan memulangkan USDT ke Akaun Dagangan Unified (UTA) anda.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/earn/token/place-order" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|coin|**true**|string|Syiling token. Buat masa ini hanya `BYUSDT` disokong|
+|orderLinkId|**true**|string|ID pesanan tersuai pengguna (maksimum 36 aksara). Digunakan untuk idempotensi dan carian pesanan|
+|orderType|**true**|string|Jenis pesanan: `Mint` (USDT → byUSDT), `Redeem` (byUSDT → USDT)|
+|amount|**true**|string|Amaun pesanan (rentetan perpuluhan). Bagi `Mint`: kuantiti USDT; bagi `Redeem`: kuantiti byUSDT|
+|accountType|**true**|string|Jenis akaun. Bagi `Mint`: mestilah `FlexibleSaving`; bagi `Redeem`: mestilah `UNIFIED`|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|orderId|string|ID pesanan yang dijana sistem (UUID)|
+|orderLinkId|string|ID pesanan tersuai pengguna|
+
+---
+
+### Contoh Permintaan
+
+```http
+POST /v5/earn/token/place-order HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1741651200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "coin": "BYUSDT",
+    "orderLinkId": "my-order-001",
+    "orderType": "Mint",
+    "amount": "100.00",
+    "accountType": "FlexibleSaving"
+}
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "orderId": "550e8400-e29b-41d4-a716-446655440000",
+        "orderLinkId": "my-order-001"
+    },
+    "retExtInfo": {},
+    "time": 1741651200000
+}
+```

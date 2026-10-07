@@ -1,0 +1,51 @@
+---
+title: Dapatkan ID Kumpulan SMP
+sidebar_label: Dapatkan ID Kumpulan SMP
+sidebar_position: 18
+---
+Dapatkan ID kumpulan SMP bagi pencegahan padanan sendiri.
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/account/smp-group" />
+
+### Parameter Permintaan
+Tiada
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|smpGroup |integer |ID kumpulan SMP. Jika UID tiada kumpulan, nilainya `0` secara lalai |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/account/smp-group HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1702363848192
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "smpGroup": 0
+    },
+    "retExtInfo": {},
+    "time": 1702363848539
+}
+```

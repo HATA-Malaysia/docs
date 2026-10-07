@@ -1,0 +1,86 @@
+---
+title: Dapatkan Maklumat Pesanan Pembekalan
+sidebar_label: Dapatkan Maklumat Pesanan Pembekalan
+sidebar_position: 10
+---
+> Kebenaran: "Spot trade"<br/>
+> Had kadar UID: 5 permintaan / saat
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/crypto-loan-fixed/supply-order-info" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|orderId|false|string|ID pesanan pembekalan|
+|orderCurrency|false|string|Nama syiling pembekalan|
+|state|false|string|Status pesanan pembekalan, `1`: sedang dipadankan; `2`: diisi sebahagian dan dibatalkan; `3`: diisi sepenuhnya; `4`: dibatalkan|
+|term |false|string |Tempoh tetap `7`: 7 hari; `14`: 14 hari; `30`: 30 hari; `90`: 90 hari; `180`: 180 hari|
+|limit |false |string |Had bilangan data setiap halaman. [`1`, `100`]. Lalai: `10`|
+|cursor |false |string |Kursor. Gunakan token `nextPageCursor` daripada respons untuk mendapatkan halaman seterusnya dalam set hasil|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list|array|Objek|
+|> annualRate|string |Kadar tahunan bagi pembekalan|
+|> orderId|long |ID pesanan pembekalan|
+|> orderTime|string |Masa pesanan dibuat|
+|> filledQty|string |Kuantiti yang diisi|
+|> orderQty|string |Kuantiti pesanan|
+|> orderCurrency|string |Nama syiling|
+|> state|integer |Status pesanan pembekalan, `1`: sedang dipadankan; `2`: diisi sebahagian dan dibatalkan; `3`: diisi sepenuhnya; `4`: dibatalkan; `5`: gagal|
+|> term|integer |Tempoh tetap `7`: 7 hari; `14`: 14 hari; `30`: 30 hari; `90`: 90 hari; `180`: 180 hari|
+|nextPageCursor |string |Rujuk parameter permintaan `cursor` |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/crypto-loan-fixed/supply-order-info?orderId=13564 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1752655992606
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "ok",
+    "result": {
+        "list": [
+            {
+                "annualRate": "0.01",
+                "filledQty": "800",
+                "orderCurrency": "USDT",
+                "orderId": 13564,
+                "orderQty": "1020",
+                "orderTime": "1752482751043",
+                "state": 2,
+                "term": 7
+            }
+        ],
+        "nextPageCursor": ""
+    },
+    "retExtInfo": {},
+    "time": 1752655993869
+}
+```

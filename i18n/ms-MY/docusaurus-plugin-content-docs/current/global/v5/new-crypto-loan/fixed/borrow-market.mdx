@@ -1,0 +1,74 @@
+---
+title: Dapatkan Pasaran Pinjaman
+sidebar_label: Dapatkan Pasaran Pinjaman
+sidebar_position: 2
+---
+:::info
+Tidak memerlukan pengesahan.
+:::
+
+Jika anda ingin meminjam, gunakan endpoint ini untuk menyemak sama ada terdapat pesanan pembekalan daripada pihak lawan yang sesuai.
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/crypto-loan-fixed/borrow-order-quote" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|orderCurrency|**true**|string|Nama syiling|
+|orderBy |**true**|string |Isih mengikut `apy`: kadar tahunan; `term`; `quantity`|
+|term |false|string |Tempoh tetap `7`: 7 hari; `14`: 14 hari; `30`: 30 hari; `90`: 90 hari; `180`: 180 hari|
+|sort |false |integer|`0`: menaik, lalai; `1`: menurun|
+|limit |false |integer|Had bilangan data setiap halaman. [`1`, `100`]. Lalai: `10`|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list|array |Objek |
+|> orderCurrency|string |Nama syiling|
+|> term|integer |Tempoh tetap `7`: 7 hari; `14`: 14 hari; `30`: 30 hari; `90`: 90 hari; `180`: 180 hari|
+|> annualRate|string |Kadar tahunan|
+|> qty|string |Kuantiti|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/crypto-loan-fixed/borrow-order-quote?orderCurrency=USDT&orderBy=apy HTTP/1.1
+Host: api-global.hata.io
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "ok",
+    "result": {
+        "list": [
+            {
+                "annualRate": "0.04",
+                "orderCurrency": "USDT",
+                "qty": "988.78",
+                "term": 14
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1752719158890
+}
+```

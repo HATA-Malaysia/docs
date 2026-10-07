@@ -1,0 +1,169 @@
+---
+title: Buat Pesanan Secara Berkelompok
+sidebar_label: Buat Pesanan Secara Berkelompok
+sidebar_position: 7
+---
+:::tip
+Endpoint ini membolehkan anda membuat lebih daripada satu pesanan dalam satu permintaan.
+- Pastikan akaun anda mempunyai dana yang mencukupi semasa membuat pesanan. Setelah pesanan dibuat,
+dana dalam akaun anda akan dibekukan mengikut jumlah yang diperlukan sepanjang kitaran hayat
+pesanan tersebut.
+- Setiap permintaan boleh membuat maksimum 20 pesanan (option), 20 pesanan (inverse), 20 pesanan (linear) atau 10 pesanan (spot). Data yang dikembalikan dibahagikan kepada dua senarai.
+Senarai pertama menunjukkan sama ada pesanan berjaya dibuat; senarai kedua memperincikan pesanan yang dibuat. Struktur kedua-dua senarai adalah sama.
+:::
+
+:::info
+- **Had kadar Option**: had kadar dikira berdasarkan bilangan sebenar permintaan yang dihantar. Contohnya, had lalai dagangan option ialah 10 permintaan sesaat, jadi anda boleh menghantar sehingga 20 * 10 = 200 pesanan dalam satu saat. 
+- **Had kadar Perpetual, Niaga Hadapan dan Spot**: sila rujuk [di sini](../rate-limit#instructions-for-batch-endpoints)
+- **Notis had kawalan risiko:**<br/>
+Hata memantau permintaan API anda. Jika jumlah pesanan seorang pengguna (termasuk akaun utama dan subakaun) dalam sehari (UTC 0 - UTC 24) melebihi had tertentu, platform berhak memberi peringatan, amaran dan mengenakan sekatan yang perlu.
+Pelanggan yang menggunakan API dianggap menerima terma ini dan bertanggungjawab untuk bekerjasama dalam sebarang pelarasan.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/order/create-batch" />
+
+### Parameter Permintaan {#request-parameters}
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|[category](../enum#category) |**true** |string |Jenis produk `linear`, `option`, `spot`, `inverse`|
+|request |**true** |array |Objek |
+|> symbol |**true** |string |Nama simbol, seperti `BTCUSDT`, huruf besar sahaja |
+|> isLeverage |false |integer |Sama ada mahu meminjam, **hanya** untuk `spot`. `0`(lalai): false, dagangan spot; `1`: true, dagangan margin|
+|> side |**true** |string |`Buy`, `Sell`|
+|> [orderType](../enum#ordertype) |**true** |string |`Market`, `Limit`|
+|> qty |**true** |string |Kuantiti pesanan <ul><li>Spot: tetapkan `marketUnit` untuk unit kuantiti pesanan pasaran; lalai `quoteCoin` untuk Beli pasaran dan `baseCoin` untuk Jual pasaran</li><li>Perpetual, Niaga Hadapan dan Option: sentiasa gunakan syiling asas sebagai unit.</li><li>Perpetual dan Niaga Hadapan: jika `qty`="0", `reduceOnly`=true dan `closeOnTrigger`=true, anda boleh menutup posisi sehingga `maxMktOrderQty` atau `maxOrderQty` yang dipaparkan dalam [Maklumat Instrumen](../market/instrument#) bagi simbol semasa</li></ul>|
+|> marketUnit |false |string |Unit bagi `qty` semasa membuat pesanan **pasaran Spot**; `orderFilter`="tpslOrder" dan "StopOrder" turut disokong.<ul><li>`baseCoin`: contohnya, jika membeli BTCUSDT, unit "qty" ialah BTC</li><li>`quoteCoin`: contohnya, jika menjual BTCUSDT, unit "qty" ialah USDT</li></ul>|
+|> price |false |string |Harga pesanan <ul><li>Pesanan pasaran mengabaikan medan ini</li><li>Semak harga minimum dan ketepatan harga pada endpoint [maklumat instrumen](../market/instrument#response-parameters)</li><li>Jika anda mempunyai posisi, harga mestilah lebih baik daripada harga pembubaran</li></ul> |
+|> triggerDirection |false |integer |Parameter pesanan bersyarat untuk mengenal pasti arah jangkaan. <ul><li>`1`: dicetuskan apabila harga pasaran naik kepada `triggerPrice`</li><li>`2`: dicetuskan apabila harga pasaran turun kepada `triggerPrice`</li> </ul>Terpakai untuk `linear`|
+|> orderFilter |false |string |Jika tidak diberikan, lalai ialah `Order`. <ul><li>`Order`</li><li>`tpslOrder`: pesanan TP/SL Spot; aset digunakan walaupun sebelum pesanan dicetuskan</li><li>`StopOrder`: pesanan bersyarat Spot; aset hanya digunakan selepas harga aset asas mencapai harga pencetus dan pesanan dicetuskan</li></ul>Terpakai **hanya** untuk `spot`|
+|> triggerPrice |false |string |<ul><li>Bagi Perpetual dan Niaga Hadapan, ini ialah harga pencetus pesanan bersyarat. Jika anda menjangka kenaikan harga akan mencetuskan pesanan bersyarat, pastikan:<br/> _triggerPrice > market price_<br/>Jika tidak, _triggerPrice < market price_</li><li>Bagi spot, ini ialah harga pencetus `orderFilter`="tpslOrder" atau "StopOrder"</li></ul>|
+|> [triggerBy](../enum#triggerby) |false |string |Parameter pesanan bersyarat (Perpetual dan Niaga Hadapan). Jenis harga pencetus. `LastPrice`, `IndexPrice`, `MarkPrice`|
+|> orderIv |false |string |Volatiliti tersirat. **Hanya** untuk `option`. Masukkan nilai sebenar; contohnya, masukkan 0.1 untuk 10%. `orderIv` diberi keutamaan lebih tinggi jika `price` turut diberikan |
+|> [timeInForce](../enum#timeinforce) |false |string |<a href="https://support.hata.io">Tempoh kuat kuasa</a> <ul><li>Pesanan pasaran menggunakan `IOC` secara terus</li><li>Jika tidak diberikan, `GTC` digunakan secara lalai</li> </ul>|
+|> [positionIdx](../enum#positionidx) |false |integer |Digunakan untuk mengenal pasti posisi dalam mod posisi berbeza. Dalam mod lindung nilai, parameter ini **wajib**<ul><li>`0`: mod sehala</li><li>`1`: sebelah Beli dalam mod lindung nilai</li><li>`2`: sebelah Jual dalam mod lindung nilai</li></ul>|
+|> orderLinkId |false |string |ID pesanan tersuai pengguna. Maksimum 36 aksara; nombor, huruf besar/kecil, tanda sempang dan garis bawah disokong.<br/>_Peraturan orderLinkId bagi Niaga Hadapan, Perpetual dan Spot:_ <ul><li>parameter pilihan</li><li>sentiasa unik</li></ul>_Peraturan orderLinkId bagi Option:_ <ul><li>parameter **wajib**</li><li>sentiasa unik</li></ul>|
+|> takeProfit |false |string |Harga ambil untung|
+|> stopLoss |false |string |Harga henti rugi|
+|> [tpTriggerBy](../enum#triggerby) |false |string |Jenis harga untuk mencetuskan ambil untung. `MarkPrice`, `IndexPrice`, lalai: `LastPrice`.<br/>Terpakai untuk `linear`, `inverse` |
+|> [slTriggerBy](../enum#triggerby) |false |string |Jenis harga untuk mencetuskan henti rugi. `MarkPrice`, `IndexPrice`, lalai: `LastPrice`<br/>Terpakai untuk `linear`, `inverse`  |
+|> reduceOnly |false |boolean |<a href="https://support.hata.io">Apakah pesanan pengurangan sahaja?</a> `true` bermaksud saiz posisi anda hanya boleh berkurang jika pesanan dicetuskan. <ul><li>Anda **mesti** menetapkannya kepada `true` apabila menutup/mengurangkan posisi</li><li>Jika reduceOnly true, ambil untung/henti rugi tidak boleh ditetapkan</li></ul>Terpakai untuk `linear`, `inverse` & `option` |
+|> closeOnTrigger |false |boolean |<a href="https://support.hata.io">Apakah pesanan tutup apabila dicetuskan?</a> Untuk pesanan penutupan; hanya boleh mengurangkan, bukan menambah, posisi anda. Jika baki tersedia tidak mencukupi apabila pesanan penutupan dicetuskan, pesanan aktif lain bagi kontrak serupa akan dibatalkan atau dikurangkan. Ini memastikan henti rugi mengurangkan posisi anda tanpa mengira margin tersedia semasa.<br/>Terpakai untuk `linear`, `inverse`|
+|> [smpType](../enum#smptype) |false |string |Jenis pelaksanaan SMP. [Apakah SMP?](../smp)|
+|> mmp |false |boolean |Perlindungan pembuat pasaran. **Hanya** untuk `option`. `true` menetapkan pesanan sebagai pesanan perlindungan pembuat pasaran. [Apakah mmp?](../account/set-mmp) |
+|> tpslMode |false |string |Mod TP/SL <ul><li>`Full`: seluruh posisi untuk TP/SL. Oleh itu, tpOrderType atau slOrderType mestilah `Market`</li><li>`Partial`: sebahagian posisi untuk TP/SL (tiada pilihan saiz; pesanan TP/SL dibuat mengikut kuantiti yang benar-benar terisi). Pesanan TP/SL had disokong. Nota: untuk TP/SL had, tpslMode **wajib** diisi dan mestilah `Partial`</li></ul>Terpakai untuk `linear`, `inverse`|
+|> tpLimitPrice |false |string |Harga pesanan had apabila harga ambil untung dicetuskan <ul><li>`linear`&`inverse`: hanya berfungsi jika tpslMode=Partial dan tpOrderType=Limit</li><li>Spot: wajib jika pesanan mempunyai `takeProfit` dan `tpOrderType=Limit`</li></ul>|
+|> slLimitPrice |false |string |Harga pesanan had apabila harga henti rugi dicetuskan<ul><li>`linear`&`inverse`: hanya berfungsi jika tpslMode=Partial dan slOrderType=Limit</li><li>Spot: wajib jika pesanan mempunyai `stopLoss` dan `slOrderType=Limit`</li></ul>|
+|> tpOrderType |false |string |Jenis pesanan apabila ambil untung dicetuskan <ul><li>`linear`&`inverse`: `Market`(lalai), `Limit`. Jika tpslMode=Full, hanya tpOrderType=Market disokong</li><li>Spot: <br/>`Market`: apabila "takeProfit" ditetapkan, <br/>`Limit`: apabila "takeProfit" dan "tpLimitPrice" ditetapkan </li></ul>|
+|> slOrderType |false |string |Jenis pesanan apabila henti rugi dicetuskan <ul><li>`linear`&`inverse`: `Market`(lalai), `Limit`. Jika tpslMode=Full, hanya slOrderType=Market disokong</li><li>Spot: <br/>`Market`: apabila "stopLoss" ditetapkan, <br/>`Limit`: apabila "stopLoss" dan "slLimitPrice" ditetapkan </li></ul>|
+
+### Parameter Respons {#response-parameters}
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|result |Object | |
+|> list |array |Objek |
+|>> category |string |Jenis produk |
+|>> symbol |string |Nama simbol |
+|>> orderId |string |ID pesanan |
+|>> orderLinkId |string |ID pesanan tersuai pengguna |
+|>> createAt |string |Masa pesanan dibuat (ms) |
+|retExtInfo |Object | |
+|> list |array |Objek |
+|>> code |number |Kod kejayaan/ralat |
+|>> msg |string |Mesej kejayaan/ralat |
+
+:::info
+Pengesahan permintaan membuat pesanan bermaksud permintaan berjaya diterima. Permintaan ini diproses secara tak segerak; sila gunakan websocket untuk mengesahkan status pesanan.
+:::
+
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/order/create-batch HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672222064519
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "category": "spot",
+    "request": [
+        {
+            "symbol": "BTCUSDT",
+            "side": "Buy",
+            "orderType": "Limit",
+            "isLeverage": 0,
+            "qty": "0.05",
+            "price": "30000",
+            "timeInForce": "GTC",
+            "orderLinkId": "spot-btc-03"
+        },
+        {
+            "symbol": "ATOMUSDT",
+            "side": "Sell",
+            "orderType": "Limit",
+            "isLeverage": 0,
+            "qty": "2",
+            "price": "12",
+            "timeInForce": "GTC",
+            "orderLinkId": "spot-atom-03"
+        }
+    ]
+}
+```
+
+</TabItem>
+
+
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "list": [
+            {
+                "category": "spot",
+                "symbol": "BTCUSDT",
+                "orderId": "1666800494330512128",
+                "orderLinkId": "spot-btc-03",
+                "createAt": "1713434102752"
+            },
+            {
+                "category": "spot",
+                "symbol": "ATOMUSDT",
+                "orderId": "1666800494330512129",
+                "orderLinkId": "spot-atom-03",
+                "createAt": "1713434102752"
+            }
+        ]
+    },
+    "retExtInfo": {
+        "list": [
+            {
+                "code": 0,
+                "msg": "OK"
+            },
+            {
+                "code": 0,
+                "msg": "OK"
+            }
+        ]
+    },
+    "time": 1713434102753
+}
+```

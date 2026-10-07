@@ -1,0 +1,89 @@
+---
+title: Bayar Balik Liabiliti
+sidebar_label: Bayar Balik Liabiliti
+sidebar_position: 21
+---
+Anda boleh membayar balik liabiliti akaun Unified secara manual.
+> **Kebenaran**: Kontrak USDC<br/>
+
+:::warning
+API ini tidak menyokong bayaran balik liabiliti pinjaman manual. Jika anda cuba berbuat demikian, ralat berikut akan dipulangkan:
+```json
+{
+    "retCode": 182120,
+    "retMsg": "Please use the repay and no-convert-repay API."
+}
+```
+Sila gunakan [Bayaran Balik Manual](/my/v5/account/repay) (`/v5/account/repay`) atau [Bayaran Balik Manual Tanpa Penukaran Aset](/my/v5/account/no-convert-repay) (`/v5/account/no-convert-repay`) untuk membayar balik liabiliti pinjaman manual.
+:::
+
+:::info
+1. Mulai 17 Mac 2026 (pelaksanaan berperingkat, tersedia sepenuhnya pada 24 Mac 2026), BYUSDT boleh digunakan untuk bayaran balik.
+2. MNT tidak akan digunakan buat sementara waktu untuk bayaran balik, dan bayaran balik liabiliti MNT melalui penukaran tidak disokong. Namun, anda masih boleh menggunakan [Bayaran Balik Manual Tanpa Penukaran Aset](/my/v5/account/no-convert-repay) untuk membayar balik MNT menggunakan baki sedia ada.
+3. Mulai 10 Februari 2026 pada 08:00 UTC, bayaran balik manual Pinjaman UTA akan dikemas kini untuk mengira yuran bayaran balik penukaran syiling menggunakan kadar yuran yang lebih tinggi antara aset cagaran dengan aset hutang, serta memperkenalkan had penukaran syiling USD 300,000 bagi setiap transaksi (jumlah penukaran syiling mestilah kurang daripada nilai setara USD 300,000) untuk mengukuhkan kestabilan dan kawalan risiko. Sila rujuk [kemas kini bayaran balik manual Pinjaman UTA](https://hata.io/en/gb/announcements) 
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/account/quick-repayment" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|coin |false |string |Syiling yang mempunyai liabiliti, huruf besar sahaja <ul><li>Nyatakan syiling tertentu: bayar balik liabiliti syiling tersebut sahaja</li><li>Tiada syiling dinyatakan: bayar balik liabiliti semua syiling</li></ul>|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list |array |Objek|
+|> coin |string |Syiling yang digunakan untuk bayaran balik <ul><li>Turutan mata wang bagi bayaran balik liabiliti berdasarkan `liquidationOrder` daripada endpoint ini</li></ul>|
+|> repaymentQty |string |Kuantiti bayaran balik|
+
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/account/quick-repayment HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1701848610019
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 22
+
+{
+    "coin": "USDT"
+}
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "SUCCESS",
+    "result": {
+        "list": [
+            {
+                "coin": "BTC",
+                "repaymentQty": "0.10549670"
+            },
+            {
+                "coin": "ETH",
+                "repaymentQty": "2.27768114"
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1701848610941
+}
+```

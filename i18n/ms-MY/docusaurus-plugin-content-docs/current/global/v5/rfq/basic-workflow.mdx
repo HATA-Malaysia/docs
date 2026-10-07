@@ -1,0 +1,38 @@
+---
+title: Aliran Kerja Asas
+sidebar_label: Aliran Kerja Asas
+sidebar_position: 1
+---
+
+**Konsep asas**
+
+1. Permintaan Sebut Harga (RFQ) – pertanyaan yang dihantar oleh pihak peminta kepada pihak pemberi sebut harga. Permintaan ini menyatakan satu atau lebih produk serta kuantiti yang ingin didagangkan.
+2. Sebut harga – respons kepada RFQ yang dihantar oleh pemberi sebut harga kepada peminta.
+3. Transaksi – berlaku apabila peminta menerima dan melaksanakan sebut harga.
+
+**Aliran kerja asas**
+
+1. Peminta membuat RFQ dan menghantarnya kepada pemberi sebut harga yang dipilih.
+2. Pemberi sebut harga menghantar respons masing-masing kepada RFQ tersebut.
+3. Peminta memilih sebut harga terbaik untuk dilaksanakan. Transaksi kemudian dilaksanakan dan diselesaikan.
+4. Peminta dan pemberi sebut harga menerima pengesahan pelaksanaan.
+5. Butiran transaksi diterbitkan melalui saluran data pasaran awam, tanpa maklumat pihak yang terlibat.
+
+**Membuat RFQ dari sudut peminta**
+1. Peminta menggunakan [/v5/rfq/create-rfq](../rfq/trade/create-rfq#) untuk membuat RFQ. Maklumat produk boleh disemak melalui [/v5/market/instruments-info](../market/instrument#), manakala maklumat pemberi sebut harga melalui [semakan /v5/rfq/config](../rfq/trade/rfq-config#).
+2. Peminta boleh membatalkan RFQ melalui [/v5/rfq/cancel-rfq](../rfq/trade/cancel-rfq#) pada bila-bila masa selagi RFQ masih berkuat kuasa.
+3. Peminta boleh menggunakan titik akhir [/v5/rfq/accept-other-quote](../rfq/trade/accept-other-quote#) untuk menerima sebut harga OTC bukan LP, sekali gus meluaskan sumber sebut harga.
+4. Pemberi sebut harga yang dipilih oleh peminta akan menerima maklumat RFQ melalui topik WebSocket [rfq.open.rfqs](../rfq/websocket/private/inquiry#) dan boleh memberikan sebut harga.
+5. Selepas menerima sebut harga melalui topik WebSocket [rfq.open.quotes](../rfq/websocket/private/quote#), peminta boleh memilih tawaran terbaik dan melaksanakannya melalui [/v5/rfq/execute-quote](../rfq/trade/execute-quote#).
+6. Peminta menerima pengesahan dagangan berjaya melalui topik WebSocket [rfq.open.trades](../rfq/websocket/private/transaction#) dan [rfq.open.rfqs](../rfq/websocket/private/inquiry#).
+7. Peminta juga menerima pengesahan dagangan blok ini serta dagangan blok lain melalui topik WebSocket [rfq.open.public.trades](../rfq/websocket/public/public-transaction#).
+
+**Membuat sebut harga dari sudut pemberi sebut harga**
+1. Jika pemberi sebut harga dipilih bagi RFQ baharu, mereka akan menerima maklumatnya melalui topik WebSocket [rfq.open.rfqs](../rfq/websocket/private/inquiry#).
+2. Pemberi sebut harga membuat dan menghantar sebut harga melalui [/v5/rfq/create-quote](../rfq/trade/create-quote#).
+3. Pemberi sebut harga boleh membatalkan sebut harga yang masih sah pada bila-bila masa melalui [/v5/rfq/cancel-quote](../rfq/trade/cancel-quote#).
+4. Peminta memilih sebut harga terbaik untuk dilaksanakan.
+5. Pemberi sebut harga menerima kemas kini status sebut harga melalui topik WebSocket [rfq.open.quotes](../rfq/websocket/private/quote#).
+6. Pemberi sebut harga menerima pengesahan pelaksanaan sebut harga yang berjaya melalui topik WebSocket [rfq.open.trades](../rfq/websocket/private/transaction#) dan [rfq.open.quotes](../rfq/websocket/private/quote#).
+7. Pemberi sebut harga juga menerima pengesahan transaksi ini serta dagangan blok lain melalui topik WebSocket [rfq.open.public.trades](../rfq/websocket/public/public-transaction#).
+

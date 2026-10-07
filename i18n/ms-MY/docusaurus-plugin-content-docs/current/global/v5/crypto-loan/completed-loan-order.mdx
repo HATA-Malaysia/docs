@@ -1,0 +1,88 @@
+---
+title: Dapatkan Sejarah Pinjaman Selesai
+sidebar_label: Dapatkan Sejarah Pinjaman Selesai
+sidebar_position: 8
+---
+Semak pinjaman anda yang telah selesai dibayar balik dalam tempoh enam bulan terakhir.
+> Kebenaran: "Spot trade"
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/crypto-loan/borrow-history" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|orderId|false|string|ID pesanan pinjaman|
+|loanCurrency|false|string|Nama syiling pinjaman|
+|collateralCurrency|false|string|Nama syiling cagaran|
+|limit |false |string |Had bilangan data setiap halaman. [`1`, `100`]. Lalai: `10`|
+|cursor |false |string |Kursor. Gunakan token `nextPageCursor` daripada respons untuk mendapatkan halaman seterusnya|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list|array|Objek|
+|> borrowTime|string |Cap masa pinjaman |
+|> collateralCurrency|string |Syiling cagaran|
+|> expirationTime|string |Masa tamat tempoh pinjaman; `""` bagi pinjaman fleksibel|
+|> hourlyInterestRate|string |Kadar faedah sejam <ul><li>Bagi pinjaman fleksibel, ini ialah kadar faedah masa nyata</li><li>Bagi pinjaman tempoh tetap, ini ialah kadar faedah tempoh tetap</li></ul>|
+|> initialCollateralAmount|string |Jumlah cagaran awal|
+|> initialLoanAmount|string |Jumlah pinjaman awal|
+|> loanCurrency|string |Syiling pinjaman|
+|> loanTerm|string |Tempoh pinjaman: `7`, `14`, `30`, `90`, `180` hari; `""` bagi pinjaman fleksibel|
+|> orderId|string |ID pesanan pinjaman|
+|> repaidInterest|string |Jumlah faedah dibayar balik|
+|> repaidPenaltyInterest|string |Jumlah faedah penalti dibayar balik|
+|> status|integer |Status pesanan pinjaman `1`: dibayar balik sepenuhnya secara manual; `2`: dibayar balik sepenuhnya melalui pembubaran|
+|nextPageCursor |string |Rujuk parameter permintaan `cursor` |
+
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/crypto-loan/borrow-history?orderId=1793683005081680384 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1728630979731
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "request.success",
+    "result": {
+        "list": [
+            {
+                "borrowTime": "1728546174028",
+                "collateralCurrency": "BTC",
+                "expirationTime": "1729148399000",
+                "hourlyInterestRate": "0.0000010241",
+                "initialCollateralAmount": "0.0494727",
+                "initialLoanAmount": "1",
+                "loanCurrency": "ETH",
+                "loanTerm": "7",
+                "orderId": "1793569729874260992",
+                "repaidInterest": "0.00000515",
+                "repaidPenaltyInterest": "0",
+                "status": 1
+            }
+        ],
+        "nextPageCursor": ""
+    },
+    "retExtInfo": {},
+    "time": 1728632014857
+}
+```

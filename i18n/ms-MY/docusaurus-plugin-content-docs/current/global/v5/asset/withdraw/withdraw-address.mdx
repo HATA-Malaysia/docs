@@ -1,0 +1,97 @@
+---
+title: Dapatkan Senarai Alamat Pengeluaran
+sidebar_label: Dapatkan Senarai Alamat Pengeluaran
+sidebar_position: 14
+---
+
+Dapatkan alamat pengeluaran dalam buku alamat.
+
+:::tip
+* Kunci API untuk endpoint ini mesti mempunyai kebenaran pengeluaran.
+:::
+
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/asset/withdraw/query-address" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|coin |false |string |Syiling: <ul><li>Jika `coin=baseCoin` diberikan, alamat universal dirujuk.</li><li>Jika nama syiling diberikan, alamat biasa pada rantaian dirujuk.</li></ul> |
+|chain |false |string |Nama rantaian:<ul><li>Jika hanya nama rantaian diberikan, alamat biasa dan universal dikembalikan.</li><li>Jika nama rantaian dan `coin=baseCoin` diberikan, hanya alamat universal bagi rantaian itu dikembalikan.</li></ul> |
+|addressType |false |integer |Jenis alamat. `0`: alamat pada rantaian (alamat biasa dan universal). `1`: alamat pindahan dalaman (parameter "coin" dan "chain" tidak sah). `2`: alamat pada rantaian dan pindahan dalaman (parameter "coin" dan "chain" tidak sah)|
+|limit |false |integer |Had bilangan rekod setiap halaman. [`1`, `50`]. Lalai: `50`|
+|cursor |false |string |Kursor. Gunakan token `nextPageCursor` daripada respons untuk mendapatkan halaman seterusnya|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|rows |array|Objek |
+|> coin |string |Syiling |
+|> chain |string |Nama rantaian |
+|> address |string |Alamat|
+|> tag |string |Tag alamat |
+|> remark |string |Catatan |
+|> status|integer |Status alamat: `0`: normal. `1`: alamat baharu tidak boleh digunakan untuk mengeluarkan syiling selama 24 jam.|
+|> addressType|integer |Jenis alamat. `0`: alamat pada rantaian (alamat biasa dan universal). `1`: alamat pindahan dalaman. `2`: alamat pindahan dalaman dan pada rantaian|
+|> verified |integer |Sama ada alamat telah disahkan: `0`: belum disahkan. `1`: telah disahkan.|
+|> createAt |string |Masa alamat dibuat|
+|nextPageCursor |string|Kursor untuk pembahagian halaman |
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/asset/withdraw/query-address HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672194949557
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "rows": [
+            {
+                "coin": "USDT",
+                "chain": "ETH",
+                "address": "0x48101adb67d426cb15e46be5f1d9f6ab25f311ea",
+                "tag": "",
+                "remark": "",
+                "status": 0,
+                "addressType": 0,
+                "verified": 0,
+                "createdAt": "1760951195"
+            },
+            {
+                "coin": "baseCoin",
+                "chain": "ETH",
+                "address": "0x48101adb67d426cb15e46be5f1d9f6ab25f311ea",
+                "tag": "",
+                "remark": "Universal Address",
+                "status": 0,
+                "addressType": 0,
+                "verified": 0,
+                "createdAt": "1760951332"
+            }
+        ],
+        "nextPageCursor": "eyJtaW5JRCI6MTA1MDgsIm1heElEIjoxMDUwOX0="
+    },
+    "retExtInfo": {},
+    "time": 1760960379395
+}
+```

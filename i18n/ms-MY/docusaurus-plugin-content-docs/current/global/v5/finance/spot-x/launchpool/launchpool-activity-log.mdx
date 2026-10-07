@@ -1,0 +1,111 @@
+---
+title: Dapatkan Log Aktiviti Pengguna Launchpool
+sidebar_label: Dapatkan Log Aktiviti Pengguna Launchpool
+sidebar_position: 2
+---
+Dapatkan rekod operasi langganan Launchpool pengguna yang disahkan (melanggan, menebus, menerima faedah dan sebagainya).
+
+:::info
+- Pengesahan diperlukan
+- `startTime` dan `endTime` mesti diberikan **bersama** (kedua-duanya atau tiada)
+- Semua medan penapis adalah pilihan; jika tiada medan diberikan, semua rekod dikembalikan
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/spot-x/launchpool/user/activity-log" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|stakeCoin |false |string |Tapis mengikut simbol syiling langganan, contohnya `USDT` |
+|type |false |integer |Tapis mengikut jenis operasi. `0`: PLEDGE (langganan manual); `1`: REDEEM (penebusan manual); `2`: INTEREST (kredit ganjaran); `3`: AUTO_REDEEM (pemulangan prinsipal automatik); `4`: LOAN_PLEDGE (langganan berleveraj); `5`: LOAN_REDEEM (penebusan berleveraj manual); `6`: LOAN_AUTO_REDEEM (penebusan automatik berleveraj apabila matang); `7`: LOAN_RISKRATE_AUTO_REDEEM (pembubaran berleveraj); `8`: RISK_USER_AUTO_REDEEM (penebusan paksa kawalan risiko tanpa leveraj); `9`: LOAN_RISK_USER_AUTO_REDEEM (penebusan paksa kawalan risiko berleveraj); `10`: EARN_REWARD (kredit ganjaran produk Earn) |
+|status |false |integer |Tapis mengikut status rekod. `0`: Pending; `1`: Success; `2`: Failed |
+|startTime |false |string |Masa mula carian, cap masa Unix 13 digit dalam milisaat. Mesti digunakan bersama `endTime` |
+|endTime |false |string |Masa tamat carian, cap masa Unix 13 digit dalam milisaat. Mesti digunakan bersama `startTime` |
+|pageSize |false |integer |Bilangan rekod setiap halaman. Lalai: `10`. Maksimum: `10` |
+|current |false |integer |Nombor halaman (bermula daripada 1). Lalai: `1`. Maksimum: `100` |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list |array |Rekod operasi bagi halaman semasa |
+|> stakeCoin |string |Syiling yang dilanggan atau ditebus |
+|> rewardCoin |string |Syiling ganjaran bagi operasi ini |
+|> amount |string |Amaun operasi |
+|> type |integer |Kod jenis operasi. Lihat medan `type` permintaan untuk pemetaan lengkap |
+|> status |integer |Status rekod. `0`: Pending; `1`: Success; `2`: Failed |
+|> createdTime |string |Masa rekod dibuat, cap masa Unix dalam milisaat |
+|> orderId |string |Pengecam unik pesanan/operasi |
+|total |integer |Jumlah rekod yang sepadan dengan penapis |
+|pageSize |integer |Saiz halaman yang digunakan bagi respons ini |
+|current |integer |Nombor halaman semasa |
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/spot-x/launchpool/user/activity-log HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1705000000000
+X-BAPI-RECV-WINDOW: 5000
+X-BAPI-SIGN: XXXXX
+Content-Type: application/json
+
+{
+    "stakeCoin": "USDT",
+    "type": 0,
+    "status": 1,
+    "pageSize": 10,
+    "current": 1
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "list": [
+            {
+                "stakeCoin": "USDT",
+                "rewardCoin": "BTC",
+                "amount": "1000",
+                "type": 0,
+                "status": 1,
+                "createdTime": "1704067200000",
+                "orderId": "ORDER_123456"
+            }
+        ],
+        "total": 25,
+        "pageSize": 10,
+        "current": 1
+    },
+    "retExtInfo": {},
+    "time": 1705000000000
+}
+```

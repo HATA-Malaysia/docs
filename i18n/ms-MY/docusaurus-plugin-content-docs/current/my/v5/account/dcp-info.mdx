@@ -1,0 +1,68 @@
+---
+title: Dapatkan Maklumat DCP
+sidebar_label: Dapatkan Maklumat DCP
+sidebar_position: 8.1
+---
+
+Dapatkan konfigurasi DCP akaun. Sebelum menggunakan endpoint ini, pastikan anda telah memohon konfigurasi DCP akaun UTA melalui pengurus akaun anda.
+
+* Hanya akaun utama atau subakaun yang telah dikonfigurasikan boleh mendapatkan maklumat daripada API ini. Akaun yang belum dikonfigurasikan sentiasa menerima respons kosong.
+
+:::info
+* Menyokong Spot [SPOT]
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/account/query-dcp-info" />
+
+### Parameter Permintaan
+Tiada
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|dcpInfos |array&lt;object&gt; |Konfigurasi DCP bagi setiap produk |
+|> product |string |`SPOT`|
+|> dcpStatus |string |Status [Pencegahan Batal Semua apabila Terputus Sambungan](../order/dcp): `ON`|
+|> timeWindow |string |Tempoh pencetusan DCP yang dipratetapkan pengguna. Antara [3, 300] saat, lalai: 10 saat|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/account/query-dcp-info HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1717065530867
+X-BAPI-RECV-WINDOW: 5000
+```
+</TabItem>
+
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+// it means my account enables Spot on the backend
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "dcpInfos": [
+            {
+                "product": "SPOT",
+                "dcpStatus": "ON",
+                "timeWindow": "10"
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1717065531697
+}
+```

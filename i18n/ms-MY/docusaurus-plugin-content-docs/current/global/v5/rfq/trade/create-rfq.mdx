@@ -1,0 +1,111 @@
+---
+title: Buat RFQ
+sidebar_label: Buat RFQ
+sidebar_position: 1
+---
+Buat RFQ. **Sehingga 50 permintaan** sesaat.
+:::info
+- Hanya menyokong akaun UTA2.0
+- Hanya menyokong mod posisi penuh dan margin gabungan
+- Tidak disokong untuk pengguna demo
+- Tidak boleh memilih diri sendiri sebagai pemberi sebut harga
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/rfq/create-rfq" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|counterparties |**true** |array|Nama simbol gabungan spread|
+|rfqLinkId |false |string |ID RFQ tersuai<ul><li>Panjang antara 1 hingga 32 bit </li> <li>Gabungan huruf (peka huruf besar/kecil) dan nombor</li> <li>rfqLinkId tamat tempoh selepas tiga bulan dan boleh digunakan semula selepas itu</li><li>Pesanan terbuka mesti mempunyai ID unik; pesanan yang telah mencapai status akhir tidak perlu unik. </li></ul>|
+|anonymous |false |boolean |Sama ada RFQ tanpa nama. Nilai lalai ialah `false`. Jika `true`, identiti peminta tidak didedahkan walaupun transaksi telah selesai. Jika `anonymous` ialah `true`, medan `deskCode` yang dikembalikan oleh [Dapatkan RFQ](/global/v5/rfq/trade/rfq-list) ialah rentetan kosong|
+|strategyType |false |string |Jenis strategi: bagi RFQ tersuai, strategyType ialah `custom`; bagi gabungan produk yang disediakan sistem, nilainya ialah jenis gabungan. Lalai ialah `custom`. Gabungan bukan tersuai mendapat pengoptimuman kadar, kini 50%; kadar transaksi antara LP kini 30%|
+|list |**true** |array of objects |Senarai transaksi gabungan <ul><li>Gunakan <a href="/global/v5/rfq/trade/rfq-config">Dapatkan Konfigurasi RFQ</a> untuk menyemak panjang maksimum gabungan (`maxLegs`)</li><li>Mata wang asas dan mata wang penyelesaian bagi semua bahagian gabungan mestilah sama</li><li>Simbol dalam kategori yang sama mestilah unik</li></ul>|
+|> category |**true** |string |Jenis produk bagi akaun bersepadu: `spot`, `linear`,`option` |
+|> symbol |**true** |string |Nama kontrak transaksi. RFQ tidak dibenarkan dalam 30 minit terakhir sebelum penyelesaian kontrak |
+|> side |**true** |string |Arah transaksi RFQ: `Buy` , `Sell` |
+|> qty |**true** |string |Jika kuantiti transaksi melebihi saiz posisi, posisi akan dibuka dalam arah bertentangan |
+|hedge |false |array of objects |Objek bahagian lindung nilai delta (satu objek, bukan tatasusunan). Seluruh objek `hedge` adalah pilihan; jika tidak diberikan, RFQ ini tiada bahagian lindung nilai|
+|> category |**true** |string |Jenis produk. Pada mulanya hanya `linear` disokong (niaga hadapan kekal / penghantaran linear)|
+|> symbol |**true** |string |Nama kontrak lindung nilai, contohnya `BTCUSDT` (kekal) atau `BTC-27JUN25` (niaga hadapan penghantaran linear). Aset asas mesti sepadan dengan bahagian strategi utama (`list`). Lindung nilai merentas aset tidak disokong|
+|> side |**true** |string |Arah transaksi RFQ: `Buy`, `Sell`|
+|> qty |**true** |string |Kuantiti dagangan. Jika melebihi saiz posisi, posisi akan dibuka dalam arah bertentangan|
+|> price |false |string |Harga pelaksanaan lindung nilai delta yang dikehendaki pengambil, diberikan kepada pembuat pasaran sebagai rujukan sahaja. Pembuat boleh menggantikan harga ini dalam `create-quote`. Pengesahan harga menggunakan logik had harga derivatif sedia ada; nilai di luar julat dibetulkan secara automatik|
+
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|result |array |ID pesanan |
+|list |array of objects ||
+|> rfqId |string |ID RFQ |
+|> rfqLinkId |string |ID RFQ tersuai |
+|> status |string |Status RFQ: `Active` `Canceled` `Filled` `Expired` `Failed` |
+|> expiresAt |string |Masa tamat tempoh RFQ (ms) |
+|> deskCode |string |Kod pengecam unik peminta RFQ |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/rfq/create-rfq HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1744083949347
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 115
+
+{
+    "counterparties": ["SPMAKERTEST"],
+    "rfqLinkId": "V2-Integration-Test-RFQ",
+    "anonymous": false,
+    "strategyType": "custom",
+    "list": [
+        {
+            "category": "option",
+            "symbol": "BTC-25JUL25-100000-C",
+            "side": "Buy",
+            "qty": "100"
+        }
+    ],
+    "hedge": [
+        {
+            "category": "linear",
+            "symbol": "BTCUSDT",
+            "side": "Sell",
+            "qty": "46",
+            "price": "121500.0"
+        }
+    ]
+}
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "rfqId": "17526315514105706281",
+        "rfqLinkId": "rfq00993",
+        "status": "Active",
+        "expiresAt": "1752632151414",
+        "deskCode": "LP2"
+    },
+    "retExtInfo": {},
+    "time": 1752631551419
+}
+```
+

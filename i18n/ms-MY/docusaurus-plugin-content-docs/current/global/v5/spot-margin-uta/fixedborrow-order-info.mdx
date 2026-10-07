@@ -1,0 +1,105 @@
+---
+title: Dapatkan Maklumat Pesanan Pinjaman Kadar Tetap
+sidebar_label: Dapatkan Maklumat Pesanan Pinjaman Kadar Tetap
+sidebar_position: 16
+---
+
+:::info
+* Hasil dikembalikan mengikut `orderTime` secara menurun.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/spot-margin-trade/fixedborrow-order-info" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|orderId |false |string |ID pesanan pinjaman |
+|orderCurrency |false |string |Nama syiling pinjaman |
+|state |false |string |Status pesanan pinjaman. `1`: Sedang dipadankan; `2`: Dipenuhi sebahagian dan dibatalkan; `3`: Dipenuhi sepenuhnya; `4`: Dibatalkan |
+|term |false |string |Tempoh tetap. `7`: 7 hari; `14`: 14 hari; `30`: 30 hari; `90`: 90 hari; `180`: 180 hari |
+|limit |false |string |Had bilangan data setiap halaman. [1, 100]. Lalai: `10` |
+|cursor |false |string |Kursor. Gunakan token `nextPageCursor` daripada respons untuk mendapatkan halaman seterusnya |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list |array |Objek |
+|> annualRate |string |Kadar tahunan pinjaman |
+|> orderId |long |ID pesanan pinjaman |
+|> orderTime |string |Masa pesanan dibuat |
+|> filledQty |string |Kuantiti dipenuhi |
+|> orderQty |string |Kuantiti pesanan |
+|> orderCurrency |string |Nama syiling |
+|> state |integer |Status pesanan pinjaman. `1`: Sedang dipadankan; `2`: Dipenuhi sebahagian dan dibatalkan; `3`: Dipenuhi sepenuhnya; `4`: Dibatalkan; `5`: Gagal |
+|> term |integer |Tempoh tetap. `7`: 7 hari; `14`: 14 hari; `30`: 30 hari; `90`: 90 hari; `180`: 180 hari |
+|> repayType |string |`1`: Pembayaran balik automatik; `2`: Pindah ke pinjaman fleksibel |
+|> strategyType |string |`PARTIAL`: Benarkan pengisian sebahagian; `FULL`: Hanya pengisian penuh |
+|nextPageCursor |string |Rujuk parameter permintaan `cursor` |
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/spot-margin-trade/fixedborrow-order-info?orderCurrency=ETH&limit=10 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1692696840996
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "list": [
+            {
+                "annualRate": "0.070000000000000000",
+                "orderId": "FIXED_BORROW_4563567182f746ec9f73e4357264d8c7187",
+                "orderTime": "1775616125000",
+                "filledQty": "0.000000000000000000",
+                "orderQty": "1.000000000000000000",
+                "orderCurrency": "ETH",
+                "state": 1,
+                "term": 7,
+                "repayType": "1",
+                "strategyType": "FULL"
+            },
+            {
+                "annualRate": "1.000000000000000000",
+                "orderId": "FIXED_BORROW_a17089fc526441faa52eb99b0b9feb69185",
+                "orderTime": "1764120783000",
+                "filledQty": "1000.000000000000000000",
+                "orderQty": "1000.000000000000000000",
+                "orderCurrency": "USDT",
+                "state": 3,
+                "term": 1,
+                "repayType": "1",
+                "strategyType": "PARTIAL"
+            }
+        ],
+        "nextPageCursor": "30"
+    },
+    "retExtInfo": {},
+    "time": 1775616669348
+}
+```

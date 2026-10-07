@@ -1,0 +1,106 @@
+---
+title: Dapatkan Maklumat Pesanan
+sidebar_label: Dapatkan Maklumat Pesanan
+sidebar_position: 5
+---
+
+:::info
+* Pengesahan diperlukan. **Sehingga 10 permintaan** sesaat.
+* Dapatkan sejarah pesanan anda. Kunci API memerlukan kebenaran Earn.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/advance/order" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|category |**true**|string|Jenis produk. `SmartLeverage`|
+|productId|false|string|ID produk|
+|orderId |false |string |ID pesanan|
+|orderLinkId |false |string |ID pesanan tersuai pengguna|
+|startTime |false |string |Masa mula (masa pesanan dibuat), cap masa Unix dalam milisaat|
+|endTime |false |string |Masa tamat, cap masa Unix dalam milisaat|
+|limit |false |int |Bilangan item setiap halaman. Lalai: 20, Maksimum: 20|
+|cursor |false |string |Kursor pembahagian halaman. Gunakan nextPageCursor daripada respons sebelumnya|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+| category|string |Kategori produk|
+| nextPageCursor | string | Kursor halaman seterusnya, kosong bermaksud tiada lagi data |
+| list | array | Senarai pesanan |
+| > orderId | string | ID pesanan |
+| > orderLinkId | string | ID pesanan tersuai pengguna |
+| > productId | string | ID produk |
+| > category  | string | Kategori produk |
+| > orderType | string | `Stake`: langgan. `Redeem`: penebusan awal |
+| > amount | string | Amaun pesanan |
+| > createdTime | string | Masa dibuat, cap masa Unix dalam ms |
+| > status | string | `Pending`: pesanan sedang disahkan, `Success`: pesanan berjaya (kedudukan dibuat), `Settled`: kedudukan diselesaikan, `Fail`: pesanan gagal |
+| > duration | string | Tempoh produk, contohnya `1d`, `2d`, `3d` |
+| > accountType | string | Jenis akaun |
+| > settlementTime | string | Masa penyelesaian, cap masa Unix dalam ms |
+| > refundStatus | string | Status bayaran balik. Hanya sah apabila status=`Fail`, `Processing`, `Processed` |
+| > investCoin | string | Syiling pelaburan, contohnya `USDT` |
+| > underlyingAsset | string | Aset pendasar, contohnya `BTC`, `ETH` |
+| > direction | string | `Long`, `Short` |
+| > leverage | string | Pengganda leveraj tetap |
+| > breakevenPrice | string | Harga pulang modal |
+| > initialPrice | string | Harga aset pendasar semasa pesanan dibuat |
+| > settlementPrice | string | Harga penyelesaian. Hanya tersedia apabila `status=Settled` |
+| > pnl | string | Untung rugi. Hanya tersedia apabila `status=Settled` |
+| > toAccountType | string | Akaun penerima dana selepas penebusan. Hanya tersedia apabila `status=Settled` atau `status=Fail`|
+
+---
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/advance/order?category=SmartLeverage&orderId=3e7d23fb-acc4-4853-9e32-ab0c0eb43985 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672280218882
+X-BAPI-RECV-WINDOW: 5000
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "category": "SmartLeverage",
+        "list": [
+            {
+                "orderId": "3e7d23fb-acc4-4853-9e32-ab0c0eb43985",
+                "orderLinkId": "usdt-earn-008",
+                "productId": "12999",
+                "category": "SmartLeverage",
+                "orderType": "Redeem",
+                "investCoin": "USDT",
+                "amount": "100",
+                "underlyingAsset": "BTC",
+                "direction": "Long",
+                "leverage": "200",
+                "breakevenPrice": "68622.69",
+                "initialPrice": "68403",
+                "settlementTime": "1775038327000",
+                "duration": "2d",
+                "createdTime": "1775038326000",
+                "status": "Settled",
+                "settlementPrice": "68566.72",
+                "pnl": "83.6876",
+                "refundStatus": "",
+                "accountType": "",
+                "toAccountType": "FUND"
+            }
+        ],
+        "nextPageCursor": ""
+    },
+    "retExtInfo": {},
+    "time": 1775038381558
+}
+```

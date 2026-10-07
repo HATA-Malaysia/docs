@@ -1,0 +1,133 @@
+---
+title: Dapatkan Sejarah Dagangan
+sidebar_label: Dapatkan Sejarah Dagangan
+sidebar_position: 13
+---
+Dapatkan maklumat transaksi. **Sehingga 50 permintaan sesaat**
+:::info
+- Keutamaan medan carian: rfqId > rfqLinkId  quoteId > quoteLinkId
+:::
+
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/rfq/trade-list" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|rfqId |false |string|ID RFQ|
+|rfqLinkId |false  |string |ID tersuai RFQ; jika rfqLinkId dinyatakan, hanya tiga bulan terakhir dicari|
+|quoteId |false |string|ID sebut harga|
+|quoteLinkId |false  |string |ID sebut harga tersuai; jika quoteLinkId dinyatakan, hanya tiga bulan terakhir dicari|
+|traderType |false  |string |Jenis pedagang, `quote` , `request` , lalai `quote`|
+|status |false |string |Status: `Filled` `Failed` |
+|limit |false |integer|Bilangan item yang dikembalikan. [`1`, `100`]. Lalai: `50`|
+|cursor |false |string|Kursor. Gunakan token `nextPageCursor` daripada respons untuk mendapatkan halaman seterusnya dalam set hasil|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|result |Object ||
+|> cursor |string |Rujuk parameter permintaan `cursor`|
+|> list |array |Tatasusunan RFQ|
+|>> rfqId |string |ID RFQ|
+|>> rfqLinkId |string |ID RFQ tersuai. Tidak didedahkan kepada umum. |
+|>> quoteId |string |ID sebut harga yang dilaksanakan bagi RFQ yang telah selesai.|
+|>> quoteLinkId |string |ID sebut harga tersuai. Tidak didedahkan kepada umum. |
+|>> quoteSide |string |Arah sebut harga yang dilaksanakan bagi RFQ yang telah selesai, `Buy` atau `Sell`|
+|>> strategyType |string |Label RFQ|
+|>>status |string |Status: `Filled` `Failed`|
+|>> rfqDeskCode |string |Kod pengecam unik peminta RFQ, tidak dipaparkan jika anonymous ialah `true` ketika RFQ dibuat |
+|>> quoteDeskCode |string |Kod pengecam unik pemberi sebut harga, tidak dipaparkan jika anonymous ialah `true` ketika memberikan sebut harga |
+|>> createdAt |string |Masa dagangan dibuat dalam bentuk epoch (ms), contohnya 1650380963 |
+|>> updatedAt |string |Masa dagangan dikemas kini dalam bentuk epoch (ms), contohnya 1650380964 |
+|>> legs |array of objects |Transaksi gabungan |
+|>>> category |string |Kategori. Nilai sah termasuk `linear`, `option` dan `spot` |
+|>>> orderId |string |ID pesanan Hata |
+|>>> symbol |string |ID instrumen unik|
+|>>> side |string |Arah, nilai sah ialah `Buy` dan `Sell`|
+|>>> price |string |Harga pelaksanaan|
+|>>> qty |string |Bilangan pelaksanaan|
+|>>> markPrice |string |markPrice niaga hadapan pada masa transaksi; bagi spot, indexPrice digunakan, manakala bagi opsyen, markPrice harga aset pendasar digunakan.|
+|>>> execFee |string |Yuran dalam mata wang asas yang dibayar oleh pengambil atau pembuat kepada bursa yang melaksanakan dagangan blok.|
+|>>> execId |string |ID pelaksanaan (dagangan) unik daripada bursa|
+|>>> resultCode |integer |Kod status pesanan ini. "0" bermakna berjaya|
+|>>> resultMessage |string |Mesej ralat bagi resultCode. Jika resultCode ialah "0", resultMessage ialah "".|
+|>>> rejectParty |string |Kosong jika status ialah `Filled`. Nilai sah: `Taker` atau `Maker` jika status ialah `Rejected`; "rejectParty='hata'" menunjukkan ralat di pihak Hata.|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/rfq/trade-list HTTP/1.1
+Host: api.hata.io
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1676430842094
+X-BAPI-RECV-WINDOW: 5000
+X-BAPI-SIGN: XXXXXX
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "cursor": "",
+        "list": [
+            {
+                "rfqId": "1755159541420049734454484077021786",
+                "quoteId": "175515955714692291558309160384918",
+                "quoteSide": "Buy",
+                "strategyType": "PerpBasis",
+                "status": "Failed",
+                "rfqDeskCode": "1nu9d1",
+                "quoteDeskCode": "lines100412673",
+                "legs": [
+                    {
+                        "category": "linear",
+                        "symbol": "BTCUSDT-15AUG25",
+                        "side": "Sell",
+                        "price": "108887",
+                        "qty": "1",
+                        "orderId": "db852bcd-052e-49b7-ba10-059622e1219b",
+                        "markPrice": "",
+                        "execFee": "0",
+                        "execId": "",
+                        "resultCode": 111002,
+                        "resultMessage": "Rejected caused by another legs",
+                        "rejectParty": ""
+                    },
+                    {
+                        "category": "linear",
+                        "symbol": "BTCUSDT",
+                        "side": "Buy",
+                        "price": "132038",
+                        "qty": "1",
+                        "orderId": "69667acb-7048-48d7-90b9-ccbdfd423130",
+                        "markPrice": "",
+                        "execFee": "0",
+                        "execId": "",
+                        "resultCode": 110007,
+                        "resultMessage": "Insufficient available balance",
+                        "rejectParty": "taker"
+                    }
+                ],
+                "createdAt": "1755159541421",
+                "updatedAt": "1755159654501"
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1756891941267
+}
+```

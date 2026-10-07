@@ -1,0 +1,62 @@
+---
+title: Batalkan Pesanan Pinjaman
+sidebar_label: Batalkan Pesanan Pinjaman
+sidebar_position: 5
+---
+> Kebenaran: "Spot trade"<br/>
+> Had kadar UID: 1 permintaan / saat
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/crypto-loan-fixed/borrow-order-cancel" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|orderId |**true** |string |ID pesanan pinjaman tetap|
+
+### Parameter Respons
+Tiada
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/crypto-loan-fixed/borrow-order-cancel HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1752652457987
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 26
+
+{
+    "orderId": "13009"
+}
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "ok",
+    "result": {},
+    "retExtInfo": {},
+    "time": 1752652458684
+}
+```

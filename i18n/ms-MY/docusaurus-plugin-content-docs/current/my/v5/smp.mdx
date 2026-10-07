@@ -1,0 +1,69 @@
+---
+title: Pencegahan Padanan Kendiri
+sidebar_label: Pencegahan Padanan Kendiri
+---
+
+## Apakah SMP?
+Dengan fungsi Pencegahan Padanan Kendiri, pengguna boleh memilih kaedah pelaksanaan semasa membuat pesanan. Apabila pihak lawan
+ialah UID yang sama atau tergolong dalam kumpulan SMP yang sama, pesanan dikendalikan mengikut pilihan tersebut:
+1. Batalkan maker: Batalkan pesanan maker apabila padanan berlaku; pesanan taker kekal.
+2. Batalkan taker: Batalkan pesanan taker apabila padanan berlaku; pesanan maker kekal.
+3. Batalkan kedua-duanya: Batalkan pesanan taker dan maker apabila padanan berlaku.
+
+Sebaik sahaja pesanan dimasukkan ke dalam buku pesanan, smpType pesanan itu tidak lagi berkuat kuasa. Contohnya, jika anda membuat pesanan taker tanpa smpType (`smpType=None`) yang sepadan dengan pesanan maker sedia ada bertetapan `smpType=CancelMaker`, pesanan taker tetap dilaksanakan. Ini kerana `smpType=CancelMaker` pada pesanan maker tidak lagi berkuat kuasa setelah pesanan itu berada dalam buku pesanan.
+
+## Bagaimanakah SMP ditetapkan?
+Semak parameter permintaan [Buat Pesanan](/my/v5/order/create-order). Nyatakan `smpType` semasa membuat pesanan.
+
+## Apakah Kumpulan Dagangan SMP?
+* SMP tersedia untuk semua pengguna pada peringkat UID.
+* Pengurusan Kumpulan Dagangan SMP buat masa ini hanya tersedia kepada institusi.
+
+**Kumpulan Dagangan SMP**: kumpulan beberapa UID. Apabila mana-mana UID dalam kumpulan ini membuat pesanan dan dasar pelaksanaan SMP
+dipilih, dasar itu akan dicetuskan apabila pesanan maker milik mana-mana UID dalam kumpulan tersebut sepadan.
+
+**Butiran lanjut**:
+1. Setiap UID hanya boleh menyertai satu Kumpulan Dagangan SMP.
+
+2. Kumpulan Dagangan SMP diurus pada peringkat UID. Apabila akaun utama menyertai kumpulan ini, semua subakaun
+di bawah akaun utama itu turut menyertai Kumpulan Dagangan secara automatik.
+
+<ul>
+    <li>
+        Jika akaun utama telah menyertai Kumpulan Dagangan SMP dan subakaun baharu dibuat selepas itu, subakaun
+    baharu tersebut secara lalai turut menyertai Kumpulan Dagangan SMP yang sama.
+    </li>
+    <li>
+        Subakaun tidak semestinya kekal dalam Kumpulan Dagangan SMP yang sama dengan akaun utama. Itu hanyalah tetapan
+    lalai; subakaun boleh dipindahkan secara manual ke kumpulan lain jika perlu.
+    </li>
+</ul>
+
+3. Keahlian UID dalam Kumpulan Dagangan SMP boleh diubah apabila UID menyertai kumpulan baharu atau
+dikeluarkan daripada kumpulan. Perubahan ini tidak menjejaskan pesanan sedia ada; ia hanya menjejaskan pesanan baharu selepas
+keahlian tersebut berubah.
+
+**Nota**:
+Oleh itu, jika anda ingin mengubah keahlian Kumpulan Dagangan SMP, kami sangat mengesyorkan anda membatalkan semua
+pesanan sedia ada untuk mengelakkan pelaksanaan yang tidak dijangka.
+
+4. Kumpulan Dagangan SMP mempunyai keutamaan lebih tinggi dalam pelaksanaan SMP. UID individu hanya diambil kira jika kedua-dua pihak tidak mempunyai Kumpulan Dagangan SMP.
+
+5. Setelah pesanan berada dalam buku pesanan, penanda SMP pada pesanan itu tidak lagi berkuat kuasa. Sistem sentiasa mengikut penanda pada pesanan yang dibuat kemudian.
+
+**Contoh**:<br/>
+1 Januari: UID1 menyertai Kumpulan Dagangan SMP A dan membuat Order1;<br/>
+2 Januari: UID1 dikeluarkan daripada Kumpulan Dagangan SMP A, tetapi Order1 masih aktif dan berstatus "New"
+  - kes 1: Jika UID1 menyertai Kumpulan Dagangan SMP B dan membuat Order2, padanan Order2 dengan Order1 akan dilaksanakan kerana kedua-duanya berasal daripada kumpulan berbeza.
+  - kes 2: Jika UID1 tidak menyertai kumpulan lain selepas dikeluarkan daripada Kumpulan Dagangan SMP A lalu membuat Order2, padanan Order2 dengan Order1 akan mencetuskan SMP pada peringkat UID kerana UID1 tidak mempunyai kumpulan ketika membuat Order2 (UID1 yang sama).
+
+## Bagaimanakah saya mengurus UID dan Kumpulan Dagangan SMP?
+Hubungi pengurus perniagaan institusi anda atau e-mel Hata di: institutional_services@hata.io
+
+## Kelakuan lalai SMP
+
+SMP **diaktifkan secara lalai untuk semua pengguna**.
+
+| Produk | Kelakuan |
+|:--------|:---------|
+| Spot | Jika `smpType` ialah `None`, tidak sah atau tidak diberikan, ia ditetapkan secara automatik kepada `CancelMaker`. |

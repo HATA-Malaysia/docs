@@ -1,0 +1,68 @@
+---
+title: Tetapkan Mod Neutral Delta
+sidebar_label: Tetapkan Mod Neutral Delta
+sidebar_position: 19.1
+---
+Mod Neutral Delta direka untuk meningkatkan pengalaman dagangan pengguna yang menjalankan strategi neutral delta. Apabila diaktifkan, posisi yang memenuhi kriteria Neutral Delta diletakkan lebih rendah dalam giliran ADL (Nyahleveraj Automatik), sekali gus mengurangkan risiko nyahleveraj automatik ketika keadaan pasaran ekstrem. 
+Untuk maklumat lanjut, rujuk artikel bantuan [Mod Neutral Delta](https://support.hata.io).
+
+Anda boleh mengaktifkan atau menyahaktifkan mod Neutral Delta. Untuk menyemak status semasa, gunakan endpoint [Dapatkan Konfigurasi Tingkah Laku Dagangan](/my/v5/account/get-user-setting-config) dan semak medan `deltaEnable` dalam respons.
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/account/set-delta-mode" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|deltaEnable |**true** |string |`1`: Aktifkan; `0`: Nyahaktifkan|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|resultStatus |integer |`success`;`failed`|
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/account/set-delta-mode HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1773113846000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 20
+
+{
+    "deltaEnable": "1"
+}
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {},
+    "retExtInfo": {},
+    "time": 1773113846355
+}
+```

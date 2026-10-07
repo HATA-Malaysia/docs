@@ -1,0 +1,85 @@
+---
+title: Minta Sebut Harga 
+sidebar_label: Minta Sebut Harga
+sidebar_position: 3
+---
+:::info
+Hanya kunci API milik UID utama boleh digunakan untuk membuat permintaan.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/fiat/quote-apply" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|fromCoin |**true** |string |Syiling asal penukaran (syiling untuk dijual)|
+|fromCoinType |**true**  |string |`fiat` atau `crypto`|
+|toCoin |**true** |string |Syiling destinasi penukaran (syiling untuk dibeli)|
+|toCoinType |**true**  |string |`fiat` atau `crypto`|
+|requestAmount |**true** |string |Amaun syiling yang diminta (amaun yang ingin dijual)|
+|requestCoinType | false |string |coinType bagi syiling yang ingin dijual, `fiat` atau `crypto`; lalai: `fiat`|
+
+
+### Parameter Respons {#response-parameters}
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|quoteTxId |string|ID transaksi sebut harga yang dijana sistem dan digunakan untuk mengesahkan sebut harga|
+|exchangeRate |string|Kadar pertukaran|
+|fromCoin |string|Syiling asal penukaran (syiling untuk dijual)|
+|fromCoinType |string|Jenis syiling asal. `fiat` atau `crypto`|
+|toCoin |string|Syiling destinasi penukaran (syiling untuk dibeli)|
+|toCoinType |string|Jenis syiling destinasi. `fiat` atau `crypto`|
+|fromAmount |string|Amaun syiling asal (amaun untuk dijual)|
+|toAmount |string|Amaun syiling destinasi (amaun belian mengikut kadar pertukaran)|
+|expiredTime |string|Masa tamat tempoh sebut harga ini (milisaat)|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/fiat/quote-apply HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1720071077014
+X-BAPI-RECV-WINDOW: 5000
+X-BAPI-SIGN: XXXXXX
+Content-Type: application/json
+Content-Length: 172
+
+{
+    "fromCoin": "ETH",
+    "fromCoinType": "fiat",
+    "toCoin": "BTC",
+    "toCoinType": "crypto",
+    "requestAmount": "0.1",
+}
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "quoteTaxId": "QuoteTaxId123456",
+        "exchangeRate": "1.0",
+        "fromCoin": "ETH",
+        "fromCoinType": "fiat",
+        "toCoin": "BTC",
+        "toCoinType": "crypto",
+        "fromAmount": "0.1",
+        "toAmount": "0.1",
+        "expireTime": "1764561045346"
+    }
+}
+```

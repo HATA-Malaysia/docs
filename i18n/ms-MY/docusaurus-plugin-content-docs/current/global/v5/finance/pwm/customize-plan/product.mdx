@@ -1,0 +1,94 @@
+---
+title: Dapatkan Maklumat Produk Boleh Langgan
+sidebar_label: Dapatkan Maklumat Produk Boleh Langgan
+sidebar_position: 0.5
+---
+
+:::info
+Pengesahan tidak diperlukan.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/pwm/customize-plan/product" />
+
+### Parameter Permintaan
+Tiada
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|products|array|Senarai kad produk mengikut kategori|
+|> type|string|Kategori produk: `equityFund` / `multiCoinEarning` / `onchainEarn` / `fixedYield`|
+|> cards|array|Senarai kad produk bagi kategori ini|
+|>> category|string|Jenis produk|
+|>> productId|string|ID produk asas (tersedia untuk produk simpanan fleksibel / pulangan tetap / pulangan dalam rantaian)|
+|>> fundName|string|Nama dana dalam bahasa Inggeris (produk dana)|
+|>> coin|string|Syiling produk|
+|>> apr|string|Kadar pulangan tahunan semasa (produk simpanan fleksibel / pulangan tetap)|
+|>> aprRangeLow|string|Had bawah APR (produk dana)|
+|>> aprRangeHigh|string|Had atas APR (produk dana)|
+|>> tags|array[string]|Tag produk|
+|>> introduction|string|Pengenalan produk dalam bahasa Inggeris (produk dana)|
+|>> aum|string|Aset di bawah pengurusan (syiling asas)|
+|>> minInvestmentAmount|string|Jumlah langganan minimum|
+|>> maxInvestmentAmount|string|Jumlah langganan maksimum|
+|>> duration|int|Tempoh terkunci dalam hari. `0` bermaksud fleksibel (produk pulangan tetap)|
+|>> maxDrawdown|string|Susut nilai maksimum terdahulu (produk dana)|
+|>> sharpRatio|string|Nisbah Sharpe (produk dana)|
+|>> estAPR|string|Anggaran APR produk|
+
+---
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/pwm/customize-plan/product HTTP/1.1
+Host: api-global.hata.io
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "result": {
+        "products": [
+            {
+                "type": "equityFund",
+                "cards": [
+                    {
+                        "category": "equityFund",
+                        "fundName": "Market Neutral Alpha",
+                        "coin": "USDT",
+                        "aprRangeLow": "0.08",
+                        "aprRangeHigh": "0.15",
+                        "tags": ["Delta Neutral"],
+                        "introduction": "A market-neutral strategy fund",
+                        "aum": "5000000",
+                        "minInvestmentAmount": "100000",
+                        "maxInvestmentAmount": "5000000",
+                        "maxDrawdown": "-0.035",
+                        "sharpRatio": "2.3",
+                        "estAPR": "0.06"
+                    }
+                ]
+            },
+            {
+                "type": "multiCoinEarning",
+                "cards": [
+                    {
+                        "category": "flexibleSavings",
+                        "productId": "430",
+                        "coin": "USDT",
+                        "apr": "0.05",
+                        "duration": 0,
+                        "minInvestmentAmount": "10000",
+                        "maxInvestmentAmount": "10000000",
+                        "estAPR": "0.02"
+                    }
+                ]
+            }
+        ]
+    }
+}
+```

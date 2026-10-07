@@ -1,0 +1,103 @@
+---
+title: Cipta Kunci API Sub UID
+sidebar_label: Cipta Kunci API Sub UID
+sidebar_position: 2
+---
+Untuk mencipta kunci API baharu bagi Sub UID yang baru diwujudkan, gunakan **kunci API akaun induk** **sahaja**.
+
+:::tip
+Kunci API mesti mempunyai sekurang-kurangnya satu kebenaran berikut untuk memanggil titik akhir ini.
+* Kunci API akaun induk: "Account Transfer", "Subaccount Transfer", "Withdrawal"
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/user/create-sub-api" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|subuid |<b>true</b> |integer |ID pengguna subakaun|
+|note |false |string |Tetapkan catatan |
+|readOnly |<b>true</b> |integer |`0`: baca dan tulis. `1`: baca sahaja |
+|ips |false |string |Tetapkan IP yang dipautkan. Contoh: `"192.168.0.1,192.168.0.2"`<b>perhatian:</b><ul><li>Jangan berikan ips, atau berikan `"*"`, jika tidak mahu memautkan IP</li><li>Kunci API tanpa IP yang dipautkan akan <b>tidak sah selepas 90 hari</b></li><li>Kunci API tanpa IP yang dipautkan akan tidak sah selepas <b>7 hari</b> apabila kata laluan akaun diubah</li></ul>|
+|permissions |<b>true</b> |Object |Pilih jenis kebenaran.<ul><li> Sekurang-kurangnya satu jenis di bawah mesti diberikan; jika tidak, ralat akan dipulangkan</li></ul>|
+|> Spot |false |array |Dagangan spot. `["SpotTrade"]` |
+|> Wallet |false |array |Dompet. `["AccountTransfer","SubMemberTransferList"]`<br/>_Nota: Akaun Jagaan Dana tidak disokong_ |
+|> Exchange |false |array |Penukaran. `["ExchangeHistory"]` |
+|> Earn |false |array |Produk Earn. `["Earn"]` |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|id |string |ID unik. Untuk kegunaan dalaman |
+|note |string |Catatan|
+|apiKey |string |Kunci API |
+|readOnly |integer |`0`: baca dan tulis. `1`: baca sahaja |
+|secret |string |Rahsia yang dipadankan dengan kunci API.<ul><li>Rahsia ini tidak boleh diperoleh melalui API GET. Simpan dengan selamat</li> </ul>|
+|permissions |Object |Jenis kebenaran |
+|> Spot |array |Kebenaran dagangan spot |
+|> Wallet |array |Kebenaran dompet |
+|> Exchange |array |Kebenaran penukaran |
+|> Earn |array |Kebenaran produk Earn |
+|> BlockTrade |array |Tidak terpakai kepada subakaun, sentiasa `[]` |
+|> Affiliate |array |Tidak terpakai kepada subakaun, sentiasa `[]`|
+|> FiatConvertBroker |array |Tidak terpakai kepada subakaun, sentiasa `[]`|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/user/create-sub-api HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1676430005459
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "subuid": 53888000,
+    "note": "testxxx",
+    "readOnly": 0,
+    "permissions": {
+        "Wallet": [
+            "AccountTransfer"
+        ]
+    }
+}
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "id": "16651283",
+        "note": "testxxx",
+        "apiKey": "xxxxx",
+        "readOnly": 0,
+        "secret": "xxxxxxxx",
+        "permissions": {
+            "Spot": [],
+            "Wallet": [
+                "AccountTransfer"
+            ],
+            "BlockTrade": [],
+            "Exchange": [],
+            "Earn": ["Earn"]
+        }
+    },
+    "retExtInfo": {},
+    "time": 1676430007643
+}
+```

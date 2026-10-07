@@ -1,0 +1,73 @@
+---
+title: Pinda Pesanan
+sidebar_label: Pinda Pesanan
+sidebar_position: 2
+---
+:::info
+Anda hanya boleh meminda pesanan yang **belum dipenuhi** atau **sebahagiannya dipenuhi**.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/spread/order/amend" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|symbol |**true** |string |Nama simbol gabungan spread|
+|orderId |false |string |ID pesanan gabungan spread. Salah satu daripada `orderId` atau `orderLinkId` **wajib** diisi |
+|orderLinkId |false |string |ID pesanan tersuai pengguna. Salah satu daripada `orderId` atau `orderLinkId` **wajib** diisi |
+|qty |false |string |Kuantiti pesanan selepas pindaan. Salah satu daripada `qty` atau `price` **wajib** diisi|
+|price |false |string |Harga pesanan selepas pindaan <ul><li>Salah satu daripada `qty` atau `price` **wajib** diisi</li><li>price="" bermaksud harga kekal tidak berubah, manakala price="0" mengemas kini harga kepada 0.</li></ul>|
+
+:::info
+Pengesahan permintaan pindaan pesanan menandakan permintaan telah diterima. Permintaan ini diproses secara tak segerak; gunakan WebSocket untuk mengesahkan status pesanan.
+:::
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|orderId |string |ID pesanan |
+|orderLinkId |string |ID pesanan tersuai pengguna |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/spread/order/amend HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1744083949347
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 115
+
+{
+    "symbol": "SOLUSDT_SOL/USDT",
+    "orderLinkId": "1744072052193428475",
+    "price": "14",
+    "qty": "0.2"
+}
+````
+
+</TabItem>
+
+</Tabs>
+
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "orderId": "b0e6c938-9731-4122-8552-01e6dc06b303",
+        "orderLinkId": "1744072052193428475"
+    },
+    "retExtInfo": {},
+    "time": 1744083952599
+}
+```

@@ -1,0 +1,96 @@
+---
+title: Laksanakan Penebusan
+sidebar_label: Laksanakan Penebusan
+sidebar_position: 2
+---
+
+Laksanakan dagangan jualan untuk menebus token atas rantaian menjadi token pembayaran (contohnya USDT/USDC).
+
+:::info
+- Gunakan [Dapatkan Sebut Harga Dagangan](trade-quote) dahulu untuk memperoleh sebut harga yang sah
+- Paparkan butiran sebut harga kepada pengguna dan dapatkan pengesahan jelas sebelum menggunakan endpoint ini
+- Berikan `quoteData`, `correctingCode` dan `gas` daripada respons sebut harga tanpa sebarang perubahan
+- Respons `200` hanyalah pengakuan penerimaan — gunakan [Dapatkan Senarai Pesanan](order-list) untuk menyemak status akhir pesanan
+- Idempoten berdasarkan `quoteDataId` — permintaan berulang memulangkan nombor pesanan yang sama
+- Pengesahan atas rantaian biasanya mengambil masa 10–60 saat
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/alpha/trade/redeem" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|fromTokenCode |**true** |string |Token atas rantaian untuk dijual (`DEX_<id>`). Mesti sepadan dengan permintaan sebut harga, contohnya `DEX_123`|
+|fromTokenAmount |**true** |string |Amaun untuk dijual (perpuluhan positif sebagai rentetan). Mesti sepadan dengan permintaan sebut harga|
+|toTokenCode |**true** |string |Token pembayaran untuk diterima (`CEX_<id>`), contohnya `CEX_1` untuk USDT. Mesti sepadan dengan permintaan sebut harga|
+|slippage |**true** |string |Toleransi gelinciran sebagai perpuluhan. `0.005` = 0.5%, `0.01` = 1%, `0.05` = 5%|
+|quoteData |**true** |string |Data sebut harga berkod Base64. Mesti diberikan tanpa perubahan daripada respons `/quote`|
+|gas |**true** |string |Anggaran yuran gas. Mesti diberikan tanpa perubahan daripada respons `/quote`|
+|quoteMode |**true** |integer |Mod sebut harga. Mesti sepadan dengan permintaan `/quote`. `0`: Auto, `1`: Keutamaan Harga, `2`: Keutamaan Kadar Kejayaan|
+|correctingCode |**true** |string |Semak jumlah MD5 untuk integriti data. Mesti diberikan tanpa perubahan daripada respons `/quote`|
+|tenant |false |string |Pengecam tenant pilihan|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|orderNo |string |Nombor pesanan yang dijana oleh sistem. Gunakan untuk menyemak status pesanan melalui [Dapatkan Senarai Pesanan](order-list)|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/alpha/trade/redeem HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1704067200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "fromTokenCode": "DEX_123",
+    "fromTokenAmount": "10000000",
+    "toTokenCode": "CEX_1",
+    "slippage": "0.01",
+    "quoteData": "eyJhbGciOiJIUzI1NiJ9...",
+    "gas": "0.0003",
+    "quoteMode": 0,
+    "correctingCode": "a1b2c3d4e5f6"
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "orderNo": "ORD_20240101_002"
+    },
+    "retExtInfo": {},
+    "time": 1704067200000
+}
+```
+

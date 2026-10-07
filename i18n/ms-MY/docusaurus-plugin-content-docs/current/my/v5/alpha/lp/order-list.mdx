@@ -1,0 +1,141 @@
+---
+title: Dapatkan Senarai Pesanan LP
+sidebar_label: Dapatkan Senarai Pesanan LP
+sidebar_position: 3
+---
+
+Dapatkan sejarah pesanan LP pengguna (operasi staking dan penebusan) dengan penapis pilihan.
+
+:::info
+- Gunakan endpoint ini selepas [Laksanakan Staking LP](./stake) atau [Laksanakan Penebusan LP](./redeem) untuk mengesahkan status pesanan
+- Pesanan diisih mengikut masa penciptaan secara menurun
+- Julat pertanyaan maksimum: 365 hari
+- Untuk butiran posisi semasa, gunakan Dapatkan Senarai Posisi LP
+- **Had kadar:** 3 permintaan/saat (setiap pengguna), 2000 permintaan/saat (global)
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/alpha/lp/order-list" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|orderType |false |integer |Tapis mengikut jenis pesanan. `0`: Semua (lalai), `1`: Staking, `2`: Penebusan|
+|tokenCode |false |string |Tapis mengikut kod token|
+|orderStatus |false |array |Tapis mengikut status pesanan (boleh pilih beberapa nilai). `1`: Sedang diproses, `2`: Berjaya, `3`: Gagal|
+|days |false |integer |Dapatkan data N hari terakhir. Lalai: `90`, maksimum: `365`|
+|limit |false |integer |Bilangan hasil setiap halaman. Lalai: `20`, maksimum: `100`|
+|pageIndex |false |integer |Nombor halaman (bermula dari 1). Lalai: `1`|
+|poolAddress |false |string |Tapis mengikut alamat kontrak kolam|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|total |integer |Jumlah pesanan yang sepadan dengan penapis|
+|pageIndex |integer |Nombor halaman semasa|
+|orders |array |Senarai pesanan|
+|> orderType |integer |Jenis pesanan. `1`: Staking, `2`: Penebusan|
+|> orderNo |string |Nombor pesanan yang dijana oleh sistem|
+|> orderStatus |integer |Status pesanan. `1`: Sedang diproses, `2`: Berjaya, `3`: Gagal|
+|> poolAddress |string |Alamat kontrak kolam|
+|> poolName |string |Nama kolam|
+|> positionId |integer |ID posisi yang berkaitan|
+|> tokenCode |string |Kod token pembayaran|
+|> tokenSymbol |string |Simbol token pembayaran|
+|> tokenIconUrlDay |string |URL ikon token (mod cerah)|
+|> tokenIconUrlNight |string |URL ikon token (mod gelap)|
+|> amount |string |Amaun pesanan|
+|> chainCode |string |Pengecam rantaian blok|
+|> chainIconUrl |string |URL ikon rantaian blok|
+|> gasTokenSymbol |string |Simbol token gas|
+|> gasOnchain |string |Yuran gas atas rantaian|
+|> gasUsd |string |Yuran gas dalam USD|
+|> platformFee |string |Yuran platform|
+|> platformFeeUsd |string |Yuran platform dalam USD|
+|> createTime |integer |Masa pesanan dibuat (saat Unix)|
+|> executionTime |integer |Masa pesanan selesai (saat Unix)|
+|> failureReason |string |Sebab kegagalan; hanya diberikan apabila `orderStatus` = `3`|
+|> dercRatio |string |Nisbah pengurangan; hanya terpakai bagi pesanan penebusan|
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/alpha/lp/order-list HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1704067200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "orderType": 0,
+    "days": 7,
+    "limit": 20,
+    "pageIndex": 1
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "total": 1,
+        "pageIndex": 1,
+        "orders": [
+            {
+                "orderType": 1,
+                "orderNo": "LP_ORD_20240101_001",
+                "orderStatus": 2,
+                "poolAddress": "0x1234567890abcdef",
+                "poolName": "ETH-USDC Pool",
+                "positionId": 12345,
+                "tokenCode": "CEX_1",
+                "tokenSymbol": "USDT",
+                "tokenIconUrlDay": "",
+                "tokenIconUrlNight": "",
+                "amount": "1000",
+                "chainCode": "",
+                "chainIconUrl": "",
+                "gasTokenSymbol": "",
+                "gasOnchain": "",
+                "gasUsd": null,
+                "platformFee": "",
+                "platformFeeUsd": null,
+                "createTime": 1704067200,
+                "executionTime": 1704067230,
+                "failureReason": "",
+                "dercRatio": ""
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1704067300000
+}
+```

@@ -1,0 +1,57 @@
+---
+title: Dapatkan Trend Aset
+sidebar_label: Dapatkan Trend Aset
+sidebar_position: 4
+---
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/pwm/investment-plan/asset-trend" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|planId|**true**|string|ID pelan pelaburan|
+|startTime|false|int|Cap masa mula (ms). Lalai: masa semasa tolak 7 hari|
+|endTime|false|int|Cap masa tamat (ms). Lalai: masa semasa|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|planId|string|ID pelan pelaburan|
+|dataPoints|array|Senarai titik data aset, diisih mengikut tarikh secara menaik|
+|> date|string|Tarikh dalam format `YYYY-MM-DD`|
+|> assetValueUsd|string|Jumlah aset pelan pada hari tersebut (penilaian USD), berdasarkan petikan penyelesaian harian|
+
+---
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/pwm/investment-plan/asset-trend?planId=10001 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1741651200000
+X-BAPI-RECV-WINDOW: 5000
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "result": {
+        "planId": "10001",
+        "dataPoints": [
+            {
+                "date": "2024-11-01",
+                "assetValueUsd": "198500.00"
+            },
+            {
+                "date": "2024-11-02",
+                "assetValueUsd": "199100.00"
+            }
+        ]
+    }
+}
+```
