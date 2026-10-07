@@ -29,13 +29,18 @@ $ ./setup.sh
 ```
 
 ### Local Development
-As we have english and chinese in the application, so you need to start them separately.
+The development server runs one locale at a time. To switch languages, start it with the desired locale:
 ```
 $ yarn start  # start the local EN site
 ```
 ```
 $ yarn start --locale zh-TW  # start the local CN site
 ```
+```
+$ yarn start --locale ms-MY  # start the local Bahasa Malaysia site
+```
+
+The language menu in the site header links to all three locales. The Malay homepage, navigation, integration guides and API reference pages are localized. API syntax, parameter identifiers and example payloads retain their original values.
 
 This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
 
@@ -49,14 +54,8 @@ This command starts a local development server and opens up a browser window. Mo
 │   │   │   └── current.json
 │   │   └── docusaurus-theme-classic
 │   │       └── navbar.json
-│   └── zh
-│       ├── docusaurus-plugin-content-docs
-│       │   └── current   # maintain CN mdx files here
-│       │   │   └── derivatives
-│       │   └── current.json  # CN sidebar name
-│       │
-│       └── docusaurus-theme-classic
-│           └── navbar.json   # CN navbar name
+│   ├── zh-TW              # Traditional Chinese docs and UI translations
+│   └── ms-MY              # Bahasa Malaysia docs and UI translations
 ├── sidebars.js   # sort and organize side category
 │ 
 ├── docusaurus.config.js  # basic configs, including logo, path, and navbar, etc
@@ -77,5 +76,3 @@ Ensure you have set the `GIT_USER` environment variable before trying to deploy.
 ```shell
 yarn deploy
 ```
-
-

@@ -1,0 +1,86 @@
+---
+title: Dapatkan Senarai Rakan yang Dirujuk
+sidebar_label: Dapatkan Senarai Rakan yang Dirujuk
+sidebar_position: 10
+---
+
+:::tip
+Sebarang kebenaran boleh mengakses titik akhir ini.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/user/invitation/referrals" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|status |false |string |Status hubungan jemputan, `0`: aktif; `1`: tidak sah. Secara lalai, semua status dipulangkan|
+|size |false |string |Bilangan rekod setiap halaman [1, 100]. Secara lalai, 20 rekod dipulangkan|
+|cursor |false |string |Kursor. Gunakan token `nextCursor` daripada respons untuk mendapatkan halaman seterusnya|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|nextCursor |string |Nilai kursor halaman seterusnya|
+|records |array |Objek|
+|> id |string |ID, untuk kegunaan dalaman|
+|> inviteeUid |string |ID pengguna yang dijemput|
+|> status |integer |Status hubungan jemputan, `0`: aktif; `1`: tidak sah|
+|> createdAt |string |Cap masa penciptaan|
+|> updatedAt |string |Cap masa kemas kini|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/user/invitation/referrals?status=0&size=5&cursor=6867 HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1772095760290
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "nextCursor": "",
+        "records": [
+            {
+                "id": "6866",
+                "inviteeUid": "1447787",
+                "status": 0,
+                "createdAt": "1681206247",
+                "updatedAt": "1681206247"
+            },
+            {
+                "id": "6863",
+                "inviteeUid": "1447350",
+                "status": 0,
+                "createdAt": "1681192249",
+                "updatedAt": "1681192248"
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1772095760428
+}
+```

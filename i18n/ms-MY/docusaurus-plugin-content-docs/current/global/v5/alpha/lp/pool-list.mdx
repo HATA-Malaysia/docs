@@ -1,0 +1,109 @@
+---
+title: Dapatkan Senarai Kolam LP
+sidebar_label: Dapatkan Senarai Kolam LP
+sidebar_position: 7
+---
+
+Dapatkan kolam kecairan yang tersedia, dengan pilihan menapis mengikut simbol token.
+
+:::info
+- Gunakan endpoint ini untuk membantu pengguna mencari dan membandingkan kolam LP yang tersedia
+- Tapis mengikut `tokenSymbol` untuk mencari kolam yang mengandungi token tertentu
+- **Had kadar:** 5 permintaan/saat (setiap pengguna), 5000 permintaan/saat (global)
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/alpha/lp/pool-list" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|tokenSymbol |false |string |Cari kolam yang mengandungi simbol token ini, contohnya `ETH`, `USDC`|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|pools |array |Senarai kolam|
+|> poolAddress |string |Alamat kontrak kolam|
+|> poolName |string |Nama kolam|
+|> poolTag |string |Tag kategori kolam|
+|> apy |string |Pulangan peratusan tahunan|
+|> tvl |string |Jumlah nilai terkunci (USD)|
+|> token0Symbol |string |Simbol token pertama|
+|> token0IconUrlDay |string |URL ikon token pertama (mod cerah)|
+|> token0IconUrlNight |string |URL ikon token pertama (mod gelap)|
+|> token1Symbol |string |Simbol token kedua|
+|> token1IconUrlDay |string |URL ikon token kedua (mod cerah)|
+|> token1IconUrlNight |string |URL ikon token kedua (mod gelap)|
+|> chainCode |string |Pengecam rantaian blok|
+|> chainIconUrl |string |URL ikon rantaian blok|
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/alpha/lp/pool-list HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1704067200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "tokenSymbol": "ETH"
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "pools": [
+            {
+                "poolAddress": "0x1234567890abcdef",
+                "poolName": "ETH-USDC Pool",
+                "poolTag": "Trending",
+                "apy": "12.5",
+                "tvl": "1000000",
+                "token0Symbol": "ETH",
+                "token0IconUrlDay": "",
+                "token0IconUrlNight": "",
+                "token1Symbol": "USDC",
+                "token1IconUrlDay": "",
+                "token1IconUrlNight": "",
+                "chainCode": "",
+                "chainIconUrl": ""
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1704067200000
+}
+```
+

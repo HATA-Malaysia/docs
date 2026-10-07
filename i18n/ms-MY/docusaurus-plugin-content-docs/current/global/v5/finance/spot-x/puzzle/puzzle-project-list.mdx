@@ -1,0 +1,94 @@
+---
+title: Dapatkan Senarai Projek Puzzle
+sidebar_label: Dapatkan Senarai Projek Puzzle
+sidebar_position: 1
+---
+Dapatkan senarai aktiviti (projek) Spot-X Puzzle. Hasil diisih mengikut masa dibuat secara menurun (yang terbaru dahulu) dan menyokong pembahagian halaman berasaskan kursor.
+
+:::info
+- Pengesahan **tidak** diperlukan
+- Hanya aktiviti awam tapak utama dikembalikan
+- Rentetan kosong dalam `nextPageCursor` menandakan halaman terakhir
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/spot-x/puzzle/project/list" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|status |**true** |integer |Tapis mengikut fasa aktiviti. `0`: Upcoming; `1`: Ongoing; `2`: Ended |
+|projectId |false |string |Kod aktiviti tepat. Gunakan untuk mencari satu projek |
+|activityCoin |false |string |Tapis mengikut simbol syiling aktiviti (tanpa mengira huruf besar/kecil), contohnya `BTC`, `ETH` |
+|cursor |false |string |Kursor pembahagian halaman yang dikembalikan sebagai `nextPageCursor` dalam respons sebelumnya. Abaikan bagi halaman pertama |
+|limit |false |integer |Bilangan item setiap halaman. Lalai: `10`. Maksimum: `10` |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list |array |Item aktiviti bagi halaman semasa |
+|> projectId |string |Kod aktiviti unik |
+|> activityCoin |string |Syiling utama bagi aktiviti ini |
+|> rewardCoin |string |Syiling yang diagihkan sebagai ganjaran |
+|> status |integer |Status aktiviti. `0`: Upcoming; `1`: Ongoing; `2`: Ended |
+|> startTime |string |Masa mula aktiviti, cap masa Unix dalam milisaat |
+|> endTime |string |Masa tamat aktiviti, cap masa Unix dalam milisaat |
+|> totalReward |string |Jumlah saiz kumpulan ganjaran |
+|> participantCount |string |Jumlah peserta berdaftar |
+|nextPageCursor |string |Kursor halaman seterusnya. Rentetan kosong menandakan halaman terakhir |
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/spot-x/puzzle/project/list?status=1&limit=10 HTTP/1.1
+Host: api-global.hata.io
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "list": [
+            {
+                "projectId": "PUZZLE_BTC_2024Q1",
+                "activityCoin": "BTC",
+                "rewardCoin": "USDT",
+                "status": 1,
+                "startTime": "1704067200000",
+                "endTime": "1706745600000",
+                "totalReward": "50000",
+                "participantCount": "1234"
+            }
+        ],
+        "nextPageCursor": "eyJpZCI6MTIzfQ=="
+    },
+    "retExtInfo": {},
+    "time": 1705000000000
+}
+```

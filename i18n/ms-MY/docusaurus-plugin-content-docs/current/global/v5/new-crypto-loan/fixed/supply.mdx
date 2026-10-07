@@ -1,0 +1,73 @@
+---
+title: Buat Pesanan Pembekalan
+sidebar_label: Buat Pesanan Pembekalan
+sidebar_position: 4
+---
+> Kebenaran: "Spot trade"<br/>
+> Had kadar UID: 1 permintaan / saat
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/crypto-loan-fixed/supply" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|orderCurrency |**true** |string |Mata wang untuk dibekalkan|
+|orderAmount |**true** |string |Jumlah untuk dibekalkan|
+|annualRate |**true** |string|Kadar faedah tahunan yang boleh ditetapkan, contohnya `0.02` bersamaan 2%|
+|term |**true** |string|Tempoh tetap `7`: 7 hari; `14`: 14 hari; `30`: 30 hari; `90`: 90 hari; `180`: 180 hari|
+|availableSource |false |string|Akaun sumber pembekalan. `0`: Akaun Pembiayaan; `1`: Akaun Earn Flexible; `2`: ALL. Lalai: `0`|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|orderId |string |ID pesanan pembekalan|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/crypto-loan-fixed/supply HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1752652261840
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 104
+
+{
+    "orderCurrency": "USDT",
+    "orderAmount": "2002.21",
+    "annualRate": "0.35",
+    "term": "7"
+}
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "ok",
+    "result": {
+        "orderId": "13007"
+    },
+    "retExtInfo": {},
+    "time": 1752633650147
+}
+```

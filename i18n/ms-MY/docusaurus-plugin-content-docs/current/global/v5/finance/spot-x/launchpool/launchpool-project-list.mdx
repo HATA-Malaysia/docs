@@ -1,0 +1,116 @@
+---
+title: Dapatkan Senarai Projek Launchpool
+sidebar_label: Dapatkan Senarai Projek Launchpool
+sidebar_position: 1
+---
+Dapatkan senarai aktiviti (projek) Launchpool. Hasil diisih mengikut masa dibuat secara menurun (yang terbaru dahulu) dan menyokong pembahagian halaman berasaskan kursor.
+
+:::info
+- Pengesahan **tidak** diperlukan
+- Hanya aktiviti awam tapak utama yang sedang aktif dikembalikan
+- Rentetan kosong dalam `nextPageCursor` menandakan halaman terakhir
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/spot-x/launchpool/project/list" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|status |**true** |integer |Tapis mengikut fasa aktiviti. `0`: Upcoming; `1`: Ongoing; `2`: Ended |
+|activityCoin |false |string |Tapis mengikut simbol syiling ganjaran (tanpa mengira huruf besar/kecil), contohnya `BTC`, `ETH` |
+|projectId |false |string |Kod aktiviti tepat. Gunakan untuk mencari satu projek |
+|cursor |false |string |Kursor pembahagian halaman yang dikembalikan sebagai `nextPageCursor` dalam respons sebelumnya. Abaikan bagi halaman pertama |
+|limit |false |integer |Bilangan item setiap halaman. Lalai: `10`. Maksimum: `10` |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list |array |Senarai objek aktiviti Launchpool |
+|> projectId |string |Kod aktiviti unik |
+|> activityCoin |string |Syiling ganjaran aktiviti |
+|> rewardCoin |string |Syiling yang diagihkan sebagai ganjaran |
+|> status |integer |Status aktiviti. `0`: Upcoming; `1`: Ongoing; `2`: Ended |
+|> totalReward |string |Jumlah amaun ganjaran semua kumpulan |
+|> stakeStartTime |string |Masa mula langganan, cap masa Unix dalam milisaat |
+|> stakeEndTime |string |Masa tamat langganan (masa penebusan automatik), cap masa Unix dalam milisaat |
+|> totalParticipantCount |string |Jumlah peserta bagi semua kumpulan |
+|> pools |array |Butiran langganan setiap kumpulan bagi aktiviti ini |
+|>> poolId |string |Kod kumpulan unik |
+|>> stakeCoin |string |Syiling yang dilanggan pengguna dalam kumpulan ini |
+|>> apr |string |Kadar peratusan tahunan yang dikira bagi kumpulan ini |
+|>> totalStakedAmount |string |Jumlah amaun yang sedang dilanggan dalam kumpulan ini |
+|>> participantCount |string |Bilangan peserta dalam kumpulan ini |
+|nextPageCursor |string |Kursor halaman seterusnya. Rentetan kosong menandakan halaman terakhir |
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/spot-x/launchpool/project/list?status=1&limit=10 HTTP/1.1
+Host: api-global.hata.io
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "list": [
+            {
+                "projectId": "LAUNCHPOOL_BTC_2024Q1",
+                "activityCoin": "BTC",
+                "rewardCoin": "BTC",
+                "status": 1,
+                "totalReward": "10",
+                "stakeStartTime": "1704067200000",
+                "stakeEndTime": "1706745600000",
+                "totalParticipantCount": "5000",
+                "pools": [
+                    {
+                        "poolId": "POOL_BTC_USDT",
+                        "stakeCoin": "USDT",
+                        "apr": "15.50",
+                        "totalStakedAmount": "1000000",
+                        "participantCount": "3000"
+                    },
+                    {
+                        "poolId": "POOL_BTC_MNT",
+                        "stakeCoin": "MNT",
+                        "apr": "20.00",
+                        "totalStakedAmount": "500000",
+                        "participantCount": "2000"
+                    }
+                ]
+            }
+        ],
+        "nextPageCursor": "eyJpZCI6MTIzfQ=="
+    },
+    "retExtInfo": {},
+    "time": 1705000000000
+}
+```

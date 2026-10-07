@@ -1,0 +1,97 @@
+---
+title: Dapatkan Maklumat Kedudukan
+sidebar_label: Dapatkan Maklumat Kedudukan
+sidebar_position: 4
+---
+
+:::info
+* Pengesahan diperlukan. **Sehingga 10 permintaan** sesaat.
+* Dapatkan kedudukan aktif anda. Kunci API memerlukan kebenaran Earn.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/advance/position" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|category |**true**|string|Jenis produk. `SmartLeverage`|
+|productId|false|string|ID produk|
+|coin |false |string |Aset pendasar untuk ditapis, contohnya `BTC`, `ETH`|
+|limit |false |int |Bilangan item setiap halaman. Lalai: 20, Maksimum: 20|
+|cursor |false |string |Kursor pembahagian halaman. Gunakan nextPageCursor daripada respons sebelumnya|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+| category|string |Kategori produk|
+| nextPageCursor | string | Kursor halaman seterusnya. Rentetan kosong jika tiada lagi data |
+| list|array |Objek |
+| > positionId | string | ID kedudukan |
+| > productId | string | ID produk |
+| > category  | string | Kategori produk |
+| > investCoin | string | Syiling pelaburan |
+| > amount | string | Amaun kedudukan, dalam unit investCoin |
+| > duration | string | Tempoh produk, contohnya `1d`, `2d`, `3d` |
+| > settlementTime | string | Masa penyelesaian, cap masa Unix dalam ms |
+| > accountType | string | Akaun langganan: `FUND`, `UNIFIED` |
+| > orderId | string | ID pesanan langganan |
+| > underlyingAsset | string | Aset pendasar, contohnya `BTC`, `ETH` |
+| > direction | string | `Long`, `Short` |
+| > leverage | string | Pengganda leveraj tetap, contohnya `3`, `5` |
+| > breakevenPrice | string | Harga pulang modal (dilaraskan mengikut ketepatan) |
+| > initialPrice | string | Harga aset pendasar semasa kedudukan dibuat (dilaraskan mengikut ketepatan) |
+| > status | string | `Active`: sedang dilanggan, `Redeeming`: sedang ditebus, `Settled`: selesai |
+| > createdTime | string | Masa kedudukan dibuat, cap masa Unix dalam ms |
+| > redeemable | bool | Sama ada kedudukan boleh ditebus sekarang. `false` jika: penebusan global dinyahaktifkan, terdapat pesanan penebusan yang belum selesai, atau kurang daripada 60 minit sebelum penyelesaian |
+| > orderLinkId | string | ID pesanan tersuai pengguna |
+
+---
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/advance/position?category=SmartLeverage&productId=12959 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672280218882
+X-BAPI-RECV-WINDOW: 5000
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "category": "SmartLeverage",
+        "list": [
+            {
+                "positionId": "1252",
+                "productId": "12959",
+                "category": "SmartLeverage",
+                "investCoin": "USDT",
+                "underlyingAsset": "BTC",
+                "direction": "Long",
+                "leverage": "50",
+                "amount": "1000",
+                "breakevenPrice": "67367.16",
+                "initialPrice": "67243.31",
+                "duration": "1d",
+                "settlementTime": "1774944000000",
+                "createdTime": "1774838832000",
+                "status": "Active",
+                "redeemable": false,
+                "accountType": "FUND",
+                "orderLinkId": "",
+                "orderId": "d7be0f06-af7b-4ae8-bd2f-37000d67edf2"
+            }
+        ],
+        "nextPageCursor": ""
+    },
+    "retExtInfo": {},
+    "time": 1775038447882
+}
+```

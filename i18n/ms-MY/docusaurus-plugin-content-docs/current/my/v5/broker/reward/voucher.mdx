@@ -1,0 +1,70 @@
+---
+title: Dapatkan Spesifikasi Baucar
+sidebar_label: Dapatkan Spesifikasi Baucar
+sidebar_position: 1
+---
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/broker/award/info" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|id |**true** |string |ID baucar|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|id |string |ID baucar|
+|coin |string |Syiling|
+|amountUnit |string |<ul><li><code>AWARD_AMOUNT_UNIT_USD</code></li><li><code>AWARD_AMOUNT_UNIT_COIN</code></li></ul>|
+|productLine |string |Barisan produk|
+|subProductLine |string |Subbarisan produk|
+|totalAmount |Object |Jumlah keseluruhan baucar|
+|usedAmount |string |Jumlah baucar yang telah digunakan|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/broker/award/info HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1726107086048
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 22
+
+{
+    "id": "80209"
+}
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "id": "80209",
+        "coin": "USDT",
+        "amountUnit": "AWARD_AMOUNT_UNIT_USD",
+        "productLine": "PRODUCT_LINE_CONTRACT",
+        "subProductLine": "SUB_PRODUCT_LINE_CONTRACT_DEFAULT",
+        "totalAmount": "10000",
+        "usedAmount": "100"
+    },
+    "retExtInfo": {},
+    "time": 1726107086313
+}
+```

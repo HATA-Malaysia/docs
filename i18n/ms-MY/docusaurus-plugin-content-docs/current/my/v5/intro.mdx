@@ -1,0 +1,51 @@
+---
+title: Pengenalan
+sidebar_label: Pengenalan
+---
+
+## Gambaran Keseluruhan
+API V5 menyatukan spesifikasi untuk produk dagangan Spot Hata agar integrasi lebih konsisten dan cekap.
+
+## Liputan API Semasa
+<span class="blocky_table">
+
+<table class="custom_table">
+    <tr>
+        <th align="center">Versi OpenAPI</th><th>Jenis Akaun</th><th>Spot</th>
+    </tr>
+    <tr>
+        <td align="center">V5</td><td>Akaun dagangan bersepadu</td><td>&#10003;</td>
+    </tr>
+</table>
+
+</span>
+
+## Penambahbaikan Utama
+### Penyelarasan Produk
+V5 menyatukan API produk dagangan supaya pengguna boleh berdagang Spot melalui satu API dengan membezakan transaksi menggunakan parameter pesanan. Tidak perlu bertukar antara antara muka untuk mengurus pesanan atau menyemak baki dompet; API yang sama boleh digunakan untuk membuat permintaan dan menerima hasil.
+
+Istilah dalam V5 ditakrifkan secara konsisten agar istilah yang sama tidak membawa maksud berbeza. Ini memudahkan penyelesaian masalah.
+
+Contohnya, gunakan `category=spot` semasa membuat pesanan melalui `POST /v5/order/create`.
+
+### Kecekapan Modal
+V5 membolehkan pengguna menaik taraf kepada akaun bersepadu agar dana dalam satu akaun boleh dikongsi dan digunakan bersama, sekali gus meningkatkan kecekapan modal.
+
+### Pinjaman Akaun Bersepadu
+API V5 menyokong pinjaman dalam mod akaun bersepadu. Pengguna boleh mencagarkan beberapa aset untuk mendapatkan margin bagi dagangan margin Spot.
+
+### Piawaian Penamaan Laluan API
+Laluan API V5 dibahagikan dengan lebih jelas kepada modul data pasaran, pengurusan pesanan, pengurusan akaun, pengurusan aset dan lain-lain.
+
+> {host}/{version}/{product}/{module}<br/>
+Contoh: api.hata.io/v5/market/recent-trade
+
+| Segmen Laluan | Penerangan |
+|:----- |-------|
+|v5/market/|Data candlestick, buku pesanan, ticker, transaksi platform serta peraturan kewangan dan kawalan risiko|
+|v5/order/|Pengurusan pesanan|
+|v5/account/|Operasi bagi satu akaun, termasuk akaun pendanaan bersepadu dan kadar|
+|v5/asset/|Operasi merentas akaun, termasuk pengurusan aset dan dana|
+
+### Dokumentasi API yang Lebih Jelas
+Dokumentasi API telah disemak untuk mengurangkan kekeliruan dan memberikan penerangan yang lebih jelas.

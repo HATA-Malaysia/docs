@@ -1,0 +1,77 @@
+---
+title: Dapatkan Sejarah APR
+sidebar_label: Dapatkan Sejarah APR
+sidebar_position: 7
+---
+
+:::info
+Tidak memerlukan pengesahan
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/token/history-apr" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|coin|**true**|string|Syiling token. Buat masa ini hanya `BYUSDT` disokong|
+|range|**true**|integer|Julat masa: `1` = 7 hari, `2` = 30 hari, `3` = 180 hari|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|list|array|Senarai APR sejarah|
+|> timestamp|string|Tarikh, cap masa Unix dalam saat|
+|> aprE8|string|Nilai APR dengan ketepatan e8. Bahagikan dengan 10^8 untuk mendapatkan kadar sebenar|
+
+---
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/token/history-apr?coin=BYUSDT&range=1 HTTP/1.1
+Host: api-global.hata.io
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "list": [
+            {
+                "timestamp": "1774569600",
+                "aprE8": "2000000"
+            },
+            {
+                "timestamp": "1774656000",
+                "aprE8": "2000000"
+            },
+            {
+                "timestamp": "1774742400",
+                "aprE8": "2000000"
+            },
+            {
+                "timestamp": "1774828800",
+                "aprE8": "52750000"
+            },
+            {
+                "timestamp": "1774915200",
+                "aprE8": "60000000"
+            },
+            {
+                "timestamp": "1775001600",
+                "aprE8": "108070000"
+            },
+            {
+                "timestamp": "1775088000",
+                "aprE8": "96290000"
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1775180579207
+}
+```

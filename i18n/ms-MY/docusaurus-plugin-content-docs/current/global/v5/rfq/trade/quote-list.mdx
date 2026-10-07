@@ -1,0 +1,125 @@
+---
+title: Dapatkan Sebut Harga
+sidebar_label: Dapatkan Sebut Harga
+sidebar_position: 12
+---
+Dapatkan sejarah sebut harga. **Sehingga 50 permintaan sesaat ** 
+:::info
+- Dapatkan sebut harga lampau. Data ini bukan masa nyata; lihat Dapatkan RFQ (masa nyata).
+- Jika quoteId dan quoteLinkId kedua-duanya diberikan, kedua-duanya diambil kira.
+- Jika rfqId dan rfqLinkId kedua-duanya diberikan, hanya rfqId diambil kira.
+- Diisih secara menurun mengikut createdAt.
+:::
+
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/rfq/quote-list" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|rfqId |*false* |string|ID RFQ|
+|quoteId |*false* |string|ID sebut harga|
+|quoteLinkId |*false*  |string |ID sebut harga tersuai. Medan ini tidak sah jika traderType ialah `request`|
+|traderType |false  |string |Jenis pedagang, `quote` , `request`. Lalai: `quote`|
+|status |false |string |Status RFQ: `Active` `Canceled` `PendingFill` `Filled` `Expired` `Failed` |
+|limit |false |integer|Bilangan item yang dikembalikan. [`1`, `100`]. Lalai: `50`|
+|cursor |false |string|Kursor. Gunakan token `nextPageCursor` daripada respons untuk mendapatkan halaman seterusnya dalam set hasil|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|result |Object ||
+|> cursor |string |Rujuk parameter permintaan `cursor`|
+|> list |array |Tatasusunan sebut harga|
+|>> rfqId |string |ID RFQ|
+|>> rfqLinkId |string |ID RFQ tersuai. Tidak didedahkan kepada umum. |
+|>> quoteId |string |ID sebut harga|
+|>> quoteLinkId |string |ID sebut harga tersuai. Tidak didedahkan kepada umum. |
+|>> expiresAt |string |Masa tamat tempoh sebut harga (ms) |
+|>> deskCode |string |Kod pengecam unik peminta RFQ, tidak dipaparkan jika anonymous ialah `true` ketika sebut harga dibuat|
+|>> anonymous |boolean |Sama ada RFQ tanpa nama |
+|>> status |string |Status RFQ: `Active` `PendingFill` `Canceled` `Filled` `Expired` `Failed` |
+|>> execQuoteSide |string |Arah pelaksanaan sebut harga, `Buy` atau `Sell`. Jika arah sebut harga ialah `Buy`, arah pelaksanaan pembuat sama dengan arah bahagian transaksi, manakala arah pengambil bertentangan; keadaan sebaliknya juga terpakai |
+|>> createdAt |string |Masa dagangan dibuat dalam bentuk epoch (ms), contohnya 1650380963 |
+|>> updatedAt |string |Masa dagangan dikemas kini dalam bentuk epoch (ms), contohnya 1650380964 |
+|>> quoteBuyList |array of objects |Arah sebut harga `Buy` |
+|>>> category |string |Jenis produk: `spot`,`linear`,`option` |
+|>>> symbol |string |ID instrumen unik|
+|>>> price |string |Harga pesanan dalam mata wang sebut harga instrumen.|
+|>>> qty |string |Kuantiti pesanan instrumen. |
+|>>> isHedge |boolean |Sama ada bahagian ini bahagian lindung nilai |
+|>> quoteSellList |array of objects |Arah sebut harga `Sell` |
+|>>> category |string |Jenis produk: `spot`,`linear`,`option` |
+|>>> symbol |string |ID instrumen unik|
+|>>> price |string |Harga pesanan dalam mata wang sebut harga instrumen.|
+|>>> qty |string |Kuantiti pesanan instrumen. |
+|>>> isHedge |boolean |Sama ada bahagian ini bahagian lindung nilai |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/rfq/quote-list HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1676430842094
+X-BAPI-RECV-WINDOW: 5000
+X-BAPI-SIGN: XXXXXX
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "cursor": "",
+        "list": [
+            {
+                "rfqLinkId": "",
+                "rfqId": "175740578143743543930777169307022",
+                "quoteId": "1757405933130044334361923221559805",
+                "quoteLinkId": "",
+                "expiresAt": "1757405993126",
+                "status": "Expired",
+                "deskCode": "test0904",
+                "anonymous": false,
+                "execQuoteSide": "",
+                "quoteBuyList": [
+                    {
+                        "category": "linear",
+                        "symbol": "BTCUSDT",
+                        "price": "113790",
+                        "qty": "0.5",
+                        "isHedge": false
+                    }
+                ],
+                "quoteSellList": [
+                    {
+                        "category": "linear",
+                        "symbol": "BTCUSDT",
+                        "price": "110500",
+                        "qty": "0.5",
+                        "isHedge": false
+                    }
+                ],
+                "createdAt": "1757405933126",
+                "updatedAt": "1757405999156"
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1757406548275
+}
+```
+

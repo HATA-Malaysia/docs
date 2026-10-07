@@ -1,0 +1,70 @@
+---
+title: Tambah Kecairan
+sidebar_label: Tambah Kecairan
+sidebar_position: 2
+---
+
+:::info
+* Pengesahan diperlukan. **Sehingga 5 permintaan** sesaat bagi setiap UID. Kunci API memerlukan kebenaran Earn.
+* Pesanan diproses secara tak segerak. Respons yang berjaya bermaksud pesanan diterima, bukan telah diselesaikan. Gunakan [Dapatkan Maklumat Pesanan](./order) untuk menjejak status pesanan (`Processing` → `Success`).
+* `orderLinkId` digunakan untuk idempotensi — penghantaran semula `orderLinkId` yang sama mengembalikan ralat bahawa pesanan sudah wujud.
+* Sekurang-kurangnya satu daripada `quoteAmount` atau `baseAmount` mesti diberikan.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/earn/liquidity-mining/add-liquidity" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|productId|**true**|string|ID produk|
+|orderLinkId|**true**|string|ID pesanan tersuai pengguna (maksimum 40 aksara)|
+|quoteAmount|false|string|Amaun quoteCoin untuk dimasukkan (contohnya USDT). Sekurang-kurangnya satu daripada `quoteAmount` atau `baseAmount` wajib|
+|baseAmount|false|string|Amaun baseCoin untuk dimasukkan (contohnya BTC). Sekurang-kurangnya satu daripada `quoteAmount` atau `baseAmount` wajib|
+|quoteAccountType|false|string|Akaun sumber bagi quoteCoin: `FUND`, `UNIFIED`. Wajib jika `quoteAmount` diberikan|
+|baseAccountType|false|string|Akaun sumber bagi baseCoin: `FUND`, `UNIFIED`. Wajib jika `baseAmount` diberikan|
+|leverage|false|string|Pengganda leveraj. Lalai kepada `1` (tanpa leveraj) jika tidak diberikan|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|orderId|string|ID pesanan yang dijana sistem|
+|orderLinkId|string|ID pesanan tersuai pengguna|
+
+---
+
+### Contoh Permintaan
+
+```http
+POST /v5/earn/liquidity-mining/add-liquidity HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1741651200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "productId": "36",
+    "coin": "USDT",
+    "quoteAmount": "200",
+    "quoteAccountType": "FUND",
+    "orderLinkId": "lm-001",
+    "leverage": "2"
+}
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "orderId": "5e651d09-6169-4f72-a609-8622ff421d19",
+        "orderLinkId": "lm-001"
+    },
+    "retExtInfo": {},
+    "time": 1775123507299
+}
+```

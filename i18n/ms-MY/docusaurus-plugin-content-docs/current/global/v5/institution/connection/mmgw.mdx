@@ -1,0 +1,53 @@
+---
+title: Integrasi MMGW
+sidebar_label: MMGW
+---
+
+Market Maker Gateway (MMGW) ialah laluan akses HTTP khusus untuk pembuat pasaran dan pelanggan institusi yang menghantar permintaan API berkaitan pesanan. Ia menyediakan laluan stabil untuk aliran kerja dagangan yang peka terhadap kependaman dan mengurangkan kebergantungan pada penghalaan API awam yang dikongsi.
+
+MMGW direka untuk kualiti penghalaan dan kestabilan sambungan. Ia dapat membantu mengurangkan perubahan laluan, tamat masa permintaan yang berselang-seli dan penamatan sesi HTTP yang tidak dijangka. Ia tidak menjamin kependaman mutlak yang lebih rendah berbanding laluan API awam biasa.
+
+## Laluan yang disokong
+
+MMGW menyokong laluan API HTTP V5 berikut:
+
+| Jenis | Laluan |
+| --- | --- |
+| API pesanan | `/v5/order/*` |
+| API posisi | `/v5/position/*` |
+| Senarai pelaksanaan | `/v5/execution/list` |
+| Baki dompet | `/v5/account/wallet-balance` |
+| API pesanan spread | `/v5/spread/order/*` |
+| Senarai pelaksanaan spread | `/v5/spread/execution/list` |
+
+Gunakan nama hos khusus yang diberikan oleh Hata dengan struktur laluan HTTP yang sama:
+
+```text
+https://{MMGW hostname}/v5/order/create
+https://{MMGW hostname}/v5/order/amend
+https://{MMGW hostname}/v5/execution/list
+```
+
+Untuk API yang tidak disokong oleh MMGW, terus gunakan nama hos API standard.
+
+## Persediaan akses
+
+Untuk memohon akses MMGW, berikan alamat IP atau julat CIDR yang akan menghantar permintaan API melalui gerbang. Hata menyokong sehingga 10 entri IP atau julat CIDR dalam senarai dibenarkan. Julat CIDR disyorkan jika infrastruktur anda mungkin berkembang atau bertukar dalam blok rangkaian yang tetap.
+
+Selepas diluluskan, Hata akan memberikan nama hos MMGW peribadi untuk akaun anda. Rahsiakan nama hos ini. Jika trafik berniat jahat dikesan melalui nama hos yang diberikan, Hata boleh menyahaktifkannya dengan segera.
+
+## Langkah integrasi
+
+1. Pastikan trafik anda hanya menggunakan laluan yang disokong MMGW seperti disenaraikan di atas.
+2. Hantar alamat IP sumber atau julat CIDR anda kepada wakil Hata untuk dimasukkan dalam senarai dibenarkan.
+3. Gantikan nama hos API awam dengan nama hos MMGW khusus untuk titik akhir yang disokong.
+4. Kekalkan logik penandatanganan permintaan, cap masa, tetingkap penerimaan, percubaan semula dan pengendalian ralat yang sama seperti API REST V5 standard.
+5. Halakan titik akhir yang tidak disokong melalui nama hos API standard.
+6. Pantau kadar tamat masa, kestabilan sesi dan konsistensi laluan selepas migrasi.
+
+## Nota operasi
+
+- MMGW ialah laluan akses yang mengutamakan kestabilan, bukan jalan pintas kependaman yang dijamin.
+- Jangan kongsi nama hos MMGW yang diberikan di luar infrastruktur anda yang diluluskan.
+- Jika IP sumber anda berubah, kemas kini senarai dibenarkan sebelum menghalakan trafik produksi melalui nama hos khusus.
+- Kekalkan laluan sandaran untuk laluan API yang tidak disokong.

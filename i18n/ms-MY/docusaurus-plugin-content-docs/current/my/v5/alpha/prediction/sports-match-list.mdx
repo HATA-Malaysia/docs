@@ -1,0 +1,105 @@
+---
+title: Dapatkan Senarai Perlawanan Sukan
+sidebar_label: Dapatkan Senarai Perlawanan Sukan
+sidebar_position: 15
+---
+
+Dapatkan senarai perlawanan sukan yang tersedia dalam pasaran ramalan. Menyokong penapisan mengikut jenis pertandingan, status perlawanan dan julat tarikh. Fasa 1 menyokong Piala Dunia FIFA 2026 (`eventType=1`).
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/alpha/prediction/sports/match-list" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|eventType |**true** |integer |Jenis acara sukan. Rujuk [predictionEventType](../../enum#predictioneventtype-prediction-market--event-type). Fasa 1: `1` (FIFA_2026)|
+|status |false |integer |Penapis status perlawanan. Rujuk [predictionMatchStatus](../../enum#predictionmatchstatus-prediction-market--match-status)|
+|startTime |false |integer |Tapis perlawanan yang bermula selepas cap masa ini (milisaat UTC)|
+|endTime |false |integer |Tapis perlawanan yang bermula sebelum cap masa ini (milisaat UTC)|
+|stageCode |false |string |Tapis mengikut peringkat kejohanan. Rujuk [predictionStageCode](../../enum#predictionstagecode-prediction-market--stage-code)|
+|limit |false |integer |Bilangan rekod setiap halaman|
+|pageIndex |false |integer |Nombor halaman bermula dari `1`|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|------ |
+|list |array |Rekod perlawanan|
+|> matchId |string |ID perlawanan|
+|> eventType |integer |Jenis acara sukan. Rujuk [predictionEventType](../../enum#predictioneventtype-prediction-market--event-type)|
+|> stageCode |string |Peringkat kejohanan. Rujuk [predictionStageCode](../../enum#predictionstagecode-prediction-market--stage-code)|
+|> homeTeam |string |Nama pasukan tuan rumah|
+|> awayTeam |string |Nama pasukan pelawat|
+|> matchTime |integer |Cap masa mula perlawanan (milisaat UTC)|
+|> status |integer |Status perlawanan. Rujuk [predictionMatchStatus](../../enum#predictionmatchstatus-prediction-market--match-status)|
+|> eventId |string |ID acara ramalan yang dipautkan (jika pasaran tersedia)|
+|total |integer |Jumlah rekod sepadan|
+|pageIndex |integer |Nombor halaman semasa|
+|pageSize |integer |Bilangan item setiap halaman|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/alpha/prediction/sports/match-list HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1704067200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "eventType": 1,
+    "status": 2,
+    "limit": 20,
+    "pageIndex": 1
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "list": [
+            {
+                "matchId": "match_001",
+                "eventType": 1,
+                "stageCode": "Groups",
+                "homeTeam": "Argentina",
+                "awayTeam": "Brazil",
+                "matchTime": 1750000000000,
+                "status": 2,
+                "eventId": "event_123"
+            }
+        ],
+        "total": 1,
+        "pageIndex": 1,
+        "pageSize": 20
+    },
+    "retExtInfo": {},
+    "time": 1704067200000
+}
+```

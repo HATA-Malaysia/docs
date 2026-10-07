@@ -1,0 +1,38 @@
+---
+title: Cara Memulakan Dagangan Salinan
+sidebar_label: Cara Memulakan Dagangan Salinan
+---
+
+## Menjadi Pedagang Utama
+Sila mohon untuk menjadi Pedagang Utama [di sini](https://hata.io).
+
+## Menjana Kunci API
+Kebenaran "Contract - Orders & Positions" diperlukan untuk pesanan Dagangan Salinan.
+
+## Memahami Skop
+Buat masa ini, akaun Dagangan Salinan hanya boleh berdagang simbol USDT Perpetual. Semak medan `copyTrading` dalam [Dapatkan Maklumat Instrumen](./market/instrument#).
+
+## Membuat Pesanan Dagangan Salinan
+Gunakan titik akhir V5 [Buat Pesanan](./order/create-order) untuk membuat pesanan Dagangan Salinan.
+
+```http
+POST /v5/order/create HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1698376189371
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 207
+
+{
+    "symbol": "BTCUSDT",
+    "side": "Buy",
+    "orderType": "Limit",
+    "category": "linear",
+    "qty": "0.1",
+    "price": "29000",
+    "timeInForce": "GTC",
+    "positionIdx": 1
+}
+```

@@ -1,0 +1,131 @@
+---
+title: Pinda Pesanan Secara Berkelompok
+sidebar_label: Pinda Pesanan Secara Berkelompok
+sidebar_position: 8
+---
+:::tip
+Endpoint ini membolehkan anda meminda lebih daripada satu pesanan terbuka dalam satu permintaan.
+- Anda boleh meminda pesanan yang **belum dipenuhi** atau **dipenuhi sebahagiannya**. Pesanan bersyarat tidak disokong.
+- Maksimum 10 pesanan (spot) boleh dipinda bagi setiap permintaan.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/order/amend-batch" />
+
+### Parameter Permintaan {#request-parameters}
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|[category](../enum#category) |**true** |string |Jenis produk `spot`|
+|request |**true** |array |Objek |
+|> symbol |**true** |string |Nama simbol, seperti `BTCMYR`, huruf besar sahaja |
+|> orderId |false |string |ID pesanan. Sama ada `orderId` atau `orderLinkId` diperlukan |
+|> orderLinkId |false |string |ID pesanan yang ditetapkan pengguna. Sama ada `orderId` atau `orderLinkId` diperlukan |
+|> triggerPrice |false |string |<ul><li>Untuk spot, harga pencetus bagi tpslOrder atau stopOrder</li></ul>|
+|> qty |false |string |Kuantiti pesanan selepas pindaan. Jangan sertakan jika kuantiti tidak diubah|
+|> price |false |string |Harga pesanan selepas pindaan. Jangan sertakan jika harga tidak diubah|
+|> tpslMode |false |string |Mod TP/SL <ul><li>`Full`: seluruh kedudukan untuk TP/SL. Oleh itu, tpOrderType atau slOrderType mesti `Market`</li><li>`Partial`: sebahagian kedudukan untuk TP/SL. Pesanan TP/SL had disokong. Nota: Apabila membuat TP/SL had, tpslMode **wajib** diisi dengan `Partial`</li></ul>|
+|> takeProfit |false |string |Harga ambil untung selepas pindaan. Nilai "0" membatalkan tetapan ambil untung sedia ada. Jangan sertakan jika anda tidak mahu mengubahnya|
+|> stopLoss |false |string |Harga henti rugi selepas pindaan. Nilai "0" membatalkan tetapan henti rugi sedia ada. Jangan sertakan jika anda tidak mahu mengubahnya|
+|> [tpTriggerBy](../enum#triggerby) |false |string |Jenis harga yang mencetuskan ambil untung. Jika tiada nilai asal pada pesanan, parameter ini **wajib** apabila menetapkan ambil untung|
+|> [slTriggerBy](../enum#triggerby) |false |string |Jenis harga yang mencetuskan henti rugi. Jika tiada nilai asal pada pesanan, parameter ini **wajib** apabila menetapkan ambil untung|
+|> tpLimitPrice |false |string |Harga pesanan had apabila ambil untung dicetuskan. Hanya berfungsi jika pesanan asal menetapkan TP/SL had separa|
+|> slLimitPrice |false |string |Harga pesanan had apabila henti rugi dicetuskan. Hanya berfungsi jika pesanan asal menetapkan TP/SL had separa|
+
+### Parameter Respons {#response-parameters}
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|result |Object | |
+|> list |array |Objek |
+|>> category |string |Jenis produk |
+|>> symbol |string |Nama simbol |
+|>> orderId |string |ID pesanan |
+|>> orderLinkId |string |ID pesanan yang ditetapkan pengguna |
+|retExtInfo |Object | |
+|> list |array |Objek |
+|>> code |number |Kod kejayaan/ralat |
+|>> msg |string |Mesej kejayaan/ralat |
+
+:::info
+Pengesahan permintaan pindaan pesanan menunjukkan bahawa permintaan telah diterima. Permintaan ini diproses secara tak segerak; gunakan websocket untuk mengesahkan status pesanan.
+:::
+
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/order/amend-batch HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672222935987
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "category": "spot",
+    "request": [
+        {
+            "symbol": "BTCMYR",
+            "qty": null,
+            "price": null,
+            "orderId": "b551f227-7059-4fb5-a6a6-699c04dbd2f2"
+        },
+        {
+            "symbol": "ETHMYR",
+            "qty": null,
+            "price": "1600",
+            "orderId": "fa6a595f-1a57-483f-b9d3-30e9c8235a52"
+        }
+    ]
+}
+```
+
+</TabItem>
+
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "list": [
+            {
+                "category": "spot",
+                "symbol": "BTCMYR",
+                "orderId": "b551f227-7059-4fb5-a6a6-699c04dbd2f2",
+                "orderLinkId": ""
+            },
+            {
+                "category": "spot",
+                "symbol": "ETHMYR",
+                "orderId": "fa6a595f-1a57-483f-b9d3-30e9c8235a52",
+                "orderLinkId": ""
+            }
+        ]
+    },
+    "retExtInfo": {
+        "list": [
+            {
+                "code": 0,
+                "msg": "OK"
+            },
+            {
+                "code": 0,
+                "msg": "OK"
+            }
+        ]
+    },
+    "time": 1672222808060
+}
+```

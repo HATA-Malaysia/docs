@@ -1,0 +1,70 @@
+---
+title: Batalkan Semua RFQ
+sidebar_label: Batalkan Semua RFQ
+sidebar_position: 4
+---
+Batalkan semua RFQ aktif. **Sehingga 50 permintaan sesaat ** 
+
+:::info
+- Jika peminta membatalkan RFQ, semua sebut harga berkaitannya menjadi tidak sah
+- Jika pemberi sebut harga membatalkan pesanan, RFQ tidak terjejas tetapi sebut harganya menjadi tidak sah
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/rfq/cancel-all-rfq" />
+
+### Parameter Permintaan
+Tiada
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|result|array of objects ||
+|> rfqId |string |ID RFQ |
+|> rfqLinkId |string |ID RFQ tersuai |
+|> code |string |Sama ada pembatalan berjaya, `0`: berjaya |
+|> msg |string |Sebab pembatalan gagal |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/rfq/cancel-all-rfq HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1744083949347
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 115
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": [
+        {
+            "rfqId": "175766967076315412093641573648082",
+            "rfqLinkId": "",
+            "code": 0,
+            "msg": ""
+        }
+    ],
+    "retExtInfo": {},
+    "time": 1757669676581
+}
+
+```
+

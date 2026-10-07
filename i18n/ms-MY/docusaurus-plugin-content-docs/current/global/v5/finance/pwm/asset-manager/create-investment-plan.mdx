@@ -1,0 +1,76 @@
+---
+title: Buat Pelan Pelaburan
+sidebar_label: Buat Pelan Pelaburan
+sidebar_position: 3
+---
+
+:::info
+1. Setiap institusi boleh membuat maksimum **10 pelan pelaburan**. Setiap pengguna boleh mempunyai maksimum **20 pelan pelaburan**.
+2. Dana mestilah berstatus **`PendingSubscribe`** (menunggu langganan). Jika tidak, kod ralat `180040` dikembalikan.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/earn/pwm/asset-manager/create-investment-plan" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|accountUid|**true**|string|UID pengguna sasaran|
+|planName|**true**|string|Nama pelan pelaburan, maksimum 50 aksara|
+|planType|**true**|string|Jenis pelan: `stable` / `advanced`|
+|investmentDistribution|**true**|array|Senarai konfigurasi dana. Sekurang-kurangnya 1 dana diperlukan|
+|> productId|**true**|string|ID dana (mesti berada di bawah pengurusan institusi ini)|
+|> amount|**true**|string|Jumlah yang ditetapkan (syiling asas)|
+|reqLinkId|**true**|string|ID permintaan yang ditetapkan pengguna, maksimum 36 aksara, untuk memastikan permintaan tidak diproses berulang kali|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|planId|string|Pengecam unik pelan pelaburan yang baru dibuat|
+|planType|string|Jenis pelan: `stable` / `advanced`|
+|accountUid|string|UID pengguna sasaran|
+|status|string|Status pelan. Ditetapkan kepada `PendingSubscription` semasa dibuat|
+|createdTime|string|Cap masa pembuatan (milisaat)|
+
+---
+
+### Contoh Permintaan
+
+```http
+POST /v5/earn/pwm/asset-manager/create-investment-plan HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1741651200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "accountUid": "800001",
+    "planName": "Conservative Growth Plan",
+    "planType": "stable",
+    "investmentDistribution": [
+        {
+            "productId": "12345",
+            "amount": "100000.00"
+        }
+    ],
+    "reqLinkId": "create-plan-001"
+}
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "planId": "10088",
+        "planType": "stable",
+        "accountUid": "800001",
+        "status": "pending_subscribe",
+        "createdTime": "1640000000000"
+    }
+}
+```

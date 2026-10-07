@@ -1,0 +1,97 @@
+---
+title: Dapatkan Sejarah Bayaran Balik
+sidebar_label: Dapatkan Sejarah Bayaran Balik
+sidebar_position: 12
+---
+> Kebenaran: "Spot trade"<br/>
+> Had kadar UID: 5 permintaan / saat
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/crypto-loan-fixed/repayment-history" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|repayId|false|string|ID pesanan bayaran balik|
+|loanCurrency|false|string|Nama syiling pinjaman|
+|limit |false |string |Had bilangan data setiap halaman. [`1`, `100`]. Lalai: `10`|
+|cursor |false |string |Kursor. Gunakan token `nextPageCursor` daripada respons untuk mendapatkan halaman seterusnya dalam set hasil|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list|array|Objek|
+|> details|array |Objek|
+|>> loanCurrency|string |Nama syiling pinjaman|
+|>> repayAmount|long |Jumlah bayaran balik|
+|>> loanId|string |ID pinjaman. Satu bayaran balik boleh melibatkan beberapa kontrak pinjaman.|
+|> loanCurrency|string |Nama syiling pinjaman|
+|> repayAmount|long |Jumlah bayaran balik|
+|> repayId|string |ID pesanan bayaran balik|
+|> repayStatus|integer |Status, `1`: berjaya, `2`: sedang diproses, `3`: gagal|
+|> repayTime|long |Masa bayaran balik|
+|> repayType|integer |Jenis bayaran balik, `1`: dibayar balik oleh pengguna; `2`: dibayar balik melalui likuidasi; `3`: bayaran balik automatik; `4`: bayaran balik tertunggak; `5`: dibayar balik akibat penyahsenaraian; `6`: dibayar balik melalui likuidasi tertangguh; `7`: dibayar balik mengikut mata wang; `8`: pindah ke pinjaman fleksibel|
+|nextPageCursor |string |Rujuk parameter permintaan `cursor` |
+|nextPageCursor |string |Rujuk parameter permintaan `cursor` |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/crypto-loan-fixed/repayment-history?repayId=1780 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXXX
+X-BAPI-API-KEY: XXXXXXX
+X-BAPI-TIMESTAMP: 1752714738425
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "ok",
+    "result": {
+        "list": [
+            {
+                "details": [
+                    {
+                        "loanCurrency": "ETH",
+                        "loanId": "568",
+                        "repayAmount": "0.1"
+                    },
+                    {
+                        "loanCurrency": "ETH",
+                        "loanId": "571",
+                        "repayAmount": "1.4"
+                    }
+                ],
+                "loanCurrency": "ETH",
+                "repayAmount": "1.5",
+                "repayId": "1782",
+                "repayStatus": 1,
+                "repayTime": 1752717174353,
+                "repayType": 1
+            }
+        ],
+        "nextPageCursor": "1674"
+    },
+    "retExtInfo": {},
+    "time": 1752717183557
+}
+```

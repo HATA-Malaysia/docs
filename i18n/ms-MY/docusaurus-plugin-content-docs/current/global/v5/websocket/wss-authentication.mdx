@@ -1,0 +1,261 @@
+---
+title: Sambungan
+sidebar_label: Sambungan
+slug: /global/v5/ws/connect
+---
+
+**[Strim awam WebSocket](../websocket/public/orderbook#):**
+
+Spot: `wss://stream-global.hata.io/v5/public/spot`<br/>
+Perpetual USDT, USDC dan niaga hadapan USDT: `wss://stream-global.hata.io/v5/public/linear`<br/>
+Kontrak inverse: `wss://stream-global.hata.io/v5/public/inverse`<br/>
+Dagangan spread: `wss://stream-global.hata.io/v5/public/spread`<br/>
+Opsyen USDT/USDC: `wss://stream-global.hata.io/v5/public/option`
+
+**[Strim peribadi WebSocket](../websocket/private/order#):**
+`wss://stream-global.hata.io/v5/private`
+
+**[Kemasukan pesanan WebSocket](../websocket/trade/guideline#):**
+`wss://stream-global.hata.io/v5/trade` (Dagangan spread tidak disokong)
+
+**[Status sistem GET WebSocket](../websocket/system/system-status#):**
+`wss://stream-global.hata.io/v5/public/misc/status`
+
+:::tip Laraskan Tempoh Sambungan Peribadi Kekal Aktif
+Untuk strim peribadi dan kemasukan pesanan, anda boleh menetapkan tempoh sambungan kekal aktif dengan menambah parameter `max_active_time`. Nilai minimumnya ialah `30s` (30 saat) dan maksimumnya `600s` (10 minit). Anda juga boleh menggunakan `1m`, `2m` dan sebagainya untuk menetapkan tempoh dalam minit, contohnya <i>wss://stream-global.hata.io/v5/private?max_active_time=1m</i>.
+
+Secara umum, jika tiada pertukaran "ping-pong" dan pelayan tidak menghantar data strim, sambungan akan ditamatkan selepas 10 minit. Jika anda memerlukan tempoh yang berbeza, tetapkan `max_active_time`.
+
+Oleh sebab pemeriksaan dilakukan setiap 30 saat, masa pemutusan tidak semestinya tepat. Contohnya, jika anda menetapkan 45 saat dan kemas kini atau pertukaran ping-pong terakhir berlaku pada `2023-08-15 17:27:23`, sambungan mungkin terputus pada `2023-08-15 17:28:15`.
+:::
+
+## Pengesahan
+:::info
+Topik <b>awam</b> tidak memerlukan pengesahan. Bahagian berikut hanya terpakai kepada topik <b>peribadi</b>.
+:::
+
+<p>Lakukan pengesahan semasa mewujudkan sambungan.</p>
+<p>Nota: Jika anda menggunakan pustaka klien peringkat tinggi yang mengendalikan pengesahan, anda boleh mengabaikan kod ini.</p>
+
+```json
+{
+    "req_id": "10001", // optional
+    "op": "auth",
+    "args": [
+        "api_key",
+        1662350400000, // expires; is greater than your current timestamp
+        "signature"
+    ]
+}
+```
+
+
+
+> Contoh respons pengesahan yang berjaya
+
+```json
+{
+    "success": true,
+    "ret_msg": "",
+    "op": "auth",
+    "conn_id": "cejreaspqfh3sjdnldmg-p"
+}
+```
+
+:::note
+Contoh algoritma tandatangan boleh didapati di sini.
+:::
+
+:::caution
+Oleh sebab keadaan rangkaian, sambungan anda mungkin terputus pada bila-bila masa. Ikut arahan berikut supaya anda menerima mesej WebSocket tepat pada masanya:
+1. Kekalkan sambungan dengan [menghantar paket denyutan jantung](connect#how-to-send-the-heartbeat-packet)
+2. Sambung semula secepat mungkin jika sambungan terputus
+:::
+
+## Had IP
+* Jangan terlalu kerap menyambung dan memutuskan sambungan.
+* Jangan wujudkan lebih daripada 500 sambungan dalam 5 minit. Had ini dikira bagi setiap domain WebSocket.
+
+## Saluran awam - Had args
+Bagi satu sambungan awam, panjang tatasusunan "args" tidak boleh melebihi 21,000 aksara, sama ada untuk perpetual, niaga hadapan, opsyen atau Spot.
+* Untuk Spot, setiap permintaan langganan yang dihantar melalui satu sambungan boleh mengandungi sehingga 10 args
+* Untuk opsyen, satu sambungan boleh mengandungi sehingga 2000 args
+* Buat masa ini, tiada had args bagi niaga hadapan dan spread
+
+## Cara Menghantar Paket Denyutan Jantung
+
+> Cara menghantar
+
+```javascript
+// req_id is a customised ID, which is optional
+ws.send(JSON.stringify({"req_id": "100001", "op": "ping"}));
+```
+
+> Contoh mesej pong bagi saluran awam
+
+<Tabs>
+<TabItem value="spot" label="Spot">
+
+```json
+{
+    "success": true,
+    "ret_msg": "pong",
+    "conn_id": "0970e817-426e-429a-a679-ff7f55e0b16a",
+    "op": "ping"
+}
+```
+
+</TabItem>
+
+<TabItem value="future" label="Linear/Inverse">
+
+```json
+{
+    "success": true,
+    "ret_msg": "pong",
+    "conn_id": "465772b1-7630-4fdc-a492-e003e6f0f260",
+    "req_id": "",
+    "op": "ping"
+}
+```
+
+</TabItem>
+
+<TabItem value="option" label="Option/Spread">
+
+```json
+{
+    "args": [
+        "1672916271846"
+    ],
+    "op": "pong"
+}
+```
+
+</TabItem>
+</Tabs>
+
+> Contoh mesej pong bagi saluran peribadi
+
+```json
+{
+    "req_id": "test",
+    "op": "pong",
+    "args": [
+        "1675418560633"
+    ],
+    "conn_id": "cfcb4ocsvfriu23r3er0-1b"
+}
+```
+
+:::caution
+Untuk mengelakkan masalah rangkaian atau program, kami mengesyorkan agar anda menghantar paket denyutan jantung <code>ping</code> setiap <b>20</b> saat bagi mengekalkan sambungan WebSocket.
+:::
+
+## Cara Melanggan Topik
+### Memahami Penapis WebSocket
+
+Cara melanggan menggunakan penapis
+
+```json
+// Subscribing level 1 orderbook
+{
+    "req_id": "test", // optional
+    "op": "subscribe",
+    "args": [
+        "orderbook.1.BTCUSDT"
+    ]
+}
+```
+
+Langganan kepada berbilang simbol dan topik disokong.
+
+```json
+{
+    "req_id": "test", // optional
+    "op": "subscribe",
+    "args": [
+        "orderbook.1.BTCUSDT",
+        "publicTrade.BTCUSDT",
+        "orderbook.1.ETHUSDT"
+    ]
+}
+```
+
+### Memahami Penapis WebSocket: Nyahlanggan
+
+Anda boleh melanggan dan menyahlanggan topik secara dinamik tanpa memutuskan langganan WebSocket seperti berikut:
+
+```json
+{
+    "op": "unsubscribe",
+    "args": [
+        "publicTrade.ETHUSD"
+    ],
+    "req_id": "customised_id"
+}
+```
+
+## Memahami Respons Langganan
+> Contoh mesej respons langganan topik
+
+<Tabs>
+<TabItem value="private" label="Private">
+
+```json
+{
+    "success": true,
+    "ret_msg": "",
+    "op": "subscribe",
+    "conn_id": "cejreassvfrsfvb9v1a0-2m"
+}
+```
+
+</TabItem>
+
+<TabItem value="public-spot" label="Public Spot">
+
+```json
+{
+    "success": true,
+    "ret_msg": "subscribe",
+    "conn_id": "2324d924-aa4d-45b0-a858-7b8be29ab52b",
+    "req_id": "10001",
+    "op": "subscribe"
+}
+```
+
+</TabItem>
+
+<TabItem value="public-future" label="Linear/Inverse">
+
+```json
+{
+    "success": true,
+    "ret_msg": "",
+    "conn_id": "3cd84cb1-4d06-4a05-930a-2efe5fc70f0f",
+    "req_id": "",
+    "op": "subscribe"
+}
+```
+
+</TabItem>
+
+<TabItem value="public-option" label="Option/Spread">
+
+```json
+{
+    "success": true,
+    "conn_id": "aa01fbfffe80af37-00000001-000b37b9-7147f432704fd28c-00e1c172",
+    "data": {
+    "failTopics": [],
+    "successTopics": [
+        "orderbook.100.BTC-6JAN23-18000-C"
+    ]
+},
+    "type": "COMMAND_RESP"
+}
+```
+
+</TabItem>
+</Tabs>

@@ -1,0 +1,102 @@
+---
+title: Dapatkan Maklumat Kolam LP
+sidebar_label: Dapatkan Maklumat Kolam LP
+sidebar_position: 6
+---
+
+Dapatkan maklumat terperinci tentang kolam kecairan tertentu, termasuk APY, yuran, rizab token dan julat harga.
+
+:::info
+- Gunakan endpoint ini sebelum staking untuk memaparkan butiran lengkap kolam kepada pengguna
+- `poolAddress` mesti diperoleh daripada senarai kolam
+- **Had kadar:** 5 permintaan/saat (setiap pengguna), 5000 permintaan/saat (global)
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/alpha/lp/pool-info" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|poolAddress |**true** |string |Alamat kontrak kolam|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|poolAddress |string |Alamat kontrak kolam|
+|poolName |string |Nama kolam|
+|apy |string |Pulangan peratusan tahunan|
+|tvl |string |Jumlah nilai terkunci|
+|feeRate |string |Kadar yuran kolam, contohnya `"0.003"` = 0.3%|
+|token0Symbol |string |Simbol token0|
+|token0Reserve |string |Amaun rizab token0|
+|token1Symbol |string |Simbol token1|
+|token1Reserve |string |Amaun rizab token1|
+|priceRangeLower |string |Had bawah julat harga|
+|priceRangeUpper |string |Had atas julat harga|
+|currentPrice |string |Harga kolam semasa|
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/alpha/lp/pool-info HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1704067200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "poolAddress": "0x1234567890abcdef"
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "poolAddress": "0x1234567890abcdef",
+        "poolName": "ETH-USDC Pool",
+        "apy": "12.5",
+        "tvl": "1000000",
+        "feeRate": "0.003",
+        "token0Symbol": "ETH",
+        "token0Reserve": "500",
+        "token1Symbol": "USDC",
+        "token1Reserve": "1000000",
+        "priceRangeLower": "",
+        "priceRangeUpper": "",
+        "currentPrice": ""
+    },
+    "retExtInfo": {},
+    "time": 1704067200000
+}
+```
+

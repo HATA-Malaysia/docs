@@ -1,0 +1,129 @@
+---
+title: Dapatkan Sejarah Dagangan
+sidebar_label: Dapatkan Sejarah Dagangan (2 tahun)
+sidebar_position: 6.1
+---
+
+Semak rekod pelaksanaan dagangan pengguna, disusun mengikut `execTime` secara menurun.
+
+:::tip
+* Susunan item respons mungkin tidak tepat apabila 'execTime' sama; sebaiknya susun mengikut `execId+OrderId+leavesQty`.
+  Untuk menerima maklumat pelaksanaan masa nyata, gunakan [aliran websocket](../websocket/private/execution) (disyorkan).
+* Satu pesanan mungkin mempunyai beberapa pelaksanaan.
+* Anda boleh membuat pertanyaan mengikut symbol, baseCoin, orderId dan orderLinkId. Jika beberapa parameter diberikan, sistem mengikut keutamaan ini: orderId > orderLinkId > symbol > baseCoin. Selagi orderId atau orderLinkId diberikan, parameter lain akan diabaikan.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/execution/list" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|[category](../enum#category) |**true** |string |Jenis produk `spot`|
+|symbol |false |string |Nama simbol, seperti `BTCMYR`, huruf besar sahaja|
+|orderId |false |string |ID pesanan |
+|orderLinkId |false |string |ID pesanan yang ditetapkan pengguna|
+|baseCoin |false |string |Syiling asas, huruf besar sahaja|
+|startTime |false |integer |Cap masa mula (ms) <ul><li>Jika startTime dan endTime tidak diberikan, data 7 hari dikembalikan secara lalai</li><li>Jika hanya startTime diberikan, julatnya ialah startTime hingga startTime+7 hari</li><li>Jika hanya endTime diberikan, julatnya ialah endTime-7 hari hingga endTime<br/>Jika kedua-duanya diberikan, endTime - startTime mesti <= 7 hari</li></ul>|
+|endTime |false |integer |Cap masa tamat (ms)|
+|[execType](../enum#exectype) |false |string |Jenis pelaksanaan|
+|limit |false |integer |Had bilangan data setiap halaman. [`1`, `100`]. Lalai: `50`|
+|cursor |false |string |Kursor. Gunakan token `nextPageCursor` daripada respons untuk mendapatkan halaman seterusnya|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+| [category](../enum#category) | string  | Jenis produk|
+| list | array | Objek |
+|> symbol |string   |Nama simbol |
+|> orderId |string |ID pesanan |
+|> orderLinkId |string |ID pesanan yang ditetapkan pengguna|
+|> side |string |Arah transaksi. `Buy`,`Sell` |
+|> orderPrice |string |Harga pesanan |
+|> orderQty |string |Kuantiti pesanan |
+|> leavesQty |string |Baki kuantiti yang belum dilaksanakan|
+|> [createType](../enum#createtype) |string |Jenis pembuatan pesanan <li>Spot tidak mempunyai kunci ini</li> |
+|> [orderType](../enum#ordertype) |string |Jenis pesanan. `Market`,`Limit` |
+|> [stopOrderType](../enum#stopordertype) |string |Jenis pesanan henti. Jika bukan pesanan henti, mengembalikan `UNKNOWN` atau `""`|
+|> execFee |string  |Fi dagangan yang dikenakan. Rujuk panduan mata wang fi spot [di sini](../enum#spot-fee-currency-instruction) |
+|> execId |string |ID pelaksanaan |
+|> execPrice |string |Harga pelaksanaan |
+|> execQty |string |Kuantiti pelaksanaan |
+|> [execType](../enum#exectype) |string |Jenis pelaksanaan|
+|> execValue |string |Nilai pesanan yang dilaksanakan|
+|> execTime |string |Cap masa pelaksanaan (ms)  |
+|> feeCurrency |string |Mata wang fi dagangan |
+|> isMaker |boolean |Sama ada pesanan pembuat pasaran. `true`: pembuat, `false`: pengambil|
+|> feeRate |string |Kadar fi dagangan|
+|> markPrice |string |Harga penanda simbol semasa pelaksanaan|
+|> blockTradeId |string |ID dagangan blok Paradigm|
+|> closedSize |string |Saiz kedudukan yang ditutup |
+|> seq |long |Nombor urutan silang untuk mengaitkan setiap pelaksanaan dengan setiap kemas kini kedudukan<ul><li>seq sama bagi beberapa transaksi yang diselesaikan serentak</li><li>Simbol berbeza mungkin berkongsi seq yang sama; gunakan seq + symbol untuk mengenal pasti secara unik</li></ul>|
+|> extraFees |string |Maklumat kadar fi dagangan. Buat masa ini, data ini hanya dikembalikan bagi pengguna kyc=Indian, pesanan spot di laman Indonesia atau pesanan mata wang fiat spot di laman EU. Dalam keadaan lain, rentetan kosong dikembalikan. Enum: [feeType](../enum#extrafeesfeetype), [subFeeType](../enum#extrafeessubfeetype)
+|nextPageCursor |string |Rujuk parameter permintaan `cursor`|
+
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/execution/list?category=spot&limit=1 HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672283754132
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "nextPageCursor": "132766%3A2%2C132766%3A2",
+        "category": "spot",
+        "list": [
+            {
+                "symbol": "ETHMYR",
+                "orderType": "Market",
+                "orderLinkId": "",
+                "side": "Buy",
+                "orderId": "8c065341-7b52-4ca9-ac2c-37e31ac55c94",
+                "stopOrderType": "UNKNOWN",
+                "leavesQty": "0",
+                "execTime": "1672282722429",
+                "feeCurrency": "",
+                "isMaker": false,
+                "execFee": "0.071409",
+                "feeRate": "0.0006",
+                "execId": "e0cbe81d-0f18-5866-9415-cf319b5dab3b",
+                "blockTradeId": "",
+                "markPrice": "1183.54",
+                "execPrice": "1190.15",
+                "orderQty": "0.1",
+                "orderPrice": "1236.9",
+                "execValue": "119.015",
+                "execType": "Trade",
+                "execQty": "0.1",
+                "closedSize": "",
+                "extraFees": "",
+                "seq": 4688002127
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1672283754510
+}
+```

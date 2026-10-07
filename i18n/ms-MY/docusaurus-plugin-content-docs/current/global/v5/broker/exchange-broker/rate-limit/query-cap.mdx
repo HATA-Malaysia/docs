@@ -1,0 +1,89 @@
+---
+title: Dapatkan Had Maksimum Kadar
+sidebar_label: Dapatkan Had Maksimum Kadar
+sidebar_position: 3
+---
+
+> Had kadar API: 5 permintaan sesaat
+
+:::info
+* Dapatkan jumlah penggunaan had kadar dan had maksimum keseluruhan bagi entiti akaun broker pertukaran anda.
+* Hanya UID utama boleh memanggil endpoint ini.
+* Hanya akaun broker pertukaran boleh memanggil endpoint ini.
+* Jika anda tidak pernah memohon tetapan khusus melalui pengurus akaun, respons kosong dikembalikan.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/broker/apilimit/query-cap" />
+
+### Parameter Permintaan
+Tiada
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list |array |Objek|
+|> [bizType](/global/v5/enum#biztype) |string|Jenis perniagaan|
+|> totalRate |string|Jumlah penggunaan had kadar API merentas semua subakaun dan akaun utama |
+|> ebCap |string|Had kadar API peringkat entiti sesaat|
+|> uidCap |string|Had kadar API peringkat UID sesaat |
+
+### Contoh Permintaan
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/broker/apilimit/query-cap HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1728460942776
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 2
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "list": [
+            {
+                "ebCap": "900",
+                "uidCap": "100",
+                "totalRate": "825",
+                "bizType": "SPOT"
+            },
+            {
+                "ebCap": "900",
+                "uidCap": "100",
+                "totalRate": "760",
+                "bizType": "OPTIONS"
+            },
+            {
+                "ebCap": "900",
+                "uidCap": "100",
+                "totalRate": "760",
+                "bizType": "DERIVATIVES"
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1770610126806
+}
+```
+

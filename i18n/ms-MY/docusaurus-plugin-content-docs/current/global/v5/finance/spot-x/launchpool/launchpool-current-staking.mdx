@@ -1,0 +1,96 @@
+---
+title: Dapatkan Langganan Semasa Launchpool
+sidebar_label: Dapatkan Langganan Semasa Launchpool
+sidebar_position: 3
+---
+Dapatkan kedudukan langganan aktif pengguna yang disahkan bagi semua aktiviti Launchpool yang sedang berlangsung, termasuk ringkasan portfolio dalam USD dan butiran setiap kedudukan.
+
+:::info
+- Pengesahan diperlukan
+- Mengembalikan sehingga **30** kedudukan, merangkumi semua kedudukan langganan aktif tanpa pembahagian halaman
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/spot-x/launchpool/user/current-staking" />
+
+### Parameter Permintaan
+Tiada parameter permintaan diperlukan.
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|totalInvestmentUsd |string |Jumlah nilai dalam USD bagi semua kedudukan langganan aktif |
+|totalEarningsUsd |string |Jumlah nilai pendapatan terkumpul dalam USD bagi semua kedudukan |
+|todayEarningsUsd |string |Pendapatan hari ini bagi semua kedudukan, dalam USD |
+|list |array |Butiran langganan setiap kedudukan. Sehingga 30 item |
+|> stakeCoin |string |Syiling yang dilanggan dalam kedudukan ini |
+|> rewardCoin |string |Syiling yang diperoleh sebagai ganjaran |
+|> stakeAmount |string |Jumlah amaun yang sedang dilanggan |
+|> totalReward |string |Ganjaran terkumpul setakat ini |
+|> autoRedeemDate |string |Masa penebusan automatik, cap masa Unix dalam milisaat. Prinsipal dikembalikan secara automatik pada masa ini. Rentetan kosong jika tidak ditetapkan |
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/spot-x/launchpool/user/current-staking HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1705000000000
+X-BAPI-RECV-WINDOW: 5000
+X-BAPI-SIGN: XXXXX
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "totalInvestmentUsd": "15000.00",
+        "totalEarningsUsd": "120.50",
+        "todayEarningsUsd": "8.20",
+        "list": [
+            {
+                "stakeCoin": "USDT",
+                "rewardCoin": "BTC",
+                "stakeAmount": "10000",
+                "totalReward": "0.00120",
+                "autoRedeemDate": "1706745600000"
+            },
+            {
+                "stakeCoin": "MNT",
+                "rewardCoin": "BTC",
+                "stakeAmount": "50000",
+                "totalReward": "0.00050",
+                "autoRedeemDate": "1706745600000"
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1705000000000
+}
+```

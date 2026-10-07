@@ -1,0 +1,103 @@
+---
+title: Dapatkan Senarai Token Pembayaran
+sidebar_label: Dapatkan Senarai Token Pembayaran
+sidebar_position: 4
+---
+
+Dapatkan token pembayaran yang tersedia (contohnya USDT, USDC) dan kod token `CEX_<id>` masing-masing untuk dagangan atas rantaian.
+
+:::info
+- Memulangkan kod token berformat `CEX_<id>` yang digunakan oleh [Dapatkan Sebut Harga Dagangan](trade-quote) dan endpoint pelaksanaan
+- Setiap token pembayaran menyenaraikan rantaian yang disokong melalui `supportChains`
+- Untuk mendapatkan token atas rantaian yang boleh didagangkan, gunakan [Dapatkan Senarai Token Dagangan](biz-token-list)
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/alpha/trade/pay-token-list" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|chainCode |**true** |string |Kod rantaian blok, contohnya `SOL`, `MANTLE`|
+|tokenAddress |**true** |string |Alamat kontrak token pada rantaian yang dinyatakan|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|tokenCode |string |Kod token pembayaran berformat `CEX_<id>`. Gunakan dalam permintaan sebut harga dan pelaksanaan|
+|symbol |string |Simbol token, contohnya `USDT`, `USDC`|
+|tokenDecimals |integer |Ketepatan perpuluhan token|
+|tokenIconUrlDay |string |URL ikon token (mod cerah)|
+|tokenIconUrlNight |string |URL ikon token (mod gelap)|
+|limit |string |Amaun dagangan maksimum bagi token pembayaran ini|
+|supportChains |array |Kod rantaian blok yang disokong, contohnya `["ETH", "BSC", "SOL"]`|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/alpha/trade/pay-token-list HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1704067200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "chainCode": "SOL",
+    "tokenAddress": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": [
+        {
+            "tokenCode": "CEX_1",
+            "symbol": "USDT",
+            "tokenDecimals": 6,
+            "tokenIconUrlDay": "https://example.com/usdt-day.png",
+            "tokenIconUrlNight": "https://example.com/usdt-night.png",
+            "limit": "50000",
+            "supportChains": ["ETH", "BSC", "SOL", "TRX"]
+        },
+        {
+            "tokenCode": "CEX_2",
+            "symbol": "USDC",
+            "tokenDecimals": 6,
+            "tokenIconUrlDay": "https://example.com/usdc-day.png",
+            "tokenIconUrlNight": "https://example.com/usdc-night.png",
+            "limit": "50000",
+            "supportChains": ["ETH", "SOL", "BASE"]
+        }
+    ],
+    "retExtInfo": {},
+    "time": 1704067200000
+}
+```
+

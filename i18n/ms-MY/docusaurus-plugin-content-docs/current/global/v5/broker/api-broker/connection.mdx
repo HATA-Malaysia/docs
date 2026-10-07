@@ -1,0 +1,77 @@
+---
+title: Sambungan Khusus Broker
+sidebar_label: Sambungan Khusus Broker
+---
+
+Sambungan Khusus Broker ialah penyelesaian sambungan khusus untuk broker yang diluluskan dan pengguna API bervolum tinggi yang layak. Ia menyediakan akses API yang lebih pantas dan boleh dipercayai dalam persekitaran dagangan yang sensitif terhadap kependaman.
+
+Perkhidmatan ini menggunakan penghalaan khusus dan infrastruktur yang dioptimumkan untuk meningkatkan kestabilan sambungan, mengurangkan turun naik kependaman serta menyokong pelaksanaan yang konsisten sewaktu trafik tinggi.
+
+## Kelebihan
+
+- Kependaman lebih rendah dan stabil berbanding laluan API awam yang dikongsi.
+- Pelaksanaan yang lebih konsisten untuk membuat, meminda dan membatalkan pesanan.
+- Penghantaran data tolakan WebSocket peribadi yang lebih baik.
+- Akses lebih baik kepada data pasaran berkependaman rendah sewaktu trafik tinggi.
+- Menyokong aliran kerja kemasukan pesanan dan data pasaran SBE.
+
+## Produk dan laluan yang disokong
+
+Sambungan Khusus Broker menyokong Spot, Niaga Hadapan Linear, Niaga Hadapan Inverse dan Opsyen.
+
+| Versi | Laluan |
+| --- | --- |
+| V5 | `/v5/private/*` |
+| V5 | `/v5/private-sbe/*` |
+| V5 | `/v5/trade` |
+| V5 | `/v5/trade-sbe` |
+| V5 | `/v5/public/*` |
+| V5 | `/v5/public-sbe/*` |
+
+Gunakan nama hos khusus yang diberikan oleh Hata dengan struktur laluan WebSocket V5 yang sama:
+
+```text
+wss://{dedicated hostname}/v5/trade
+wss://{dedicated hostname}/v5/private
+wss://{dedicated hostname}/v5/public-sbe/linear
+```
+
+## Kelayakan
+
+Sambungan Khusus Broker tersedia untuk broker yang diluluskan dan pengguna API bervolum tinggi yang layak.
+
+Pemohon mesti memenuhi sekurang-kurangnya satu syarat berikut:
+
+- Volum dagangan Spot bulanan sebanyak 10,000,000 USDT atau nilai setara.
+- Volum dagangan Derivatif bulanan sebanyak 500,000,000 USDT atau nilai setara.
+- Sekurang-kurangnya 60 pengguna yang dirujuk.
+
+Jika ada pertanyaan tentang kelayakan broker, hubungi `broker_program@hata.com`.
+
+## Proses permohonan
+
+Selepas mendapat kelulusan Pengurus Akaun Broker anda, hubungi `api_services@hata.com` atau kumpulan sokongan broker khusus anda dengan maklumat berikut:
+
+- Nama entiti
+- UID utama
+- Anggaran daya pemprosesan API
+- Alamat IP atau julat CIDR, sehingga 10 entri
+
+Permohonan lazimnya disemak dalam tempoh 3 hari bekerja.
+
+## Langkah integrasi
+
+1. Sahkan produk dan laluan V5 yang akan dihalakan oleh sistem anda melalui sambungan khusus.
+2. Sediakan alamat IP sumber atau julat CIDR yang digunakan oleh infrastruktur produksi anda.
+3. Hantar butiran permohonan melalui Pengurus Akaun Broker anda, `api_services@hata.com`, atau kumpulan sokongan broker khusus anda.
+4. Selepas diluluskan, gantikan nama hos awam dengan nama hos khusus yang diberikan oleh Hata bagi laluan yang disokong.
+5. Kekalkan logik pengesahan, tandatangan, percubaan semula dan sambungan semula yang diperlukan oleh setiap laluan API V5 standard.
+6. Pantau perubahan kependaman, tingkah laku sambungan semula, penghantaran data tolakan peribadi dan konsistensi aliran kerja pesanan selepas migrasi.
+
+## Nota operasi
+
+- Rahsiakan nama hos khusus yang diberikan.
+- Kemas kini senarai IP dibenarkan sebelum menukar IP keluar persekitaran produksi.
+- Halakan laluan yang tidak disokong melalui nama hos API standard.
+- Untuk penyediaan OAuth broker, rujuk [Panduan Integrasi OAuth](./guidance).
+

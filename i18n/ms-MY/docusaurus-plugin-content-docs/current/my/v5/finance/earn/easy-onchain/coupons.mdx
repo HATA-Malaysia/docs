@@ -1,0 +1,122 @@
+---
+title: Dapatkan Senarai Kupon
+sidebar_label: Dapatkan Senarai Kupon
+sidebar_position: 8
+---
+:::info
+* Pengesahan diperlukan.
+* **Had Kadar:** 10 permintaan/s (UID)
+:::
+
+Dapatkan kupon kadar faedah (`interestCards`) dan kad ganjaran Aset Dual (`awardCards`, contohnya dana percubaan / baucar tanpa kos) pengguna bagi kategori produk yang diberikan.
+
+Kupon yang dipulangkan merangkumi semua status: `InUse`, `NotUse`, `Expired` dan `AlreadyUsed`.
+
+Untuk menggunakan kupon semasa membuat pesanan, berikan `awardId` dan `specCode` kupon dalam medan `interestCard` bagi permintaan buat pesanan yang berkaitan:
+- `FlexibleSaving` → [Langganan / Penebusan](./create-order)
+- `DualAssets` → Buat Pesanan
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/coupons" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|category|**true**|string|Kategori produk: `FlexibleSaving`, `DualAssets`|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|interestCards|array|Senarai kupon kadar faedah|
+|> awardId|integer|ID unik kupon|
+|> specCode|string|Kod spesifikasi kupon|
+|> coin|string|Nama syiling, contohnya `USDT`, `BTC`|
+|> apy|string|Kadar APY bonus dalam bentuk rentetan perpuluhan, contohnya `"0.03"` = 3%|
+|> duration|integer|Tempoh sah kupon (hari)|
+|> claimedAt|integer|Masa tuntutan (saat Unix)|
+|> expireAt|integer|Masa tamat tempoh (saat Unix)|
+|> usedAt|integer|Masa penggunaan (saat Unix); `0` jika belum digunakan|
+|> status|string|Status kupon. `InUse`: sedang digunakan, `NotUse`: telah dituntut tetapi belum digunakan, `Expired`: tamat tempoh tanpa digunakan, `AlreadyUsed`: telah digunakan dan diselesaikan|
+|> currentPnl|string|Faedah bonus yang telah terkumpul setakat ini|
+|> limitPnl|string|Had maksimum faedah bonus|
+|> positionEffectiveAmount|string|Amaun prinsipal berkuat kuasa untuk pengiraan bonus|
+|> productId|integer|ID produk yang dipautkan; diisi untuk `InUse` / `AlreadyUsed`, selain itu `0`|
+|> category|string|Kategori produk yang boleh menggunakan kupon: `FlexibleSaving`, `DualAssets`|
+|awardCards|array|Senarai kad ganjaran Aset Dual (dana percubaan / baucar tanpa kos)|
+|> awardId|integer|ID unik kad ganjaran|
+|> specCode|string|Kod spesifikasi kad ganjaran|
+|> claimedAt|integer|Masa tuntutan (saat Unix)|
+|> usedAt|integer|Masa penggunaan (saat Unix); `0` jika belum digunakan|
+|> expireAt|integer|Masa tamat tempoh (saat Unix)|
+|> status|string|Status kad. Makna yang sama seperti `interestCards > status`|
+|> amount|string|Amaun dana percubaan / baucar tanpa kos|
+|> limitPnlPercentage|string|Had peratusan untung rugi, contohnya `"0.23"` = 23%|
+|> baseCoin|string|Nama syiling asas|
+|> quoteCoin|string|Nama syiling sebut harga|
+|> direction|integer|Arah Aset Dual: `1` = BuyLow, `2` = SellHigh|
+|> category|string|Kategori produk yang boleh menggunakan kad: `FlexibleSaving`, `DualAssets`|
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/earn/coupons?category=FlexibleSaving HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1759983699446
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "interestCards": [
+            {
+                "awardId": 1001,
+                "specCode": "FS_APY_3PCT_30D",
+                "coin": "USDT",
+                "apy": "0.03",
+                "duration": 30,
+                "claimedAt": 1759900800,
+                "expireAt": 1762492800,
+                "usedAt": 0,
+                "status": "NotUse",
+                "currentPnl": "0",
+                "limitPnl": "100",
+                "positionEffectiveAmount": "0",
+                "productId": 0,
+                "category": "FlexibleSaving"
+            }
+        ],
+        "awardCards": []
+    },
+    "retExtInfo": {},
+    "time": 1759983699446
+}
+```

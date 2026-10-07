@@ -1,0 +1,87 @@
+---
+title: Dapatkan Pinjaman Belum Selesai
+sidebar_label: Dapatkan Pinjaman Belum Selesai
+sidebar_position: 6
+---
+Semak pinjaman anda yang masih berjalan.
+> Kebenaran: "Spot trade"
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/crypto-loan/ongoing-orders" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|orderId|false|string|ID pesanan pinjaman|
+|loanCurrency|false|string|Nama syiling pinjaman|
+|collateralCurrency|false|string|Nama syiling cagaran|
+|loanTermType|false|string|<ul><li>`1`: tempoh tetap; apabila menyemak jenis ini, `loanTerm` mesti diisi</li><li>`2`: tempoh fleksibel</li></ul>Secara lalai, semua jenis disemak|
+|loanTerm|false|string|`7`, `14`, `30`, `90`, `180` hari; terpakai apabila `loanTermType`=1|
+|limit |false |string |Had bilangan data setiap halaman. [`1`, `100`]. Lalai: `10`|
+|cursor |false |string |Kursor. Gunakan token `nextPageCursor` daripada respons untuk mendapatkan halaman seterusnya|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list|array|Objek|
+|> collateralAmount|string|Jumlah cagaran|
+|> collateralCurrency|string |Syiling cagaran|
+|> currentLTV|string |LTV semasa|
+|> expirationTime|string |Masa tamat tempoh pinjaman; `""` bagi pinjaman fleksibel|
+|> hourlyInterestRate|string |Kadar faedah sejam <ul><li>Bagi pinjaman fleksibel, ini ialah kadar faedah masa nyata</li><li>Bagi pinjaman tempoh tetap, ini ialah kadar faedah tempoh tetap</li></ul>|
+|> loanCurrency|string |Syiling pinjaman|
+|> loanTerm|string |Tempoh pinjaman: `7`, `14`, `30`, `90`, `180` hari; `""` bagi pinjaman fleksibel|
+|> orderId|string |ID pesanan pinjaman|
+|> residualInterest|string |Faedah belum dibayar|
+|> residualPenaltyInterest|string |Faedah penalti belum dibayar|
+|> totalDebt|string |Prinsipal belum dibayar|
+|nextPageCursor |string |Rujuk parameter permintaan `cursor` |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/crypto-loan/ongoing-orders?orderId=1793683005081680384 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1728630979731
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "request.success",
+    "result": {
+        "list": [
+            {
+                "collateralAmount": "0.0964687",
+                "collateralCurrency": "BTC",
+                "currentLTV": "0.4161",
+                "expirationTime": "1731149999000",
+                "hourlyInterestRate": "0.0000010633",
+                "loanCurrency": "USDT",
+                "loanTerm": "30",
+                "orderId": "1793683005081680384",
+                "residualInterest": "0.04016",
+                "residualPenaltyInterest": "0",
+                "totalDebt": "1888.005198"
+            }
+        ],
+        "nextPageCursor": ""
+    },
+    "retExtInfo": {},
+    "time": 1728630980861
+}
+```

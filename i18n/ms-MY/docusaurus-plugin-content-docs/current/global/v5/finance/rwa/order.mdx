@@ -1,0 +1,87 @@
+---
+title: Dapatkan Senarai Pesanan
+sidebar_label: Dapatkan Senarai Pesanan
+sidebar_position: 4
+---
+
+:::info
+* Berikan `orderId` atau `orderLinkId` sahaja untuk carian tepat; penapis lain akan diabaikan.
+* Bagi senarai berhalaman: `startTime` lalai kepada 7 hari lalu dan `endTime` kepada masa semasa. Data paling awal yang boleh diakses ialah 180 hari lalu.
+* **Had kadar:** 10 permintaan/s (UID)
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/rwa/order" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|orderId|false|string|ID pesanan sistem untuk carian tepat (keutamaan tertinggi)|
+|orderLinkId|false|string|ID pesanan tersuai pengguna untuk carian tepat (digunakan apabila `orderId` kosong)|
+|orderType|false|string|Tapis mengikut jenis pesanan: `Stake`, `Redeem`|
+|productId|false|integer|Tapis mengikut ID produk|
+|startTime|false|integer|Cap masa mula (saat Unix). Lalai: 7 hari lalu; paling awal: 180 hari lalu|
+|endTime|false|integer|Cap masa tamat (saat Unix). Lalai: masa semasa|
+|limit|false|integer|Bilangan rekod setiap halaman. Lalai: `20`, maksimum: `50`|
+|cursor|false|string|Kursor pembahagian halaman. Gunakan `nextPageCursor` daripada respons sebelumnya|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|list|array|Senarai pesanan|
+|> orderId|string|ID pesanan sistem|
+|> orderLinkId|string|Kunci idempotensi tersuai pengguna|
+|> orderType|string|Jenis pesanan: `Stake`, `Redeem`|
+|> productId|integer|ID produk|
+|> coin|string|Syiling penyelesaian|
+|> stakeAmount|string|Amaun langganan (hanya untuk pesanan Stake)|
+|> redeemShares|string|Bilangan unit ditebus (hanya untuk pesanan Redeem)|
+|> status|string|Status pesanan: `Processing`, `Success`, `Failed`|
+|> accountType|string|Akaun sumber/destinasi: `FUND`, `UNIFIED`|
+|> createdTime|integer|Cap masa pesanan dibuat (saat Unix)|
+|> updatedTime|integer|Cap masa kemas kini terakhir (saat Unix)|
+|> settledShares|string|Bilangan unit akhir yang disahkan (hanya untuk pesanan Stake yang berjaya)|
+|> settledAmount|string|Amaun akhir yang diselesaikan (hanya untuk pesanan Redeem yang berjaya)|
+|nextPageCursor|string|Kursor halaman seterusnya; rentetan kosong menandakan halaman terakhir|
+
+---
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/rwa/order?orderType=Stake&limit=20 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1710691200000
+X-BAPI-RECV-WINDOW: 5000
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "list": [
+            {
+                "orderId": "550e8400-e29b-41d4-a716-446655440000",
+                "orderLinkId": "my-stake-001",
+                "orderType": "Stake",
+                "productId": 1001,
+                "coin": "USDC",
+                "stakeAmount": "100",
+                "status": "Success",
+                "accountType": "FUND",
+                "createdTime": 1710691200,
+                "updatedTime": 1710694800,
+                "settledShares": "97.560975"
+            }
+        ],
+        "nextPageCursor": "eyJpZCI6MTIzNDU2fQ=="
+    },
+    "retExtInfo": {},
+    "time": 1710691200000
+}
+```

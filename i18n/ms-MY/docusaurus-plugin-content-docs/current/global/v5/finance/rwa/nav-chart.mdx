@@ -1,0 +1,63 @@
+---
+title: Dapatkan Carta NAV
+sidebar_label: Dapatkan Carta NAV
+sidebar_position: 5
+---
+
+:::info
+* Pengesahan tidak diperlukan.
+* `startTime` lalai kepada 7 hari sebelum `endTime`. `endTime` lalai kepada masa semasa.
+* Julat masa (`endTime - startTime`) tidak boleh melebihi 180 hari.
+* **Had kadar:** 20 permintaan/s (IP)
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/rwa/nav-chart" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|productId|**true**|integer|ID produk|
+|startTime|false|integer|Cap masa mula (saat Unix). Lalai: `endTime - 7 days`|
+|endTime|false|integer|Cap masa tamat (saat Unix). Lalai: masa semasa|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|productId|integer|ID produk|
+|list|array|Titik data NAV mengikut tarikh menaik|
+|> date|string|Tarikh dalam format `YYYY-MM-DD` (UTC)|
+|> nav|string|NAV (nilai aset bersih seunit) pada tarikh tersebut|
+
+---
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/rwa/nav-chart?productId=1001 HTTP/1.1
+Host: api-global.hata.io
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "productId": 1001,
+        "list": [
+            {
+                "date": "2024-03-10",
+                "nav": "1.024"
+            },
+            {
+                "date": "2024-03-11",
+                "nav": "1.025"
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1710691200000
+}
+```

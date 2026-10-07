@@ -1,0 +1,111 @@
+---
+title: Dapatkan Maklumat Kontrak Pinjaman
+sidebar_label: Dapatkan Maklumat Kontrak Pinjaman
+sidebar_position: 7
+---
+> Kebenaran: "Spot trade"<br/>
+> Had kadar UID: 5 permintaan / saat
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/crypto-loan-fixed/borrow-contract-info" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|orderId|false|string|ID pesanan pinjaman|
+|loanId|false|string|ID pinjaman|
+|orderCurrency|false|string|Nama syiling pinjaman|
+|term |false |string|Tempoh tetap `7`: 7 hari; `14`: 14 hari; `30`: 30 hari; `90`: 90 hari; `180`: 180 hari|
+|limit |false |string |Had bilangan data setiap halaman. [`1`, `100`]. Lalai: `10`|
+|cursor |false |string |Kursor. Gunakan token `nextPageCursor` daripada respons untuk mendapatkan halaman seterusnya dalam set hasil|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list|array|Objek|
+|> annualRate|string |Kadar tahunan bagi pinjaman|
+|> autoRepay|string |Tidak digunakan lagi. `"true"`: aktifkan bayaran balik automatik, lalai; `"false"`: nyahaktifkan bayaran balik automatik|
+|> borrowCurrency|string |Syiling pinjaman|
+|> borrowTime|string |Cap masa pesanan pinjaman|
+|> interestPaid|string |Faedah yang telah dibayar|
+|> loanId|string |ID kontrak pinjaman|
+|> orderId|string |ID pesanan pinjaman|
+|> repaymentTime|string |Masa untuk membayar balik|
+|> residualPenaltyInterest|string |Faedah yang belum dibayar|
+|> residualPrincipal|string |Pokok yang belum dibayar|
+|> status|integer |Status pesanan pinjaman `1`: belum dibayar balik; `2`: dibayar balik sepenuhnya; `3`: tertunggak|
+|> term|string |Tempoh tetap `7`: 7 hari; `14`: 14 hari; `30`: 30 hari; `90`: 90 hari; `180`: 180 hari|
+|> repayType |string |`1`: Bayaran balik automatik; `2`: Pindah ke pinjaman fleksibel; `0`: Tiada bayaran balik automatik. Serasi dengan pesanan sedia ada;|
+|nextPageCursor |string |Rujuk parameter permintaan `cursor` |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/crypto-loan-fixed/borrow-contract-info?orderCurrency=ETH HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1752652691909
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "ok",
+    "result": {
+        "list": [
+            {
+                "annualRate": "0.022",
+                "autoRepay": "true",
+                "borrowCurrency": "ETH",
+                "borrowTime": "1752633756068",
+                "interestPaid": "0.002531506849315069",
+                "loanId": "571",
+                "orderId": "13007",
+                "repayType": "1",
+                "repaymentTime": "1755225756068",
+                "residualPenaltyInterest": "0",
+                "residualPrincipal": "1.4",
+                "status": 1,
+                "term": "30"
+            },
+            {
+                "annualRate": "0.022",
+                "autoRepay": "true",
+                "borrowCurrency": "ETH",
+                "borrowTime": "1752633696068",
+                "interestPaid": "0.00018082191780822",
+                "loanId": "570",
+                "orderId": "13007",
+                "repayType": "1",
+                "repaymentTime": "1755225696068",
+                "residualPenaltyInterest": "0",
+                "residualPrincipal": "0.1",
+                "status": 1,
+                "term": "30"
+            }
+        ],
+        "nextPageCursor": "568"
+    },
+    "retExtInfo": {},
+    "time": 1752652692603
+}
+```

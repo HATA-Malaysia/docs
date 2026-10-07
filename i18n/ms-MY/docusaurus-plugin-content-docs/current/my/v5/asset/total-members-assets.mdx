@@ -1,0 +1,110 @@
+---
+title: Dapatkan Jumlah Aset Semua Ahli
+sidebar_label: Dapatkan Jumlah Aset Semua Ahli
+sidebar_position: 15
+---
+
+Semak jumlah aset merentas semua akaun ahli (induk dan subakaun), dengan pilihan penilaian dalam mata wang tertentu.
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/asset/total-members-assets" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|coin |false |string |Nama mata wang, contohnya `BTC`, `MYR`. Jika tidak dinyatakan, lalainya ialah `BTC`. Jika dinyatakan, jumlah aset dinilai dalam mata wang ini|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|total |string |Jumlah nilai aset |
+|quoteTotal |string |Jumlah nilai aset dalam mata wang penilaian |
+|stat |integer |Sama ada berlaku pengecualian ketika meminta data perkhidmatan hiliran. `0`: normal, selain sifar: berlaku pengecualian |
+|list |array&lt;object&gt; |Senarai aset akaun |
+|> uid |long |ID pengguna |
+|> isM |boolean |Sama ada ini akaun induk. Hanya dikembalikan bagi **akaun induk** |
+|> type |integer |Jenis subakaun. Hanya dikembalikan bagi **subakaun**. `1`: subakaun biasa, `2`: subakaun MT4, `3`: subakaun Bot Dagangan, `4`: subakaun ketua dagangan salinan, `5`: subakaun pengikut dagangan salinan, `6`: subakaun jagaan, `7`: subakaun jagaan dana, `8`: subakaun demo, `9`: subakaun Copy Pro, `10`: subakaun pengikut MT5, `11`: subakaun vendor Earn, `12`: subakaun dana Earn |
+|> stat |integer |Sama ada berlaku pengecualian ketika meminta data perkhidmatan hiliran. `0`: normal, selain sifar: berlaku pengecualian |
+|> origb |string |Baki asal dalam MYR |
+|> quoteb |string |Baki dalam mata wang penilaian (mata wang yang dinyatakan dalam parameter permintaan) |
+|> items |array&lt;object&gt; |Pecahan mengikut jenis subakaun |
+|>> type |string |Jenis akaun, contohnya `ACCOUNT_TYPE_FUND`, `ACCOUNT_TYPE_UNIFIED` |
+|>> origb |string |Baki asal dalam MYR |
+|>> quoteb |string |Baki dalam mata wang penilaian (mata wang yang dinyatakan dalam parameter permintaan) |
+|>> stat |integer |Sama ada berlaku pengecualian ketika meminta data perkhidmatan hiliran. `0`: normal, selain sifar: berlaku pengecualian |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/asset/total-members-assets?coin=BTC HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1773230920000
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "Success",
+    "result": {
+        "total": "7369376.9136310276027477088095516543224115696",
+        "stat": 0,
+        "quoteTotal": "126.18796084984636306",
+        "list": [
+            {
+                "origb": "7252396.5385745423203887154762334543224115696",
+                "uid": 1001796602,
+                "isM": true,
+                "stat": 0,
+                "items": [
+                    {
+                        "origb": "7180203.788461284230524983",
+                        "stat": 0,
+                        "type": "ACCOUNT_TYPE_FUND",
+                        "quoteb": "122.948695007898702577"
+                    },
+                    {
+                        "origb": "17.467024256661260423",
+                        "stat": 0,
+                        "type": "ACCOUNT_TYPE_UNIFIED",
+                        "quoteb": "0.000299092881107213"
+                    },
+                    {
+                        "origb": "17920.161",
+                        "stat": 0,
+                        "type": "ACCOUNT_TYPE_CONTRACT",
+                        "quoteb": "0.306782556651556862"
+                    }
+                ]
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1773230927614
+}
+```

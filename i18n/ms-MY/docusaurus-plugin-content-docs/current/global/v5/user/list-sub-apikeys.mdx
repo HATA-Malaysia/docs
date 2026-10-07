@@ -1,0 +1,132 @@
+---
+title: Dapatkan Semua Kunci API Subakaun
+sidebar_label: Dapatkan Semua Kunci API Subakaun
+sidebar_position: 5.4
+---
+Dapatkan maklumat semua kunci API bagi suatu Sub UID.
+
+:::tip
+* Sebarang kebenaran boleh mengakses titik akhir ini
+* Hanya akaun induk boleh memanggil titik akhir ini
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/user/sub-apikeys" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|subMemberId |**true** |string |Sub UID|
+|limit |false |integer |Had bilangan rekod setiap halaman. [`1`, `20`]. Lalai: `20` |
+|cursor |false |string |Kursor. Gunakan token `nextPageCursor` daripada respons untuk mendapatkan halaman seterusnya|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|result |array |Objek|
+|> id |string |ID unik. Untuk kegunaan dalaman|
+|> ips |array&#60;string&#62; |IP yang dipautkan|
+|> apiKey |string |Kunci API |
+|> note |string |Catatan |
+|> status |integer |`1`: kekal, `2`: tamat tempoh, `3`: masih sah, `4`: akan tamat tempoh tidak lama lagi (kurang daripada 7 hari) |
+|> expiredAt |datetime |Tarikh luput kunci API. Hanya bagi kunci API tanpa IP yang dipautkan atau jika kata laluan telah diubah|
+|> createdAt |datetime |Tarikh kunci API dicipta |
+|> type |integer |Jenis kunci API. `1`: peribadi, `2`: disambungkan ke aplikasi pihak ketiga |
+|> permissions |Object |Jenis kebenaran |
+|>> ContractTrade |array |Kebenaran dagangan kontrak `Order`, `Position` |
+|>> Spot |array |Kebenaran dagangan spot `SpotTrade` |
+|>> Wallet |array |Kebenaran dompet `AccountTransfer`, `SubMemberTransferList` |
+|>> Options |array |Kebenaran Kontrak USDC. Menyokong dagangan opsyen dan perpetual USDC. `OptionsTrade` |
+|>> Derivatives |array |`DerivativesTrade` |
+|>> Exchange |array |Kebenaran penukaran `ExchangeHistory` |
+|>> Earn |array |Kebenaran produk Earn `Earn` |
+|>> Affiliate |array |Tidak terpakai kepada subakaun, sentiasa `[]` |
+|>> BlockTrade |array |Tidak terpakai kepada subakaun, sentiasa `[]`|
+|>> CopyTrading |array |**Usang**, sentiasa `[]`|
+|> secret |string |Sentiasa `"******"` |
+|> readOnly |boolean |`true`, `false`|
+|> deadlineDay |integer |Baki hari sah kunci API. Hanya bagi kunci API tanpa IP yang dipautkan atau jika kata laluan telah diubah |
+|> flag |string |Jenis kunci API |
+|nextPageCursor |string |Rujuk parameter permintaan `cursor` |
+
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/user/sub-apikeys?subMemberId=100400345 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1699515251088
+X-BAPI-RECV-WINDOW: 5000
+X-BAPI-SIGN: XXXXXX
+Content-Type: application/json
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "result": [
+            {
+                "id": "24828209",
+                "ips": [
+                    "*"
+                ],
+                "apiKey": "XXXXXX",
+                "note": "UTA",
+                "status": 3,
+                "expiredAt": "2023-12-01T02:36:06Z",
+                "createdAt": "2023-08-25T06:42:39Z",
+                "type": 1,
+                "permissions": {
+                    "ContractTrade": [
+                        "Order",
+                        "Position"
+                    ],
+                    "Spot": [
+                        "SpotTrade"
+                    ],
+                    "Wallet": [
+                        "AccountTransfer",
+                        "SubMemberTransferList"
+                    ],
+                    "Options": [
+                        "OptionsTrade"
+                    ],
+                    "Derivatives": [
+                        "DerivativesTrade"
+                    ],
+                    "CopyTrading": [],
+                    "BlockTrade": [],
+                    "Exchange": [
+                        "ExchangeHistory"
+                    ],
+                    "Affiliate": [],
+                    "Earn": []
+                },
+                "secret": "******",
+                "readOnly": false,
+                "deadlineDay": 21,
+                "flag": "hmac"
+            }
+        ],
+        "nextPageCursor": ""
+    },
+    "retExtInfo": {},
+    "time": 1699515251698
+}
+```

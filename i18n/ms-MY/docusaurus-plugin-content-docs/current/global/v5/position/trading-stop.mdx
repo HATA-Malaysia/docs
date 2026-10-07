@@ -1,0 +1,103 @@
+---
+title: Tetapkan Henti Dagangan
+sidebar_label: Tetapkan Henti Dagangan
+sidebar_position: 4
+---
+
+Tetapkan ambil untung, henti rugi atau henti menjejak bagi kedudukan.
+
+:::tip
+Parameter ini akan menyebabkan sistem membuat pesanan bersyarat secara dalaman. Sistem membatalkan pesanan tersebut jika kedudukan ditutup dan melaraskan kuantiti mengikut saiz kedudukan terbuka.
+:::
+
+:::info
+Fungsi TP/SL versi baharu menyokong pesanan TP/SL bagi keseluruhan kedudukan mahupun sebahagian kedudukan.
+* Pesanan TP/SL keseluruhan kedudukan: API ini boleh mengubah parameter pesanan TP/SL sedia ada.
+* Pesanan TP/SL sebahagian kedudukan: API ini hanya boleh menambah pesanan TP/SL sebahagian kedudukan.
+:::
+
+:::note
+Dalam fungsi TP/SL versi baharu, jika API ini dipanggil untuk mengubah ambil untung atau henti rugi pada satu sisi
+bagi pesanan TP/SL sedia ada pada kedudukan yang dipegang, hubungan antara pasangan pesanan tp/sl akan terputus.
+Ini bermaksud panggilan API pembatalan menggunakan ID pesanan tp/sl hanya membatalkan pesanan pada satu sisi yang berkenaan,
+sama ada ID pesanan ambil untung atau henti rugi.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/position/trading-stop" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|[category](../enum#category) |**true** |string |Jenis produk `linear`, `inverse`, `option`|
+|symbol |**true** |string |Nama simbol, seperti `BTCUSDT`, huruf besar sahaja|
+|tpslMode |**true** |string |Mod TP/SL<ul><li>`Full`: TP/SL seluruh kedudukan; opsyen hanya menyokong "tpslMode"=`Full`</li><li>`Partial`: TP/SL sebahagian kedudukan</li></ul>|
+|[positionIdx](../enum#positionidx) |true |integer |Digunakan untuk mengenal pasti kedudukan dalam mod kedudukan berbeza. <ul><li>`0`: mod sehala</li><li>`1`: sisi Buy mod lindung nilai</li><li>`2`: sisi Sell mod lindung nilai</li> </ul>|
+|takeProfit |false |string |Tidak boleh kurang daripada 0; 0 bermaksud batalkan TP |
+|stopLoss |false |string |Tidak boleh kurang daripada 0; 0 bermaksud batalkan SL |
+|trailingStop |false |string |Henti menjejak berdasarkan jarak harga. Tidak boleh kurang daripada 0; 0 bermaksud batalkan TS |
+|[tpTriggerBy](../enum#triggerby) |false |string |Jenis harga pencetus ambil untung |
+|[slTriggerBy](../enum#triggerby) |false |string |Jenis harga pencetus henti rugi|
+|activePrice |false |string |Harga pencetus henti menjejak. Henti menjejak dicetuskan **hanya** apabila harga ini dicapai |
+|tpSize |false |string |Saiz ambil untung<br/>Terpakai kepada mod TP/SL sebahagian; ambil perhatian bahawa nilai tpSize dan slSize mesti sama |
+|slSize |false |string |Saiz henti rugi<br/>Terpakai kepada mod TP/SL sebahagian; ambil perhatian bahawa nilai tpSize dan slSize mesti sama |
+|tpLimitPrice |false |string |Harga pesanan had apabila harga ambil untung dicetuskan. Hanya terpakai jika tpslMode=Partial dan tpOrderType=Limit|
+|slLimitPrice |false |string |Harga pesanan had apabila harga henti rugi dicetuskan. Hanya terpakai jika tpslMode=Partial dan slOrderType=Limit|
+|tpOrderType |false |string |Jenis pesanan apabila ambil untung dicetuskan. `Market` (lalai), `Limit`<br/>Bagi tpslMode=Full, hanya tpOrderType="Market" disokong|
+|slOrderType |false |string |Jenis pesanan apabila henti rugi dicetuskan. `Market` (lalai), `Limit`<br/>Bagi tpslMode=Full, hanya slOrderType="Market" disokong|
+
+### Parameter Respons
+Tiada
+
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/position/trading-stop HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672283124270
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "category":"linear",
+    "symbol": "XRPUSDT",
+    "takeProfit": "0.6",
+    "stopLoss": "0.2",
+    "tpTriggerBy": "MarkPrice",
+    "slTriggerBy": "IndexPrice",
+    "tpslMode": "Partial",
+    "tpOrderType": "Limit",
+    "slOrderType": "Limit",
+    "tpSize": "50",
+    "slSize": "50",
+    "tpLimitPrice": "0.57",
+    "slLimitPrice": "0.21",
+    "positionIdx": 0
+}
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {},
+    "retExtInfo": {},
+    "time": 1672283125359
+}
+```

@@ -1,0 +1,96 @@
+---
+title: Dapatkan Sejarah Bayaran Balik
+sidebar_label: Dapatkan Sejarah Bayaran Balik
+sidebar_position: 5
+---
+> Kebenaran: "Spot trade"<br/>
+> Had kadar UID: 5 permintaan / saat
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/crypto-loan-flexible/repayment-history" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|repayId|false|string|ID transaksi bayaran balik|
+|loanCurrency|false|string|Nama syiling pinjaman|
+|limit |false |string |Had bilangan data setiap halaman. [`1`, `100`]. Lalai: `10`|
+|cursor |false |string |Kursor. Gunakan token `nextPageCursor` daripada respons untuk mendapatkan halaman seterusnya dalam set hasil|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list|array|Objek|
+|> loanCurrency|string |Syiling pinjaman|
+|> repayAmount|string |Jumlah bayaran balik|
+|> repayId|string |ID transaksi bayaran balik|
+|> repayStatus|integer |Status bayaran balik, `1`: berjaya; `2`: sedang diproses; `3`: gagal|
+|> repayTime|long |Cap masa bayaran balik|
+|> repayType|integer |Jenis bayaran balik, `1`: dibayar balik oleh pengguna; `2`: dibayar balik melalui likuidasi; `5`: dibayar balik akibat penyahsenaraian; `6`: dibayar balik melalui likuidasi tertangguh; `7`: dibayar balik mengikut mata wang|
+|nextPageCursor |string |Rujuk parameter permintaan `cursor` |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/crypto-loan-flexible/repayment-history?loanCurrency=BTC HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1752570746227
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "ok",
+    "result": {
+        "list": [
+            {
+                "loanCurrency": "BTC",
+                "repayAmount": "0.007",
+                "repayId": "1773",
+                "repayStatus": 1,
+                "repayTime": 1752570731274,
+                "repayType": 1
+            },
+            {
+                "loanCurrency": "BTC",
+                "repayAmount": "0.006",
+                "repayId": "1772",
+                "repayStatus": 1,
+                "repayTime": 1752570726038,
+                "repayType": 1
+            },
+            {
+                "loanCurrency": "BTC",
+                "repayAmount": "0.005",
+                "repayId": "1771",
+                "repayStatus": 1,
+                "repayTime": 1752569614528,
+                "repayType": 1
+            }
+        ],
+        "nextPageCursor": "1769"
+    },
+    "retExtInfo": {},
+    "time": 1752570745493
+}
+```

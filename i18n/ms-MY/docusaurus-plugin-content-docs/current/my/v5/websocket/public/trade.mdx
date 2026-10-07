@@ -1,0 +1,63 @@
+---
+title: Dagangan
+sidebar_label: Dagangan
+sidebar_position: 2
+---
+
+Langgan aliran dagangan terkini.
+
+Selepas melanggan, anda akan menerima mesej dagangan secara masa nyata.
+
+Kekerapan penghantaran: **masa nyata**
+
+**Topik:**<br/>
+`publicTrade.{symbol}`
+
+:::note
+- Bagi Spot, satu mesej boleh mengandungi sehingga 1024 dagangan. Oleh itu, beberapa mesej mungkin dihantar bagi `seq` yang sama.
+:::
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|id |string |ID mesej |
+|topic |string |Nama topik |
+|type |string |Jenis data. `snapshot` |
+|ts |number |Cap masa (ms) ketika sistem menjana data |
+|data |array |Objek. Diisih secara menaik mengikut masa dagangan dipadankan |
+|> T |number |Cap masa (ms) pesanan diisi |
+|> s |string |Nama simbol  |
+|> S |string |Sisi pengambil. `Buy`,`Sell` |
+|> v |string |Saiz dagangan |
+|> p |string |Harga dagangan |
+|> i |string |ID dagangan |
+|> BT |boolean |Sama ada ini pesanan dagangan blok|
+|> RPI |boolean |Sama ada ini dagangan RPI|
+|> seq |integer |Jujukan silang|
+
+### Contoh Langganan
+
+
+
+### Contoh Respons
+
+```json
+{
+    "topic": "publicTrade.BTCMYR",
+    "type": "snapshot",
+    "ts": 1672304486868,
+    "data": [
+        {
+            "T": 1672304486865,
+            "s": "BTCMYR",
+            "S": "Buy",
+            "v": "0.001",
+            "p": "16578.50",
+            "L": "PlusTick",
+            "i": "20f43950-d8dd-5b31-9112-a178eb6023af",
+            "BT": false,
+            "seq": 1783284617
+        }
+    ]
+}
+```

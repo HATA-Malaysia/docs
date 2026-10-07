@@ -1,0 +1,145 @@
+---
+title: Buku Pesanan Kedalaman Penuh
+sidebar_label: Buku Pesanan Kedalaman Penuh
+sidebar_position: 2
+---
+
+Langgan aliran buku pesanan kedalaman penuh. Aliran ini menghantar kemas kini **delta sahaja** bagi data pasaran berkedalaman penuh.
+
+> **Meliputi: Spot**
+
+:::info
+* Pesanan [Penambahbaikan Harga Runcit (RPI)](https://support.hata.io) tidak disertakan dalam mesej.
+* Aliran ini hanya menghantar **kemas kini delta** — tiada mesej petikan keadaan awal. Anda perlu memulakan buku pesanan setempat menggunakan [petikan keadaan buku pesanan kedalaman penuh REST](../../market/full-ob) sebelum menerapkan delta.
+:::
+
+### Kekerapan Penghantaran
+
+**Spot:**<br/>
+Data kedalaman penuh, kekerapan penghantaran: **200ms**<br/>
+
+**Topik:**<br/>
+`orderbook.full.{symbol}` contohnya, `orderbook.full.BTCMYR`
+
+:::info Senario tetapan semula (`u=1`)
+
+| Senario | Muatan WS | Petikan keadaan REST | Tindakan klien |
+|:---------|:-----------|:--------------|:--------------|
+| Perkhidmatan dimulakan semula | `u=1` | `u` juga mungkin ditetapkan semula kepada `1` | Gantikan buku pesanan setempat dengan petikan keadaan |
+| Simbol dinyahsenaraikan | `u=1`, `b=[]`, `a=[]` | Mengembalikan hasil kosong | Kosongkan buku pesanan setempat, tandakan sebagai **tidak tersedia** |
+| Sebelum lelongan prapasaran | `u=1`, delta kosong | Mungkin mengembalikan hasil kosong | Kekalkan buku pesanan kosong, anggap sebagai **NO_BOOK** |
+| Lelongan → dagangan berterusan | `u=1`, delta kosong | Mengembalikan petikan keadaan yang sah | Dapatkan petikan keadaan, kemudian teruskan dengan delta |
+| Perubahan konfigurasi lot / tick | `u=1`, delta mungkin kosong | Petikan keadaan tersedia apabila berkenaan | Kosongkan dan segerakkan semula buku pesanan setempat |
+
+:::
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|topic |string |Nama topik |
+|type |string |Jenis data. Sentiasa `delta` |
+|ts |number |Cap masa (ms) ketika sistem menjana data |
+|data |object |Objek |
+|> s |string |Nama simbol |
+|> b |array |Entri delta bidaan. Diisih mengikut harga secara menurun |
+|>> b[0] |string |Harga bidaan |
+|>> b[1] |string |Saiz bidaan. `0` bermakna aras harga ini perlu dipadamkan |
+|> a |array |Entri delta tawaran. Diisih mengikut harga secara menaik |
+|>> a[0] |string |Harga tawaran |
+|>> a[1] |string |Saiz tawaran. `0` bermakna aras harga ini perlu dipadamkan |
+|> u |integer |ID kemas kini<ul><li>Sentiasa meningkat dalam satu sesi</li><li>Apabila `u=1`, ini isyarat pemulaan semula — gantikan buku pesanan setempat dengan [petikan keadaan REST](../../market/full-ob) yang baharu</li></ul>|
+|> seq |integer |Jujukan silang. Gunakan untuk membandingkan aras buku pesanan yang berbeza — `seq` yang lebih kecil bermakna data dijana lebih awal |
+|cts |number |Cap masa daripada enjin pemadanan ketika data buku pesanan ini dihasilkan. Boleh dipadankan dengan `T` daripada [saluran dagangan awam](trade#) |
+
+### Contoh Langganan
+
+```python
+
+```
+
+### Contoh Respons
+
+```json
+{
+    "topic": "orderbook.full.MNTMYR",
+    "ts": 1784103477732,
+    "type": "delta",
+    "data": {
+        "s": "MNTMYR",
+        "b": [
+            [
+                "0.4758",
+                "2342.47"
+            ],
+            [
+                "0.4757",
+                "1735.35"
+            ],
+            [
+                "0.4755",
+                "952.38"
+            ],
+            [
+                "0.4753",
+                "522.68"
+            ],
+            [
+                "0.4752",
+                "387.21"
+            ]
+        ],
+        "a": [],
+        "u": 278547,
+        "seq": 1501100579
+    },
+    "cts": 1784103477730
+}
+```
+
+### Prosedur Penyegerakan Buku Pesanan Kedalaman Penuh
+Gunakan titik akhir REST untuk mendapatkan petikan keadaan Buku Pesanan (OB), kemudian langgan kemas kini delta OB melalui WebSocket untuk mengekalkan buku pesanan setempat yang lengkap. Kedua-dua petikan keadaan OB dan mesej delta OB mengandungi dua medan — `seq` dan `u` — untuk pemadanan dan penjujukan data.
+
+* `seq`: Nombor versi enjin pemadanan. Nilainya sentiasa meningkat tetapi tidak semestinya berturutan — paket delta bersebelahan bagi simbol yang sama mungkin mempunyai nilai `seq` yang tidak berturutan.
+* `u`: ID kemas kini. Nilainya berturutan — nilai `u` bagi setiap paket delta meningkat satu daripada nilai sebelumnya (`u+1`). Namun, apabila sistem dimulakan semula atau saiz tick diselaraskan, `u` ditetapkan semula kepada `1` dan penomboran delta bermula semula.
+
+1. Buka sambungan WebSocket data pasaran dan langgan saluran buku pesanan kedalaman penuh.
+2. Simpan sementara semua delta daripada aliran dan catat nilai `seq` serta `u` bagi delta pertama.
+  - Jika turutan `u` terputus, kosongkan penimbal dan mulakan semula penyimpanan sementara.
+  - Jika `seq` menurun, abaikan paket delta tersebut.
+3. Dapatkan [petikan keadaan buku pesanan kedalaman penuh](../../market/full-ob) daripada titik akhir REST.
+4. Bandingkan `seq` dan `u` petikan keadaan dengan delta dalam penimbal:
+  - Jika `seq` petikan keadaan lebih kecil daripada `seq` delta pertama dalam penimbal, ulang langkah 3 sehingga petikan keadaan yang cukup terkini diperoleh.
+  - Buang semua delta dalam penimbal yang mempunyai `seq` lebih kecil daripada `seq` petikan keadaan.
+  - Jika `seq` petikan keadaan sama dengan `seq` delta tetapi nilai `u` berbeza, ulang langkah 3 sehingga petikan keadaan yang cukup terkini diperoleh.
+5. Apabila `seq` dan `u` petikan keadaan masing-masing sepadan dengan `seq` dan `u` delta, mulakan buku pesanan setempat menggunakan petikan keadaan tersebut. Tetapkan versi buku pesanan setempat kepada nilai `u` petikan keadaan.
+7. Terapkan semua delta yang masih ada dalam penimbal pada buku pesanan setempat seperti diterangkan di bawah, kemudian teruskan memproses delta masa nyata yang berikutnya.
+
+#### Prosedur Kemas Kini Buku Pesanan
+
+Bagi setiap peristiwa delta yang diterima:
+
+1. Sahkan Kesinambungan Peristiwa
+
+* Jika `u` peristiwa lebih kecil daripada `u` buku pesanan setempat, abaikan peristiwa tersebut.
+* Jika `u` peristiwa lebih besar daripada `u` buku pesanan setempat + 1, satu atau lebih peristiwa telah terlepas. Dalam keadaan ini:
+    * Buang buku pesanan setempat.
+    * Mulakan semula proses penyegerakan dari awal.
+* Dalam keadaan biasa, u peristiwa seterusnya sepatutnya sama dengan u peristiwa sebelumnya + 1.
+* Jika `u` peristiwa = 1, mulakan semula prosedur penyegerakan.
+
+2. Terapkan Kemas Kini Aras Harga
+
+Bagi setiap aras harga dalam bidaan (b) dan tawaran (a):
+
+* Jika aras harga belum wujud dalam buku pesanan setempat, masukkannya dengan kuantiti yang ditetapkan.
+* Jika kuantiti sifar, keluarkan aras harga itu daripada buku pesanan setempat.
+* Jika tidak, kemas kini kuantiti pada aras harga sedia ada.
+
+:::info
+Titik akhir petikan keadaan REST mengembalikan maksimum 10,000 aras harga bagi setiap sisi. Oleh itu, aras harga di luar julat petikan keadaan awal 
+tidak diketahui melainkan muncul kemudian dalam kemas kini delta.
+
+Oleh itu, kuantiti pada aras melebihi kedalaman petikan keadaan mungkin tidak menggambarkan keadaan buku pesanan sepenuhnya. Namun, bagi kebanyakan kegunaan dagangan 
+dan analisis pasaran, kedalaman yang tersedia (biasanya lebih daripada 10,000 aras bagi setiap sisi) mencukupi untuk memberikan 
+gambaran tepat tentang kecairan pasaran dan keadaan dagangan.
+:::

@@ -1,0 +1,69 @@
+---
+title: Dapatkan IP dalam Senarai Dibenarkan Institusi
+sidebar_label: Dapatkan IP dalam Senarai Dibenarkan
+sidebar_position: 2
+---
+
+:::info
+Titik akhir ini mesti diminta menggunakan kunci API akaun utama.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/ins/whitelist/ip" />
+
+### Parameter Permintaan
+Tiada
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|------ |
+|result |array |Objek |
+|> name |string |Nama pelanggan |
+|> endpointDomain |string |Nama hos khusus yang diberikan kepada pelanggan ini sahaja |
+|> ipList |array |Tatasusunan alamat IP dalam senarai dibenarkan |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/ins/whitelist/ip HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1779362662315
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": [
+        {
+            "name": "CoinXXX",
+            "endpointDomain": "cabxxx0bnh.hata-aws.com",
+            "ipList": [
+                "13.112.01.101",
+                "35.78.100.1"
+            ]
+        },
+        {
+            "name": "CoinXXX",
+            "endpointDomain": "vgjzztjbx91ajfj.hata.com",
+            "ipList": [
+                "13.112.01.101",
+                "35.78.100.1",
+                "35.78.100.2"
+            ]
+        }
+    ],
+    "time": 1779362854157
+}
+```

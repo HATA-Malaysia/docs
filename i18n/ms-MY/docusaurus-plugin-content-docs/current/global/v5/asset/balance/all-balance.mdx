@@ -1,0 +1,78 @@
+---
+title: Dapatkan Baki Semua Syiling
+sidebar_label: Dapatkan Baki Semua Syiling
+sidebar_position: 2
+---
+Dapatkan baki semua syiling bagi semua jenis akaun di bawah akaun utama dan subakaun.
+
+:::note important
+* Sewaktu turun naik pasaran yang melampau, endpoint ini mungkin mengalami kependaman yang lebih tinggi atau kelewatan sementara dalam penghantaran data.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/asset/transfer/query-account-coins-balance" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|memberId|false |string |ID pengguna. <b>Wajib</b> apabila menggunakan kunci API akaun utama untuk menyemak baki syiling subakaun |
+|[accountType](../../enum#accounttype)|<b>true</b> |string |Jenis akaun|
+|coin |false |string |Nama syiling, huruf besar sahaja <ul><li>Dapatkan semua syiling jika tidak diberikan</li><li>Boleh dapatkan beberapa syiling yang dipisahkan dengan koma. `USDT,USDC,ETH`</li></ul>**Nota:** medan ini **wajib** untuk accountType=`UNIFIED` dan menyokong sehingga 10 syiling setiap permintaan|
+|withBonus |false |integer |`0`(lalai): tidak mendapatkan bonus. `1`: mendapatkan bonus|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|[accountType](../../enum#accounttype) |string |Jenis akaun|
+|memberId |string |ID pengguna|
+|balance |array |Objek|
+|> coin |string |Mata wang|
+|> walletBalance |string |Baki dompet|
+|> transferBalance |string |Baki boleh pindah|
+|> bonus |string |Bonus|
+
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/asset/transfer/query-account-coins-balance?accountType=FUND&coin=USDC HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1675866354698
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "memberId": "XXXX",
+        "accountType": "FUND",
+        "balance": [
+            {
+                "coin": "USDC",
+                "transferBalance": "0",
+                "walletBalance": "0",
+                "bonus": ""
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1675866354913
+}
+```

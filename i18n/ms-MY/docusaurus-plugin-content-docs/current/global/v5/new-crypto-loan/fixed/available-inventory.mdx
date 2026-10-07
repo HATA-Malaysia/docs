@@ -1,0 +1,70 @@
+---
+title: Dapatkan Inventori Tersedia
+sidebar_label: Dapatkan Inventori Tersedia
+sidebar_position: 2.5
+---
+> Kebenaran: "Spot trade"<br/>
+> Had kadar UID: 5 permintaan / saat
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/crypto-loan-fixed/available-inventory" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|currency|**true**|string|Nama syiling, huruf besar sahaja|
+|term|**true**|string|Tempoh tetap `7`: 7 hari; `14`: 14 hari; `30`: 30 hari; `90`: 90 hari; `180`: 180 hari|
+|annualRate|**true**|string|Kadar faedah tahunan yang boleh ditetapkan, contohnya `0.02` bersamaan 2%|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|currency|string|Nama syiling|
+|term|string|Tempoh pinjaman|
+|annualRate|string|Kadar pinjaman tahunan|
+|availableInventory|string|Inventori tersedia dalam kumpulan pemberian pinjaman|
+|updateTime|string|Cap masa kemas kini|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/crypto-loan-fixed/available-inventory?currency=USDT&term=7&annualRate=0.02 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: XXXXXX
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "currency": "USDT",
+        "term": "7",
+        "annualRate": "0.02",
+        "availableInventory": "50000000",
+        "updateTime": "1699272487"
+    },
+    "retExtInfo": {},
+    "time": 1678886400000
+}
+```

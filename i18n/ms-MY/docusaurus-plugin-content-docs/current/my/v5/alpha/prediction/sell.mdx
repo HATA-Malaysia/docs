@@ -1,0 +1,91 @@
+---
+title: Laksanakan Jualan
+sidebar_label: Laksanakan Jualan
+sidebar_position: 6
+---
+
+Laksanakan pesanan jualan unit pegangan token hasil ramalan untuk menerima USDC.
+
+:::info
+- Semak [Dapatkan Status Enjin](engine-status) dahulu untuk memastikan enjin tersedia
+- Gunakan [Dapatkan Senarai Posisi](position-list) untuk memastikan posisi wujud dan menyemak `shares` yang tersedia
+- Gunakan [Dapatkan Anggaran Pesanan](order-estimate) untuk melihat anggaran pesanan jualan
+- Paparkan anggaran kepada pengguna dan dapatkan pengesahan jelas sebelum menggunakan endpoint ini
+- Fasa 1 hanya menyokong `orderType=1` (FOK) — pesanan yang tidak dapat dipenuhi sepenuhnya akan dibatalkan
+- `size` dinyatakan dalam unit pegangan, bukan USDC
+- Respons `200` hanyalah pengakuan penerimaan — gunakan [Dapatkan Senarai Pesanan](order-list) untuk menyemak status pelaksanaan akhir
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/alpha/prediction/sell" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|tokenId |**true** |string |ID token hasil untuk dijual (daripada [Dapatkan Senarai Posisi](position-list))|
+|size |**true** |string |Bilangan unit pegangan untuk dijual (perpuluhan positif sebagai rentetan)|
+|orderType |**true** |integer |Jenis pesanan. Rujuk [predictionOrderType](../../enum#predictionordertype-prediction-market--order-type). Fasa 1: `1` (FOK) sahaja|
+|slippage |**true** |string |Gelinciran harga maksimum yang diterima dalam bentuk perpuluhan. `0.05` = toleransi 5%|
+|eventId |**true** |string |ID acara yang berkaitan dengan token|
+|toTokenCode |false |string |Kod token tujuan. Fasa 1 ditetapkan kepada `USDC`|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|------ |
+|orderNo |string |Nombor pesanan. Gunakan bersama [Dapatkan Senarai Pesanan](order-list) untuk menyemak status pelaksanaan|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/alpha/prediction/sell HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1704067200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "tokenId": "token_yes_123",
+    "size": "50",
+    "orderType": 1,
+    "slippage": "0.05",
+    "eventId": "event_123",
+    "toTokenCode": "USDC"
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "orderNo": "ord_sell_20240101_001"
+    },
+    "retExtInfo": {},
+    "time": 1704067200000
+}
+```

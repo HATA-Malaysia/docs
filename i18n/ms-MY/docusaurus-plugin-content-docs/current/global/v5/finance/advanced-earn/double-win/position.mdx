@@ -1,0 +1,95 @@
+---
+title: Dapatkan Maklumat Kedudukan
+sidebar_label: Dapatkan Maklumat Kedudukan
+sidebar_position: 5
+---
+
+:::info
+* Kunci API memerlukan kebenaran Earn.
+* Hanya kedudukan aktif dikembalikan. Kedudukan yang telah diselesaikan tidak dikembalikan.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/advance/position" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|category|**true**|string|Kategori produk. `DoubleWin`|
+|productId|false|string|Tapis mengikut ID produk|
+|coin|false|string|Tapis mengikut aset pendasar, contohnya `BTC`, `ETH`|
+|limit|false|int|Bilangan item setiap halaman. Lalai: 20, Maksimum: 20|
+|cursor|false|string|Kursor pembahagian halaman. Gunakan `nextPageCursor` daripada respons sebelumnya|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|category|string|Kategori produk. `DoubleWin`|
+|nextPageCursor|string|Kursor halaman seterusnya. Rentetan kosong jika tiada lagi data|
+|list|array|Objek|
+|> positionId|string|ID kedudukan|
+|> productId|string|ID produk|
+|> category|string|Kategori produk|
+|> investCoin|string|Syiling pelaburan, contohnya `USDT`|
+|> underlyingAsset|string|Aset pendasar, contohnya `BTC`, `ETH`|
+|> amount|string|Amaun kedudukan dalam `investCoin`|
+|> leverage|string|Pengganda leveraj|
+|> initialPrice|string|Harga indeks aset pendasar semasa kedudukan dibuat|
+|> lowerPrice|string|Had bawah julat harga|
+|> upperPrice|string|Had atas julat harga|
+|> duration|string|Tempoh produk, contohnya `1d`, `3d`|
+|> settlementTime|string|Masa penyelesaian, cap masa Unix dalam ms|
+|> createdTime|string|Masa kedudukan dibuat, cap masa Unix dalam ms|
+|> status|string|`Active`: dipegang; `Redeeming`: penebusan awal sedang diproses|
+|> redeemable|bool|Sama ada kedudukan boleh ditebus sekarang. `false` jika terdapat pesanan penebusan yang belum selesai atau kurang daripada 30 minit sebelum penyelesaian|
+|> accountType|string|Akaun langganan: `FUND` atau `UNIFIED`|
+|> orderId|string|ID pesanan langganan|
+
+---
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/advance/position?category=DoubleWin&productId=20001 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672280218882
+X-BAPI-RECV-WINDOW: 5000
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "category": "DoubleWin",
+        "list": [
+            {
+                "positionId": "2848",
+                "productId": "14084",
+                "category": "DoubleWin",
+                "investCoin": "USDT",
+                "underlyingAsset": "BTC",
+                "amount": "150",
+                "leverage": "9.3309793178843419",
+                "initialPrice": "66445.69",
+                "lowerPrice": "66245.69",
+                "upperPrice": "66645.69",
+                "duration": "1d",
+                "settlementTime": "1775203200000",
+                "createdTime": "1775107014000",
+                "status": "Active",
+                "redeemable": true,
+                "accountType": "FUND",
+                "orderId": "05184c23-8a98-456c-a2af-0ef1c45116cc"
+            }
+        ],
+        "nextPageCursor": ""
+    },
+    "retExtInfo": {},
+    "time": 1775107714828
+}
+```

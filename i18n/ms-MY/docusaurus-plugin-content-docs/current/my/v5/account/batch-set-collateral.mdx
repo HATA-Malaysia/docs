@@ -1,0 +1,97 @@
+---
+title: Tetapkan Syiling Cagaran Secara Pukal
+sidebar_label: Tetapkan Syiling Cagaran Secara Pukal
+sidebar_position: 12
+---
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/account/set-collateral-switch-batch" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|request |**true** |array |Objek|
+|> coin |**true** |string |Nama syiling, huruf besar sahaja <ul><li>Anda boleh melihat syiling cagaran di [sini](collateral-info)</li><li>USDT dan USDC tidak boleh ditetapkan</li></ul>|
+|> collateralSwitch |**true** |string |`ON`: aktifkan cagaran, `OFF`: nyahaktifkan cagaran|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|------ |
+|result |Object | |
+|> list |array |Objek|
+|>> coin |string |Nama syiling|
+|>> collateralSwitch |string |`ON`: aktifkan cagaran, `OFF`: nyahaktifkan cagaran|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/account/set-collateral-switch-batch HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1704782042755
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 371
+
+{
+    "request": [
+        {
+            "coin": "MATIC",
+            "collateralSwitch": "OFF"
+        },
+        {
+            "coin": "BTC",
+            "collateralSwitch": "OFF"
+        },
+        {
+            "coin": "ETH",
+            "collateralSwitch": "OFF"
+        },
+        {
+            "coin": "SOL",
+            "collateralSwitch": "OFF"
+        }
+    ]
+}
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "SUCCESS",
+    "result": {
+        "list": [
+            {
+                "coin": "MATIC",
+                "collateralSwitch": "OFF"
+            },
+            {
+                "coin": "BTC",
+                "collateralSwitch": "OFF"
+            },
+            {
+                "coin": "ETH",
+                "collateralSwitch": "OFF"
+            },
+            {
+                "coin": "SOL",
+                "collateralSwitch": "OFF"
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1704782042913
+}
+```

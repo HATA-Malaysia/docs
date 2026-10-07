@@ -1,0 +1,136 @@
+---
+title: Dapatkan Butiran Peringkat Kumpulan Sukan
+sidebar_label: Dapatkan Butiran Peringkat Kumpulan Sukan
+sidebar_position: 17
+---
+
+Dapatkan kedudukan peringkat kumpulan dan butiran jadual perlawanan acara ramalan sukan. Memulangkan semua kumpulan dengan kedudukan pasukan (mata, perbezaan gol, menang/seri/kalah) serta perlawanan berkaitan.
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/alpha/prediction/sports/group-stage-detail" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|eventType |**true** |integer |Jenis acara sukan. Rujuk [predictionEventType](../../enum#predictioneventtype-prediction-market--event-type). Fasa 1: `1` (FIFA_2026)|
+|groupName |false |string |Tapis mengikut nama kumpulan (contohnya `A`, `B`, … `L` bagi FIFA 2026)|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|------ |
+|groups |array |Data peringkat kumpulan|
+|> groupName |string |Pengecam kumpulan (contohnya `A`)|
+|> standings |array |Kedudukan pasukan dalam kumpulan ini, diisih mengikut ranking|
+|>> rank |integer |Ranking semasa dalam kumpulan|
+|>> teamName |string |Nama pasukan|
+|>> played |integer |Perlawanan dimainkan|
+|>> won |integer |Perlawanan dimenangi|
+|>> drawn |integer |Perlawanan seri|
+|>> lost |integer |Perlawanan kalah|
+|>> goalsFor |integer |Gol dijaringkan|
+|>> goalsAgainst |integer |Gol dibolosi|
+|>> goalDifference |integer |Perbezaan gol (goalsFor − goalsAgainst)|
+|>> points |integer |Jumlah mata|
+|> matches |array |Perlawanan dalam kumpulan ini|
+|>> matchId |string |ID perlawanan|
+|>> homeTeam |string |Nama pasukan tuan rumah|
+|>> awayTeam |string |Nama pasukan pelawat|
+|>> matchTime |integer |Cap masa mula perlawanan (milisaat UTC)|
+|>> status |integer |Status perlawanan. Rujuk [predictionMatchStatus](../../enum#predictionmatchstatus-prediction-market--match-status)|
+|>> homeScore |integer |Skor pasukan tuan rumah (`-1` jika belum dimainkan)|
+|>> awayScore |integer |Skor pasukan pelawat (`-1` jika belum dimainkan)|
+|>> eventId |string |ID acara ramalan yang dipautkan (jika pasaran tersedia)|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/alpha/prediction/sports/group-stage-detail HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1704067200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "eventType": 1,
+    "groupName": "A"
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "groups": [
+            {
+                "groupName": "A",
+                "standings": [
+                    {
+                        "rank": 1,
+                        "teamName": "Argentina",
+                        "played": 3,
+                        "won": 3,
+                        "drawn": 0,
+                        "lost": 0,
+                        "goalsFor": 7,
+                        "goalsAgainst": 1,
+                        "goalDifference": 6,
+                        "points": 9
+                    },
+                    {
+                        "rank": 2,
+                        "teamName": "Brazil",
+                        "played": 3,
+                        "won": 2,
+                        "drawn": 0,
+                        "lost": 1,
+                        "goalsFor": 5,
+                        "goalsAgainst": 3,
+                        "goalDifference": 2,
+                        "points": 6
+                    }
+                ],
+                "matches": [
+                    {
+                        "matchId": "match_001",
+                        "homeTeam": "Argentina",
+                        "awayTeam": "Brazil",
+                        "matchTime": 1750000000000,
+                        "status": 3,
+                        "homeScore": 2,
+                        "awayScore": 0,
+                        "eventId": "event_123"
+                    }
+                ]
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1704067200000
+}
+```

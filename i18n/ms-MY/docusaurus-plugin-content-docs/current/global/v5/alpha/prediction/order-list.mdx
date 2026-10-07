@@ -1,0 +1,111 @@
+---
+title: Dapatkan Senarai Pesanan
+sidebar_label: Dapatkan Senarai Pesanan
+sidebar_position: 7
+---
+
+Dapatkan sejarah pesanan pasaran ramalan pengguna yang disahkan. Gunakan selepas membuat pesanan belian atau jualan untuk menyemak status pelaksanaan akhir. Pesanan FOK akan berstatus `FILLED` atau `CANCELLED`.
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/alpha/prediction/order-list" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|status |false |integer |Tapis mengikut status pesanan. Rujuk [predictionOrderStatus](../../enum#predictionorderstatus-prediction-market--order-status)|
+|tokenId |false |string |Tapis mengikut ID token hasil|
+|eventId |false |string |Tapis mengikut ID acara|
+|side |false |integer |Tapis mengikut arah dagangan. Rujuk [predictionSide](../../enum#predictionside-prediction-market--trade-direction)|
+|days |false |integer |Dapatkan data N hari lalu. Maksimum: `90`|
+|limit |false |integer |Bilangan rekod setiap halaman|
+|pageIndex |false |integer |Nombor halaman bermula dari `1`|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|------ |
+|orders |array |Rekod pesanan|
+|> orderNo |string |Nombor pesanan|
+|> tokenId |string |ID token hasil|
+|> eventId |string |ID acara|
+|> side |integer |Arah dagangan. Rujuk [predictionSide](../../enum#predictionside-prediction-market--trade-direction)|
+|> orderType |integer |Jenis pesanan. Rujuk [predictionOrderType](../../enum#predictionordertype-prediction-market--order-type)|
+|> orderAmount |string |BUY: USDC dilaburkan. SELL: unit pegangan dijual|
+|> filledSize |string |Unit pegangan yang dibeli (BUY) atau dijual (SELL)|
+|> filledPrice |string |Harga purata pelaksanaan|
+|> totalFee |string |Jumlah yuran platform yang dikenakan (USDC)|
+|> status |integer |Status pesanan. Rujuk [predictionOrderStatus](../../enum#predictionorderstatus-prediction-market--order-status)|
+|> createdAt |integer |Cap masa pesanan dibuat (milisaat UTC)|
+|> updatedAt |integer |Cap masa kemas kini terakhir (milisaat UTC)|
+|total |integer |Jumlah rekod sepadan|
+|pageIndex |integer |Nombor halaman semasa|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/alpha/prediction/order-list HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1704067200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "limit": 20,
+    "pageIndex": 1,
+    "days": 7
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "orders": [
+            {
+                "orderNo": "ord_buy_20240101_001",
+                "tokenId": "token_yes_123",
+                "eventId": "event_123",
+                "side": 1,
+                "orderType": 1,
+                "orderAmount": "100",
+                "filledSize": "153.84",
+                "filledPrice": "0.65",
+                "totalFee": "1.00",
+                "status": 2,
+                "createdAt": 1704067200000,
+                "updatedAt": 1704067205000
+            }
+        ],
+        "total": 1,
+        "pageIndex": 1
+    },
+    "retExtInfo": {},
+    "time": 1704067200000
+}
+```
+

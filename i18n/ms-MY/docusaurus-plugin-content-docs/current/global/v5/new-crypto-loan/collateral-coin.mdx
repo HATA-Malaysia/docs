@@ -1,0 +1,97 @@
+---
+title: Dapatkan Syiling Cagaran
+sidebar_label: Dapatkan Syiling Cagaran
+sidebar_position: 2
+---
+:::info
+Tidak memerlukan pengesahan.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/crypto-loan-common/collateral-data" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|currency|false|string|Nama syiling, huruf besar sahaja |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|collateralRatioConfigList|array|Objek|
+|> collateralRatioList|array|Objek|
+|>> collateralRatio|string |Nisbah cagaran|
+|>> maxValue|string |Kuantiti maksimum|
+|>> minValue|string |Kuantiti minimum|
+|> currencies|string|Mata wang dengan nisbah cagaran yang sama, contohnya `BTC,ETH,XRP`|
+|currencyLiquidationList|array|Objek|
+|> currency|string|Nama syiling|
+|> liquidationOrder|integer|Turutan likuidasi|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/crypto-loan-common/collateral-data?currency=BTC HTTP/1.1
+Host: api-global.hata.io
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "ok",
+    "result": {
+        "collateralRatioConfigList": [
+            {
+                "collateralRatioList": [
+                    {
+                        "collateralRatio": "0.8",
+                        "maxValue": "10000",
+                        "minValue": "0"
+                    },
+                    {
+                        "collateralRatio": "0.7",
+                        "maxValue": "20000",
+                        "minValue": "10000"
+                    },
+                    {
+                        "collateralRatio": "0.5",
+                        "maxValue": "30000",
+                        "minValue": "20000"
+                    },
+                    {
+                        "collateralRatio": "0.4",
+                        "maxValue": "99999999999",
+                        "minValue": "30000"
+                    }
+                ],
+                "currencies": "ATOM,AAVE,BTC,BOB"
+            }
+        ],
+        "currencyLiquidationList": [
+            {
+                "currency": "BTC",
+                "liquidationOrder": 1
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1752627381571
+}
+```

@@ -1,0 +1,98 @@
+---
+title: Dapatkan Parameter Aktiviti Pengguna Token Splash
+sidebar_label: Dapatkan Parameter Aktiviti Pengguna Token Splash
+sidebar_position: 2
+---
+Dapatkan butiran penyertaan dan kemajuan tugasan dagangan pengguna yang disahkan bagi aktiviti Token Splash.
+
+:::info
+- Pengesahan diperlukan
+- Hanya mengembalikan aktiviti yang telah didaftarkan oleh pengguna
+- Hanya aktiviti bertugasan dagangan dikembalikan (tugasan deposit sahaja tidak termasuk)
+- Hanya aktiviti yang belum mencapai masa pengumuman dikembalikan (ganjaran belum diagihkan)
+- Formula anggaran ganjaran: `min(tradedAmount / tradeRequiredAmount, 1) × maxRewardAmount`, dipotong kepada 4 tempat perpuluhan
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/spot-x/token-splash/user/activity-params" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|projectId |false |string |Tapis mengikut kod aktiviti tepat. Mengembalikan data satu projek jika diberikan |
+|activityCoin |false |string |Tapis mengikut simbol syiling aktiviti (tanpa mengira huruf besar/kecil), contohnya `BTC`, `ETH` |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list |array |Item aktiviti pengguna. Tatasusunan kosong jika pengguna belum mendaftar untuk mana-mana aktiviti yang sepadan |
+|> projectId |string |Kod aktiviti unik |
+|> activityCoin |string |Syiling utama bagi aktiviti ini |
+|> tradeTask |object |Butiran tugasan dagangan dan kemajuan semasa pengguna |
+|>> tradeRequiredAmount |string |Jumlah volum dagangan yang diperlukan untuk menerima ganjaran penuh |
+|>> tradeUnit |string |Unit syiling bagi tugasan dagangan |
+|>> tradedAmount |string |Volum dagangan yang telah dikumpulkan pengguna setakat ini |
+|>> maxRewardAmount |string |Ganjaran maksimum yang boleh diperoleh pengguna jika volum dagangan yang diperlukan dipenuhi |
+|>> estimatedRewardAmount |string |Anggaran ganjaran berdasarkan kemajuan semasa, dipotong kepada 4 tempat perpuluhan. Formula: `min(tradedAmount / tradeRequiredAmount, 1) × maxRewardAmount` |
+|>> rewardCoin |string |Syiling pengagihan ganjaran tugasan dagangan |
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/spot-x/token-splash/user/activity-params HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1705000000000
+X-BAPI-RECV-WINDOW: 5000
+X-BAPI-SIGN: XXXXX
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "list": [
+            {
+                "projectId": "TOKENSPLASH_BTC_2024Q1",
+                "activityCoin": "BTC",
+                "tradeTask": {
+                    "tradeRequiredAmount": "0.5",
+                    "tradeUnit": "BTC",
+                    "tradedAmount": "0.3",
+                    "maxRewardAmount": "200",
+                    "estimatedRewardAmount": "120.0000",
+                    "rewardCoin": "USDT"
+                }
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1705000000000
+}
+```

@@ -1,0 +1,76 @@
+---
+title: Buat Dana (Menunggu Langganan)
+sidebar_label: Buat Dana (Menunggu Langganan)
+sidebar_position: 2
+---
+
+:::info
+1. Setiap institusi boleh membuat maksimum **10 dana**.
+2. Dana yang baru dibuat berstatus **`PendingSubscribe`** (menunggu langganan).
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/earn/pwm/asset-manager/create-fund" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|fundName|**true**|string|Nama dana, 1–50 aksara|
+|coin|**true**|string|Syiling asas. Nilai yang disokong: `BTC`, `ETH`, `USDT`, `USDC`, `SOL`, `MNT`, `XRP`|
+|profitShareRate|**true**|string|Kadar perkongsian keuntungan berdasarkan paras tertinggi terdahulu (%), julat: 0–100|
+|managementFeeRate|**true**|string|Kadar yuran pengurusan (tahunan %), julat: 0–100|
+|fundIntroduction|false|string|ID pengenalan dana (mesti berada dalam senarai yang dibenarkan untuk institusi)|
+|reqLinkId|**true**|string|ID permintaan yang ditetapkan pengguna, maksimum 36 aksara, untuk memastikan permintaan tidak diproses berulang kali|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|fundId|string|Pengecam unik dana yang baru dibuat|
+|fundName|string|Nama dana|
+|coin|string|Syiling denominasi dana|
+|status|string|Status dana. Ditetapkan kepada `PendingSubscription` semasa dibuat. Nilai yang mungkin: `PendingSubscribe` / `Active` / `Closing` / `Closed`|
+|profitShareRate|string|Kadar perkongsian keuntungan (%)|
+|managementFeeRate|string|Kadar yuran pengurusan (tahunan %)|
+|accountUid|string|UID subakaun utama dana yang dibuat secara automatik oleh sistem|
+|createdTime|string|Cap masa pembuatan (milisaat)|
+
+---
+
+### Contoh Permintaan
+
+```http
+POST /v5/earn/pwm/asset-manager/create-fund HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1741651200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "fundName": "BTC Alpha Fund",
+    "coin": "BTC",
+    "profitShareRate": "20.00",
+    "managementFeeRate": "2.00",
+    "reqLinkId": "create-fund-001"
+}
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "fundId": "12345",
+        "fundName": "BTC Alpha Fund",
+        "coin": "BTC",
+        "status": "pending_subscribe",
+        "profitShareRate": "20.00",
+        "managementFeeRate": "2.00",
+        "accountUid": "0",
+        "createdTime": "1640000000000"
+    }
+}
+```

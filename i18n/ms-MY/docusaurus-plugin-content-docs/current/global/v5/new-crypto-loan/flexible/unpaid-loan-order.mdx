@@ -1,0 +1,74 @@
+---
+title: Dapatkan Pinjaman Fleksibel
+sidebar_label: Dapatkan Pinjaman Fleksibel
+sidebar_position: 3
+---
+Semak pinjaman anda yang masih aktif
+> Kebenaran: "Spot trade"<br/>
+> Had kadar UID: 5 permintaan / saat
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/crypto-loan-flexible/ongoing-coin" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|loanCurrency|false|string|Nama syiling pinjaman|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|list|array|Objek|
+|> hourlyInterestRate|string |Kadar faedah fleksibel setiap jam yang terkini|
+|> loanCurrency|string |Syiling pinjaman|
+|> totalDebt|string |Pokok dan faedah yang belum dibayar|
+|> unpaidAmount|string |Pokok yang belum dibayar|
+|> unpaidInterest|string |Faedah yang belum dibayar|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/crypto-loan-flexible/ongoing-coin?loanCurrency=BTC HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: XXXXXX
+X-BAPI-TIMESTAMP: 1752570124973
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "ok",
+    "result": {
+        "list": [
+            {
+                "hourlyInterestRate": "0.0000018847396",
+                "loanCurrency": "ETH",
+                "totalDebt": "0.10000019",
+                "unpaidAmount": "0.1",
+                "unpaidInterest": "0.00000019"
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1760452029499
+}
+```

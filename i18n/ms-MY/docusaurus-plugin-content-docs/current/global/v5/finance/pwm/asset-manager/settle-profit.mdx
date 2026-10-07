@@ -1,0 +1,64 @@
+---
+title: Selesaikan Keuntungan Dana
+sidebar_label: Selesaikan Keuntungan Dana
+sidebar_position: 1
+---
+
+:::info
+Endpoint ini hanya terpakai kepada dana berstatus **Active**. Panggilan bagi dana berstatus **Closed** akan mengembalikan kod ralat `180040`.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/earn/pwm/asset-manager/settle-profit" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|fundId|**true**|string|ID dana|
+|reqLinkId|**true**|string|ID permintaan yang ditetapkan pengguna, maksimum 36 aksara, untuk memastikan permintaan tidak diproses berulang kali|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|fundId|string|ID dana|
+|status|string|Status penyelesaian keuntungan: `Processing` / `Completed` / `Failed`. Selepas pelaksanaan, status pesanan semasa boleh dicari menggunakan `reqLinkId` yang sama|
+|totalProfitShared|string|Jumlah keseluruhan perkongsian keuntungan yang diselesaikan dalam pusingan ini (syiling asas)|
+|instIncome|string|Pendapatan institusi dalam pusingan ini (syiling asas)|
+|coin|string|Syiling denominasi dana|
+|createdTime|string|Cap masa penyelesaian (milisaat)|
+
+---
+
+### Contoh Permintaan
+
+```http
+POST /v5/earn/pwm/asset-manager/settle-profit HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1741651200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "fundId": "12323",
+    "reqLinkId": "settle-001"
+}
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "fundId": "12323",
+        "status": "Processing",
+        "totalProfitShared": "2.73",
+        "instIncome": "1.5",
+        "coin": "BTC",
+        "createdTime": "1700000000000"
+    }
+}
+```

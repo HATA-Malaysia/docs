@@ -1,0 +1,181 @@
+---
+title: Buku Pesanan
+sidebar_label: Buku Pesanan
+sidebar_position: 1
+---
+
+Langgan aliran buku pesanan. Menyokong pelbagai aras kedalaman.
+
+:::info
+Pesanan [Penambahbaikan Harga Runcit (RPI)](https://support.hata.io) tidak disertakan dalam mesej.
+:::
+
+### Aras Kedalaman
+
+**Spot:**<br/>
+Data 1 aras, kekerapan penghantaran: **10ms**<br/>
+Data 50 aras, kekerapan penghantaran: **20ms**<br/>
+Data 200 aras, kekerapan penghantaran: **100ms**<br/>
+Data 1000 aras, kekerapan penghantaran: **200ms**<br/>
+
+**Topik:**<br/>
+`orderbook.{depth}.{symbol}` contohnya, orderbook.1.BTCMYR
+
+### Memproses snapshot/delta
+
+Untuk memproses mesej `snapshot` dan `delta`, ikuti peraturan berikut:
+
+Selepas langganan berjaya, anda akan menerima `snapshot`. WebSocket akan terus menghantar mesej `delta` setiap kali buku pesanan berubah. Jika anda menerima mesej `snapshot` baharu, tetapkan semula buku pesanan setempat. Jika berlaku masalah di pihak Hata, `snapshot` akan dihantar semula dan dipastikan mengandungi data terkini.
+
+Untuk menerapkan kemas kini `delta`:
+
+* Jika kuantiti yang diterima ialah `0`, padamkan entri tersebut
+* Jika entri belum wujud, masukkannya
+* Jika entri sudah wujud, kemas kini nilainya
+
+Lihat contoh kod yang melaksanakan logik ini dalam [Soalan Lazim](../../../faq#how-can-i-process-websocket-snapshot-and-delta-messages).
+
+:::info
+- Data Spot aras 1: jika buku pesanan tidak berubah selama 3 saat, mesej `snapshot` akan dihantar semula dan medan `u` akan mempunyai nilai 
+yang sama seperti dalam mesej sebelumnya.
+- **Data Spot aras 1 hanya mempunyai mesej `snapshot`**
+:::
+
+:::note Peringatan
+* Medan "ts" muncul **sebelum** medan "type" dalam mesej JSON, contohnya, `{"toptic": "orderbook.1.BTCMYR", "ts": "1772694601512", "type": "snapshot", ...}`
+:::
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|topic |string |Nama topik |
+|type |string |Jenis data. `snapshot`,`delta` |
+|ts |number |Cap masa (ms) ketika sistem menjana data |
+|data |map |Objek |
+|> s |string |Nama simbol |
+|> b |array |Bidaan. Bagi aliran `snapshot`. Diisih mengikut harga secara menurun  |
+|>> b[0] |string |Harga bidaan |
+|>> b[1] |string |Saiz bidaan <ul><li>Data perubahan mempunyai size=0, bermakna semua sebut harga pada harga ini telah dipenuhi atau dibatalkan</li></ul>|
+|> a |array |Tawaran. Bagi aliran `snapshot`. Diisih mengikut harga secara menaik  |
+|>> a[0] |string |Harga tawaran |
+|>> a[1] |string |Saiz tawaran <ul><li>Data perubahan mempunyai size=0, bermakna semua sebut harga pada harga ini telah dipenuhi atau dibatalkan</li></ul> |
+|> u |integer |ID kemas kini<ul><li>Anda mungkin menerima "u"=1, iaitu data petikan keadaan akibat perkhidmatan dimulakan semula. Gantikan buku pesanan setempat anda</li></ul>|
+|> seq |integer |Jujukan silang <ul><li>Gunakan medan ini untuk membandingkan data buku pesanan pada aras berbeza; nilai seq yang lebih kecil bermakna data dijana lebih awal. </li></ul> |
+|cts |number |Cap masa daripada enjin pemadanan ketika data buku pesanan ini dihasilkan. Boleh dipadankan dengan `T` daripada [saluran dagangan awam](trade#) |
+
+### Contoh Langganan
+
+
+
+### Contoh Respons
+
+<Tabs groupId="programming-languages">
+<TabItem value="snapshot" label="Snapshot">
+
+```json
+{
+    "topic": "orderbook.50.BTCMYR",
+    "type": "snapshot",
+    "ts": 1672304484978,
+    "data": {
+        "s": "BTCMYR",
+        "b": [
+            ...,
+            [
+                "16493.50",
+                "0.006"
+            ],
+            [
+                "16493.00",
+                "0.100"
+            ]
+        ],
+        "a": [
+            [
+                "16611.00",
+                "0.029"
+            ],
+            [
+                "16612.00",
+                "0.213"
+            ],
+            ...,
+        ],
+    "u": 18521288,
+    "seq": 7961638724
+    },
+    "cts": 1672304484976
+}
+```
+
+</TabItem>
+<TabItem value="delta" label="Delta">
+
+```json
+{
+    "topic": "orderbook.50.BTCMYR",
+    "type": "delta",
+    "ts": 1687940967466,
+    "data": {
+        "s": "BTCMYR",
+        "b": [
+            [
+                "30247.20",
+                "30.028"
+            ],
+            [
+                "30245.40",
+                "0.224"
+            ],
+            [
+                "30242.10",
+                "1.593"
+            ],
+            [
+                "30240.30",
+                "1.305"
+            ],
+            [
+                "30240.00",
+                "0"
+            ]
+        ],
+        "a": [
+            [
+                "30248.70",
+                "0"
+            ],
+            [
+                "30249.30",
+                "0.892"
+            ],
+            [
+                "30249.50",
+                "1.778"
+            ],
+            [
+                "30249.60",
+                "0"
+            ],
+            [
+                "30251.90",
+                "2.947"
+            ],
+            [
+                "30252.20",
+                "0.659"
+            ],
+            [
+                "30252.50",
+                "4.591"
+            ]
+        ],
+        "u": 177400507,
+        "seq": 66544703342
+    },
+    "cts": 1687940967464
+}
+```
+
+</TabItem>
+</Tabs>

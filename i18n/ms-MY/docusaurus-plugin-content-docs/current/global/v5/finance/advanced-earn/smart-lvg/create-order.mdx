@@ -1,0 +1,111 @@
+---
+title: Buat Pesanan
+sidebar_label: Buat Pesanan
+sidebar_position: 3
+---
+
+:::info
+* Pengesahan diperlukan. **Sehingga 5 permintaan** sesaat.
+* Kunci API memerlukan kebenaran Earn.
+* Pesanan diproses secara tak segerak. Respons yang berjaya bermaksud pesanan diterima, bukan telah diselesaikan. Gunakan [Dapatkan Maklumat Pesanan](./order) untuk menjejak status pesanan (Pending → Success).
+* `orderLinkId` digunakan untuk idempotensi — penghantaran semula `orderLinkId` yang sama mengembalikan ralat bahawa pesanan sudah wujud.
+* **Stake**: berikan `smartLeverageStakeExtra` bersama `initialPrice` dan `breakevenPrice`. Perlindungan gelinciran Stake dikuatkuasakan: pesanan gagal jika harga sebenar menyimpang lebih daripada ±5% daripada `initialPrice` (kod ralat 180030).
+* **Redeem**: panggil [Dapatkan Anggaran Amaun Penebusan](./est-redeem) dahulu untuk mendapatkan `estRedeemAmount`. Hasil disimpan dalam cache selama 10 minit dan disahkan pada pelayan semasa pesanan penebusan dibuat.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/earn/advance/place-order" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|category |**true**|string|Jenis produk. `SmartLeverage`|
+|productId|**true**|string|ID produk|
+|orderType|**true**|string|Jenis pesanan: `Stake` (langgan), `Redeem` (penebusan awal)|
+|amount|false|string|Amaun pesanan. **Wajib** bagi `Stake`|
+|accountType|**true**|string|Jenis akaun: `FUND`, `UNIFIED`|
+|coin|**true**|string|Nama syiling. Tidak wajib bagi pesanan `Redeem`|
+|orderLinkId|**true**|string|ID pesanan tersuai pengguna (maksimum 36 aksara)|
+|smartLeverageStakeExtra|false|Object|Wajib apabila `orderType=Stake`|
+|> initialPrice|**true**|string|Harga aset pendasar semasa pesanan dibuat, digunakan untuk perlindungan gelinciran (±5%). Disyorkan menggunakan `currentPrice` daripada [Dapatkan Sebut Harga Produk](./product-quote)|
+|> breakevenPrice|**true**|string|Harga pulang modal yang dipilih pengguna. Dapatkan daripada [Dapatkan Sebut Harga Produk](./product-quote)|
+|smartLeverageRedeemExtra|false|Object|Wajib apabila `orderType=Redeem`|
+|> positionId|**true**|string|ID kedudukan untuk ditebus|
+|> estRedeemAmount|**true**|string|Anggaran amaun penebusan daripada API Dapatkan Anggaran Amaun Penebusan. Disimpan dalam cache pelayan selama 10 minit|
+|> isSlippageProtected|false|bool|Sama ada perlindungan gelinciran untuk penebusan diaktifkan. Lalai: `false`. Jika diaktifkan, pesanan penebusan gagal apabila amaun penebusan sebenar menyimpang dengan ketara daripada `estRedeemAmount`|
+
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|orderId |string |ID pesanan yang dijana sistem |
+|orderLinkId |string |ID pesanan tersuai pengguna |
+
+
+---
+
+### Contoh Permintaan
+
+**Stake**
+```http
+POST /v5/earn/advance/place-order HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672211928338
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "category": "SmartLeverage",
+    "productId": "12999",
+    "coin": "USDT",
+    "orderType": "Stake",
+    "amount": "100",
+    "accountType": "FUND",
+    "orderLinkId": "usdt-earn-007",
+    "smartLeverageStakeExtra": {
+        "initialPrice": "68403",
+        "breakevenPrice": "68650"
+    }
+}
+```
+
+**Redeem**
+```http
+POST /v5/earn/advance/place-order HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672211928338
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "category": "SmartLeverage",
+    "productId": "12999",
+    "orderType": "Redeem",
+    "accountType": "FUND",
+    "orderLinkId": "usdt-earn-008",
+    "smartLeverageRedeemExtra": {
+        "positionId": "1277",
+        "estRedeemAmount": "77.8469",
+        "isSlippageProtected": true
+    }
+}
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "orderId": "97f198e9-b14b-4703-b4a6-a4aa06ba1499",
+        "orderLinkId": "usdt-earn-004"
+    },
+    "retExtInfo": {},
+    "time": 1773815412459
+}
+```

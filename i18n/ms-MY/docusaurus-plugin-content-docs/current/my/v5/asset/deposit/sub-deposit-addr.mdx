@@ -1,0 +1,79 @@
+---
+title: Dapatkan Alamat Deposit Subakaun
+sidebar_label: Dapatkan Alamat Deposit Subakaun
+sidebar_position: 13.2
+---
+
+Semak maklumat alamat deposit bagi subakaun.
+
+:::info
+* Gunakan kunci API UID induk **sahaja**
+* Alamat deposit subakaun jagaan tidak boleh diperoleh
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/asset/deposit/query-sub-member-address" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|coin |**true** |string |Mata wang, huruf besar sahaja |
+|chainType |**true** |string |Gunakan nilai `chain` daripada titik akhir [maklumat mata wang](../coin-info#)|
+|subMemberId |**true** |string |ID pengguna subakaun |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|coin |string |Mata wang |
+|chains |array |Objek |
+|> chainType |string |Jenis rantaian |
+|> addressDeposit |string |Alamat deposit |
+|> tagDeposit |string |Tag deposit |
+|> chain |string |Rantaian |
+|> batchReleaseLimit|string|Had deposit untuk mata wang ini pada rantaian ini. `"-1"` bermakna tiada had|
+|> contractAddress|string|Alamat kontrak mata wang. Hanya 6 aksara terakhir dipaparkan; jika tiada alamat kontrak, `""` dipaparkan|
+
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/asset/deposit/query-sub-member-address?coin=TRX&chainType=TRX&subMemberId=592334 HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672194349421
+X-BAPI-RECV-WINDOW: 5000
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "coin": "TRX",
+        "chains": {
+            "chainType": "TRC20",
+            "addressDeposit": "XXXXXX",
+            "tagDeposit": "",
+            "chain": "TRX",
+            "batchReleaseLimit": "-1",
+            "contractAddress": "gjLj6t"
+        }
+    },
+    "retExtInfo": {},
+    "time": 1736394845821
+}
+```

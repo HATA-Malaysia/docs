@@ -1,0 +1,69 @@
+---
+title: Pinjam Secara Manual
+sidebar_label: Pinjam Secara Manual
+sidebar_position: 5
+---
+
+:::info
+Pinjaman melalui endpoint OpenAPI hanya menyokong pinjaman berkadar terapung.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/account/borrow" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|coin |**true** |string |Nama syiling, huruf besar sahaja|
+|amount |**true** |string |Amaun pinjaman|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|result |array |Objek |
+|> coin |string |Nama syiling, huruf besar sahaja|
+|> amount |string |Amaun pinjaman|
+
+### Contoh Permintaan
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/account/borrow HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1675842997277
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "coin":"BTC",
+    "amount":"0.01"
+}
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "coin": "BTC",
+        "amount": "0.01"
+    },
+    "retExtInfo": {},
+    "time": 1756197991955
+}
+```

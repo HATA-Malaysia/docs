@@ -1,0 +1,68 @@
+---
+title: Bayar Balik
+sidebar_label: Bayar Balik
+sidebar_position: 5
+---
+Bayar balik pinjaman sepenuhnya atau sebahagian. Jika terdapat faedah tertunggak, faedah dibayar dahulu sebelum prinsipal pinjaman.
+
+> Kebenaran: "Spot trade"
+
+:::info
+* Jumlah pembayaran balik akan ditolak daripada dompet Pendanaan.
+* Cagaran tidak dipulangkan secara automatik jika hutang belum dibayar sepenuhnya, tetapi anda boleh melaraskan jumlah cagaran
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/crypto-loan/repay" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|orderId |**true** |string |ID pesanan pinjaman|
+|amount |**true** |string |Jumlah pembayaran balik|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|repayId |string |ID transaksi pembayaran balik|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/crypto-loan/repay HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1728629785224
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 61
+
+{
+    "orderId": "1794267532472646144",
+    "amount": "100"
+}
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "request.success",
+    "result": {
+        "repayId": "1794271131730737664"
+    },
+    "retExtInfo": {},
+    "time": 1728629786884
+}
+```

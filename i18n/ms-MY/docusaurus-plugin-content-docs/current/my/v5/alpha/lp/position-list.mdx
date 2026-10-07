@@ -1,0 +1,118 @@
+---
+title: Dapatkan Senarai Posisi LP
+sidebar_label: Dapatkan Senarai Posisi LP
+sidebar_position: 8
+---
+
+Dapatkan posisi LP pengguna bersama penilaian masa nyata, ganjaran diperoleh dan APY.
+
+:::info
+- Gunakan endpoint ini untuk memaparkan portfolio LP pengguna atau mengesahkan perubahan posisi selepas [Laksanakan Staking LP](./stake) / [Laksanakan Penebusan LP](./redeem)
+- Untuk butiran kolam, gunakan [Dapatkan Maklumat Kolam LP](./pool-info)
+- **Had kadar:** 3 permintaan/saat (setiap pengguna), 2000 permintaan/saat (global)
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/alpha/lp/position-list" />
+
+### Parameter Permintaan
+Tiada
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|positions |array |Senarai posisi|
+|> positionId |integer |Pengecam posisi|
+|> poolAddress |string |Alamat kontrak kolam|
+|> poolName |string |Nama kolam|
+|> stakedAmount |string |Jumlah amaun staking dalam token pembayaran|
+|> stakedTokenCode |string |Kod token yang distaking|
+|> stakedTokenSymbol |string |Simbol token yang distaking|
+|> currentValueUsd |string |Nilai posisi semasa dalam USD|
+|> earnedRewardsUsd |string |Jumlah ganjaran diperoleh dalam USD|
+|> unrealizedPnl |string |Untung rugi belum direalisasi|
+|> realizedPnl |string |Untung rugi direalisasi|
+|> apy |string |APY semasa bagi posisi ini|
+|> token0Amount |string |Amaun token0 dalam posisi|
+|> token0Symbol |string |Simbol token0|
+|> token1Amount |string |Amaun token1 dalam posisi|
+|> token1Symbol |string |Simbol token1|
+|> rangeUpper |string |Julat/harga atas posisi|
+|> rangeLower |string |Julat/harga bawah posisi|
+|> createTime |integer |Masa posisi dibuat (saat Unix)|
+|> updateTime |integer |Masa kemas kini terakhir (saat Unix)|
+|> status |integer |Status posisi. `1`: Aktif, `2`: Ditutup, `3`: Sedang diproses|
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/alpha/lp/position-list HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1704067200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "positions": [
+            {
+                "positionId": 12345,
+                "poolAddress": "0x1234567890abcdef",
+                "poolName": "ETH-USDC Pool",
+                "stakedAmount": "1000",
+                "stakedTokenCode": "CEX_1",
+                "stakedTokenSymbol": "USDT",
+                "currentValueUsd": "1050.25",
+                "earnedRewardsUsd": "50.25",
+                "unrealizedPnl": "30.00",
+                "realizedPnl": "20.25",
+                "apy": "12.5",
+                "token0Amount": "0.3",
+                "token0Symbol": "ETH",
+                "token1Amount": "600",
+                "token1Symbol": "USDC",
+                "rangeUpper": "2000",
+                "rangeLower": "1800",
+                "createTime": 1704067200,
+                "updateTime": 1704067260,
+                "status": 1
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1704067300000
+}
+```

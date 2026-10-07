@@ -1,7 +1,7 @@
 import React from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
-import Translate from '@docusaurus/Translate';
+import Translate, {translate} from '@docusaurus/Translate';
 import Layout from '@theme/Layout';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
 
@@ -55,8 +55,14 @@ function HomepageHeader() {
 export default function Home() {
   return (
     <Layout
-      title="Hata API Documentation"
-      description="Build trading applications with Hata's unified V5 Open API over REST and WebSocket.">
+      title={translate({
+        id: 'homepage.layout.title',
+        message: 'Hata API Documentation',
+      })}
+      description={translate({
+        id: 'homepage.layout.description',
+        message: "Build trading applications with Hata's unified V5 Open API over REST and WebSocket.",
+      })}>
       <main>
         <HomepageFeatures />
       </main>

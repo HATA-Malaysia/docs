@@ -1,0 +1,60 @@
+---
+title: Keluarkan Baucar
+sidebar_label: Keluarkan Baucar
+sidebar_position: 2
+---
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/broker/award/distribute-award" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|accountId |**true** |string |ID pengguna|
+|awardId |**true** |string |ID baucar|
+|specCode |**true** |string |Kod spesifikasi tersuai yang unik, maksimum 8 aksara|
+|amount |**true** |string |Jumlah yang dikeluarkan <ul><li>Airdrop Spot menyokong sehingga 16 tempat perpuluhan</li><li>Jenis lain menyokong sehingga 4 tempat perpuluhan</li></ul> |
+|brokerId |**true** |string |ID broker|
+
+### Parameter Respons
+Tiada
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/broker/award/distribute-award HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1726110531734
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+Content-Length: 128
+
+{
+    "accountId": "2846381",
+    "awardId": "123456",
+    "specCode": "award-001",
+    "amount": "100",
+    "brokerId": "v-28478"
+}
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": ""
+}
+```
+

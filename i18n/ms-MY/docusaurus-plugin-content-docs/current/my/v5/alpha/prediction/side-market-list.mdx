@@ -1,0 +1,125 @@
+---
+title: Dapatkan Senarai Pasaran Sampingan
+sidebar_label: Dapatkan Senarai Pasaran Sampingan
+sidebar_position: 14
+---
+
+Dapatkan senarai pasaran ramalan yang tersedia (pasaran sampingan) bagi acara tertentu. Memulangkan semua token hasil bersama harga semasa, kecairan dan status dagangan. Gunakan untuk mengenal pasti hasil yang boleh didagangkan dalam acara tersebut.
+
+:::info
+- Hasil boleh diisih mengikut `volume`, `liquidity` atau `endDate`
+- Untuk butiran penuh acara termasuk pasaran berkaitan, gunakan [Dapatkan Butiran Acara](event-detail)
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/alpha/prediction/side-market-list" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|eventId |**true** |string |ID acara yang pasarannya hendak didapatkan|
+|sortBy |false |string |Medan isihan. Rujuk [predictionSortBy](../../enum#predictionsortby-prediction-market--sort-field)|
+|marketType |false |integer |Tapis mengikut jenis pasaran. Rujuk [predictionMarketType](../../enum#predictionmarkettype-prediction-market--market-type)|
+|limit |false |integer |Bilangan rekod setiap halaman|
+|pageIndex |false |integer |Nombor halaman bermula dari `1`|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|------ |
+|list |array |Rekod pasaran sampingan|
+|> marketId |string |ID pasaran sampingan|
+|> eventId |string |ID acara induk|
+|> marketType |integer |Jenis pasaran. Rujuk [predictionMarketType](../../enum#predictionmarkettype-prediction-market--market-type)|
+|> question |string |Soalan pasaran (contohnya, "Adakah Argentina akan memenangi Piala Dunia FIFA 2026?")|
+|> tokens |array |Token hasil yang tersedia di pasaran ini|
+|>> tokenId |string |ID token hasil|
+|>> outcome |string |Label hasil (contohnya "YES", "NO" atau nama pasukan)|
+|>> price |string |Harga semasa (kebarangkalian tersirat 0–1)|
+|>> liquidity |string |Kecairan tersedia dalam USDC|
+|> volume24h |string |Volum dagangan 24 jam dalam USDC|
+|> endDate |integer |Cap masa penyelesaian pasaran (milisaat UTC)|
+|> status |integer |Status pasaran. `1`=Dibuka, `2`=Ditutup, `3`=Diselesaikan|
+|total |integer |Jumlah rekod sepadan|
+|pageIndex |integer |Nombor halaman semasa|
+|pageSize |integer |Bilangan item setiap halaman|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/alpha/prediction/side-market-list HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1704067200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "eventId": "event_123",
+    "sortBy": "volume",
+    "limit": 20,
+    "pageIndex": 1
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "list": [
+            {
+                "marketId": "market_001",
+                "eventId": "event_123",
+                "marketType": 1,
+                "question": "Will Argentina win the 2026 FIFA World Cup?",
+                "tokens": [
+                    {
+                        "tokenId": "token_yes_123",
+                        "outcome": "YES",
+                        "price": "0.65",
+                        "liquidity": "100000"
+                    },
+                    {
+                        "tokenId": "token_no_123",
+                        "outcome": "NO",
+                        "price": "0.35",
+                        "liquidity": "95000"
+                    }
+                ],
+                "volume24h": "50000",
+                "endDate": 1750000000000,
+                "status": 1
+            }
+        ],
+        "total": 1,
+        "pageIndex": 1,
+        "pageSize": 20
+    },
+    "retExtInfo": {},
+    "time": 1704067200000
+}
+```

@@ -1,0 +1,11 @@
+{
+  "item.label.Hata Malaysia": { "message": "Hata Malaysia" },
+  "item.label.Hata Global": { "message": "Hata Global" },
+  "item.label.Extras": { "message": "Lain-lain" },
+  "item.label.Changelog (Malaysia)": { "message": "Log Perubahan (Malaysia)" },
+  "item.label.Changelog (Global)": { "message": "Log Perubahan (Global)" },
+  "item.label.FAQ (Malaysia)": { "message": "Soalan Lazim (Malaysia)" },
+  "item.label.FAQ (Global)": { "message": "Soalan Lazim (Global)" },
+  "item.label.Copy Trading (Malaysia)": { "message": "Dagangan Salinan (Malaysia)" },
+  "item.label.Copy Trading (Global)": { "message": "Dagangan Salinan (Global)" }
+}

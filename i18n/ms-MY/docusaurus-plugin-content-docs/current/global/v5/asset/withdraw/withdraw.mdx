@@ -1,0 +1,122 @@
+---
+title: Keluarkan Aset
+sidebar_label: Keluarkan Aset
+sidebar_position: 16
+---
+
+Keluarkan aset daripada akaun Hata anda. Jika alamat dompet penerima ialah alamat Hata, pindahan luar rantaian boleh dibuat tanpa yuran blok rantai.
+
+Walaupun had kadar API endpoint ini ialah 5 permintaan/saat, terdapat had tambahan: hanya satu pengeluaran dibenarkan bagi setiap kombinasi rantaian/syiling dalam tempoh 10 saat.
+
+:::tip
+* Pastikan alamat dompet anda telah dimasukkan ke senarai putih <a href="https://hata.io">di sini</a>.
+* Gunakan kunci API UID utama **sahaja** untuk membuat permintaan.
+:::
+
+:::info formula
+**feeType=0:**
+* withdrawPercentageFee != 0: _handlingFee = inputAmount / (1 - withdrawPercentageFee) * withdrawPercentageFee + withdrawFee_
+* withdrawPercentageFee = 0: _handlingFee = withdrawFee_
+
+**feeType=1:**
+* withdrawPercentageFee != 0: _handlingFee = withdrawFee + (inputAmount - withdrawFee) * withdrawPercentageFee_
+* withdrawPercentageFee = 0: _handlingFee = withdrawFee_
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/asset/withdraw/create" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|coin |**true** |string |Syiling, huruf besar sahaja |
+|chain |false |string |Rantaian <ul><li>Jika `forceChain`=0 atau 1, medan ini **wajib**</li><li>Jika `forceChain`=2, medan ini boleh bernilai null</li></ul> |
+|address |**true** |string |<ul><li>Jika `forceChain`=0 atau 1, masukkan alamat dompet dan pastikan alamat itu telah ditambah ke [buku alamat](https://hata.io). Alamat membezakan huruf besar dan kecil; gunakan alamat yang sama seperti dalam buku alamat</li><li>Jika `forceChain`=2, masukkan UID Hata yang mesti merupakan UID akaun **utama** Hata yang lain. Pastikan UID itu telah ditambah ke [buku alamat](https://hata.io)</li></ul> |
+|tag |false |string |Tag <ul><li>**Wajib** jika tag terdapat dalam senarai alamat dompet.</li><li>**Nota**: jangan tetapkan tag/memo dalam buku alamat jika rantaian tidak menyokong tag</li></ul> |
+|amount |**true** |string |Amaun pengeluaran |
+|timestamp |**true** |integer |Cap masa semasa (ms). Digunakan untuk mencegah pengulangan permintaan pengeluaran |
+|forceChain |false |integer |Sama ada pengeluaran pada rantaian diwajibkan<ul><li>`0` (lalai): jika alamat ialah alamat dalaman, lakukan pindahan dalaman (**akaun utama Hata sahaja**)</li><li>`1`: wajibkan pengeluaran pada rantaian</li><li>`2`: gunakan UID untuk pengeluaran</li></ul>|
+|accountType|**true**|string |Pilih dompet sumber pengeluaran <ul><li>`FUND`: dompet Funding</li><li>`UTA`: sistem memindahkan dana ke dompet Funding untuk pengeluaran</li><li>`EARN`: sesetengah syiling mungkin tidak menyokong pengeluaran melalui akaun Earn; pindahkan ke dompet Funding dahulu</li><li>`FUND,UTA,EARN`: untuk pengeluaran gabungan, dana ditolak daripada dompet Funding dahulu. Jika baki tidak mencukupi, baki amaun ditolak daripada dompet UTA dan akaun Earn.</li></ul>|
+|feeType|false|integer |Pilihan yuran pengendalian <ul><li>`0` (lalai): amaun input ialah amaun sebenar diterima; kira yuran pengendalian secara manual</li><li>`1`: amaun input bukan amaun sebenar diterima; sistem menolak yuran pengendalian secara automatik</li></ul> |
+|requestId |false |string |ID tersuai yang unik secara global, digunakan untuk pengesahan idempoten <ul><li>Gabungan huruf (membezakan huruf besar dan kecil) dan angka; boleh juga hanya huruf atau hanya angka, dengan panjang 1 hingga 32 aksara</li></ul> |
+|questionnaire |false |string |Maklumat Travel Rule sebagai rentetan JSON (maksimum 16,384 bait). Berikan medan ini atau `beneficiary` bagi setiap pengeluaran, sama ada ke VASP atau dompet tanpa jagaan. Jika diberikan, medan ini mengatasi medan terdahulu `beneficiary` dan `transactionPurpose`. Lihat [Borang Soal Selidik](/global/v5/asset/withdraw/questionnaire) |
+|transactionPurpose |false |string |Tujuan transaksi terdahulu. Bagi integrasi baharu, gunakan `transactionPurpose` dalam `questionnaire` |
+### Medan penerima terdahulu
+
+Untuk integrasi baharu, gunakan `questionnaire` sebagai ganti. Objek terdahulu masih didokumenkan bagi integrasi sedia ada.
+
+| Parameter | Jenis | Keterangan |
+|:----------|:-----|:---------|
+|beneficiary |object |Maklumat pihak lawan Travel Rule bagi integrasi terdahulu. Wajib kecuali jika `questionnaire` diberikan; terpakai bagi semua pengeluaran Hata Malaysia dan Hata Global. |
+|> vaspEntityId |string |Kod VASP pihak lawan. Wajib jika `beneficiaryWalletType=0`. |
+|> beneficiaryWalletType |string |Wajib. `0`: dompet jagaan/VASP; `1`: dompet tanpa jagaan. |
+|> beneficiaryUnhostedWalletType |string |Wajib jika `beneficiaryWalletType=1`. `0`: dompet sendiri; `1`: dompet orang atau syarikat lain. |
+|> beneficiaryLegalType |string |Wajib. `individual` atau `company`. |
+|> beneficiaryName |string |Wajib. Nama penuh individu atau nama syarikat berdaftar. |
+|> beneficiaryPoiType |string |Jenis dokumen pengenalan. Pilihan untuk VASP; wajib bagi dompet tanpa jagaan milik orang lain. |
+|> beneficiaryPoiNumber |string |Nombor dokumen pengenalan. Pilihan untuk VASP; wajib bagi dompet tanpa jagaan milik orang lain. |
+|> beneficiaryPoiIssuingCountry |string |Negara pengeluar mengikut ISO alpha-3. Pilihan untuk VASP; wajib bagi dompet tanpa jagaan milik orang lain. |
+|> beneficiaryPoiExpiredDate |string |Tarikh tamat tempoh dokumen pilihan (`YYYY-MM-DD`). |
+|> beneficiaryAddressCountry |string |Kod negara ISO alpha-3 pilihan. |
+|> beneficiaryAddressState |string |Negeri atau wilayah pilihan. |
+|> beneficiaryAddressCity |string |Bandar pilihan. |
+|> beneficiaryAddressBuilding |string |Nama bangunan pilihan. |
+|> beneficiaryAddressStreet |string |Alamat jalan atau perniagaan berdaftar pilihan; wajib untuk pindahan syarikat ke VASP. |
+|> beneficiaryAddressPostalCode |string |Poskod pilihan; wajib untuk pindahan syarikat ke VASP. |
+|> beneficiaryDateOfBirth |string |Tarikh lahir pilihan (`YYYY-MM-DD`). |
+|> beneficiaryPlaceOfBirth |string |Tempat lahir pilihan. |
+|> beneficiaryRepresentativeFirstName |string |Nama pertama wakil syarikat pilihan. |
+|> beneficiaryRepresentativeLastName |string |Nama keluarga wakil syarikat pilihan. |
+|> beneficiaryRegistrationNumber |string |Wajib apabila `beneficiaryLegalType=company`. |
+|> beneficiaryTransactionPurpose |string |Tujuan pindahan yang wajib diberikan. |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|id |string|ID pengeluaran |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/asset/withdraw/create HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672196570254
+X-BAPI-RECV-WINDOW: 5000
+X-BAPI-SIGN: XXXXX
+Content-Type: application/json
+
+{
+    "coin": "USDT",
+    "chain": "ETH",
+    "address": "0x99ced129603abc771c0dabe935c326ff6c86645d",
+    "amount": "24",
+    "timestamp": 1672196561407,
+    "forceChain": 0,
+    "accountType": "FUND",
+    "questionnaire": "{\"walletType\":1,\"legalType\":\"individual\",\"isSelfWallet\":true,\"firstName\":\"Alex\",\"lastName\":\"Tan\",\"transactionPurpose\":\"Transfer between my own wallets\"}"
+}
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "id": "10195"
+    },
+    "retExtInfo": {},
+    "time": 1672196571239
+}
+```

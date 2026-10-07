@@ -1,0 +1,67 @@
+---
+title: Keluarkan Kecairan
+sidebar_label: Keluarkan Kecairan
+sidebar_position: 3
+---
+
+:::info
+* Pengesahan diperlukan. **Sehingga 5 permintaan** sesaat bagi setiap UID. Kunci API memerlukan kebenaran Earn.
+* Pesanan diproses secara tak segerak. Respons yang berjaya bermaksud pesanan diterima, bukan telah selesai. Gunakan [Dapatkan Maklumat Pesanan](./order) untuk menjejak status pesanan.
+* `orderLinkId` digunakan untuk idempotensi — penghantaran semula `orderLinkId` yang sama mengembalikan ralat bahawa pesanan sudah wujud.
+* Hanya satu pesanan belum selesai dibenarkan bagi setiap kedudukan pada satu-satu masa.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/earn/liquidity-mining/remove-liquidity" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|productId|**true**|string|ID produk|
+|orderLinkId|**true**|string|ID pesanan tersuai pengguna (maksimum 40 aksara)|
+|positionId|**true**|string|ID kedudukan yang ingin dikeluarkan kecairan. Dapatkan daripada [Dapatkan Maklumat Kedudukan](./position)|
+|removeRate|false|integer|Peratusan pengeluaran (integer, 1–100). Lalai kepada `100` (pengeluaran penuh) jika tidak diberikan atau ditetapkan kepada `0`|
+|removeType|false|string|Mod pengeluaran: `Normal` (lalai, mengembalikan kedua-dua syiling secara berkadar), `SingleQuoteCoin` (mengembalikan quoteCoin sahaja), `SingleBaseCoin` (mengembalikan baseCoin sahaja)|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|orderId|string|ID pesanan yang dijana sistem|
+|orderLinkId|string|ID pesanan tersuai pengguna|
+
+---
+
+### Contoh Permintaan
+
+```http
+POST /v5/earn/liquidity-mining/remove-liquidity HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1741651200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "productId": "1001",
+    "orderLinkId": "lm-remove-001-20260312",
+    "positionId": "5001",
+    "removeRate": 50,
+    "removeType": "Normal"
+}
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "orderId": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+        "orderLinkId": "lm-remove-001-20260312"
+    },
+    "retExtInfo": {},
+    "time": 1741651200000
+}
+```

@@ -1,0 +1,73 @@
+---
+title: Dapatkan Syiling Cagaran
+sidebar_label: Dapatkan Syiling Cagaran
+sidebar_position: 1
+---
+:::info
+Tidak memerlukan pengesahan.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/crypto-loan/collateral-data" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|vipLevel|false|string|Peringkat VIP <ul><li>`VIP0`, `VIP1`, `VIP2`, `VIP3`, `VIP4`, `VIP5`, `VIP99`(VIP tertinggi)</li><li>`PRO1`, `PRO2`, `PRO3`, `PRO4`, `PRO5`, `PRO6`</li></ul>|
+|currency|false|string|Nama syiling, huruf besar sahaja |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|vipCoinList|array|Objek|
+|> list|array |Objek |
+|>> collateralAccuracy|integer |Ketepatan syiling cagaran yang sah|
+|>> initialLTV|string |Nisbah LTV awal menentukan jumlah syiling awal yang boleh dipinjam. Nisbah ini mungkin berbeza mengikut jenis cagaran|
+|>> marginCallLTV|string |Jika nisbah LTV (jumlah pinjaman/jumlah cagaran) mencapai ambang, anda perlu menambah cagaran pinjaman|
+|>> liquidationLTV|string |Jika nisbah LTV (jumlah pinjaman/jumlah cagaran) mencapai ambang, Hata akan membubarkan aset cagaran untuk membayar pinjaman dan faedah sepenuhnya|
+|>> maxLimit|string |Had cagaran|
+|> vipLevel|string |Peringkat VIP |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/crypto-loan/collateral-data?currency=ETH&vipLevel=PRO1 HTTP/1.1
+Host: api-global.hata.io
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "request.success",
+    "result": {
+        "vipCoinList": [
+            {
+                "list": [
+                    {
+                        "collateralAccuracy": 8,
+                        "currency": "ETH",
+                        "initialLTV": "0.8",
+                        "liquidationLTV": "0.95",
+                        "marginCallLTV": "0.87",
+                        "maxLimit": "32000"
+                    }
+                ],
+                "vipLevel": "PRO1"
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1728618590498
+}
+```

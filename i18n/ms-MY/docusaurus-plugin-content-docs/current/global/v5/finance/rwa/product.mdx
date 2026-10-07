@@ -1,0 +1,87 @@
+---
+title: Dapatkan Senarai Produk
+sidebar_label: Dapatkan Senarai Produk
+sidebar_position: 1
+---
+
+:::info
+* Pengesahan adalah pilihan. Medan `userQuota` hanya diisi untuk permintaan yang disahkan.
+* **Had kadar:** 20 permintaan/s (IP)
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/rwa/product" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|coin|false|string|Tapis mengikut syiling penyelesaian (huruf besar), contohnya `USDC`. Mengembalikan semua jika tidak diberikan|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|list|array|Senarai produk|
+|> productId|integer|ID produk|
+|> coin|string|Nama syiling penyelesaian (contohnya `USDC`)|
+|> assetSymbol|string|Simbol aset pendasar (contohnya `IGBF`); juga digunakan sebagai nama aset|
+|> manager|string|Nama pengurus aset|
+|> baseApr|string|APR asas sebagai rentetan perpuluhan (contohnya `"0.055"` = 5.5%)|
+|> bonusApr|string|APR bonus (jumlah semua bonus aktif); rentetan kosong jika tiada bonus aktif|
+|> savingType|string|Jenis simpanan: `Flexible`, `Fixed`|
+|> duration|integer|Tempoh kuncian dalam hari; `0` bagi produk Flexible|
+|> nav|string|NAV terkini (nilai aset bersih seunit), dipotong mengikut `sharePrecision`|
+|> minStakeAmount|string|Amaun langganan minimum (dalam syiling penyelesaian)|
+|> maxStakeAmount|string|Amaun langganan maksimum setiap pesanan; rentetan kosong = tiada had|
+|> userMaxAmount|string|Amaun pegangan maksimum setiap pengguna; rentetan kosong = tiada had|
+|> userQuota|string|Kuota langganan pengguna yang berbaki untuk produk ini; rentetan kosong = tiada had atau permintaan tanpa pengesahan|
+|> minRedeemShare|string|Bilangan unit minimum untuk ditebus|
+|> redeemFeeRate|string|Kadar fi penebusan sebagai rentetan perpuluhan (contohnya `"0.001"` = 0.1%)|
+|> subscriptionFee|string|Kadar fi langganan sebagai rentetan perpuluhan (contohnya `"0.001"` = 0.1%)|
+|> extLink|string|Pautan luar ke halaman butiran aset|
+|> amountPrecision|integer|Ketepatan amaun syiling penyelesaian (tempat perpuluhan)|
+|> sharePrecision|integer|Ketepatan unit aset (tempat perpuluhan)|
+
+---
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/rwa/product?coin=USDC HTTP/1.1
+Host: api-global.hata.io
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "list": [
+            {
+                "productId": 1001,
+                "coin": "USDC",
+                "assetSymbol": "IGBF",
+                "manager": "BlackRock",
+                "baseApr": "0.055",
+                "bonusApr": "0.02",
+                "savingType": "Flexible",
+                "duration": 0,
+                "nav": "1.025",
+                "minStakeAmount": "10",
+                "maxStakeAmount": "100000",
+                "userMaxAmount": "50000",
+                "userQuota": "49500",
+                "minRedeemShare": "1",
+                "redeemFeeRate": "0.001",
+                "subscriptionFee": "0",
+                "extLink": "https://example.com/igbf",
+                "amountPrecision": 2,
+                "sharePrecision": 6
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1710691200000
+}
+```

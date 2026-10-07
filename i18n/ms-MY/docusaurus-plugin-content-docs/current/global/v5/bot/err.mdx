@@ -1,0 +1,69 @@
+---
+title: Kod Ralat Bot
+sidebar_label: Kod Ralat
+---
+
+Kod ralat peringkat HTTP yang dikembalikan oleh API Bot.
+
+## Bot Kombo Niaga Hadapan
+
+Terpakai pada: [Cipta](./futures-combo/create), [Tutup](./futures-combo/close), [Dapatkan Butiran](./futures-combo/get-detail), [Dapatkan Had](./futures-combo/get-limit)
+
+| error_code | error_msg | Endpoint yang berkaitan |
+|:----------:|:----------|:----------------------|
+| 400 | Parameter permintaan tidak sah | Semua |
+| 401 | Pengesahan diperlukan | Semua |
+| 421 | Kumpulan pengguna disekat — `ban_reason_text` mengandungi sebab mengikut bahasa pengguna | Cipta |
+| 429 | Had kadar dilebihi | Semua |
+
+---
+
+## Bot Grid Niaga Hadapan
+
+Terpakai pada: [Cipta](./futures-grid/create), [Tutup](./futures-grid/close), [Dapatkan Butiran](./futures-grid/get-detail), [Sahkan Input](./futures-grid/validate-input)
+
+| error_code | error_msg | Endpoint yang berkaitan |
+|:----------:|:----------|:----------------------|
+| 400 | Parameter permintaan tidak sah | Semua |
+| 401 | Pengesahan diperlukan | Semua |
+| 421 | Kumpulan pengguna disekat — `ban_reason_text` mengandungi sebab mengikut bahasa pengguna | Cipta |
+| 429 | Had kadar dilebihi | Semua |
+
+---
+
+## Bot Martingale Niaga Hadapan
+
+Terpakai pada: [Cipta](./futures-martingale/create), [Tutup](./futures-martingale/close), [Dapatkan Butiran](./futures-martingale/get-detail), [Dapatkan Had](./futures-martingale/get-limit)
+
+| error_code | error_msg | Endpoint yang berkaitan |
+|:----------:|:----------|:----------------------|
+| 400 | Parameter permintaan tidak sah | Semua |
+| 401 | Pengesahan diperlukan | Semua |
+| 421 | Kumpulan pengguna disekat — `ban_reason_text` mengandungi sebab mengikut bahasa pengguna | Cipta |
+| 429 | Had kadar dilebihi | Semua |
+
+---
+
+## Bot DCA
+
+Terpakai pada: [Cipta](./dca/create), [Tutup](./dca/close)
+
+| error_code | error_msg | Endpoint yang berkaitan |
+|:----------:|:----------|:----------------------|
+| 400 | Parameter tidak sah (cth. simbol berulang, kekerapan tidak sah) | Cipta |
+| 421 | Pengguna disekat | Cipta |
+| 503 | Bot tidak boleh ditutup buat masa ini (kitaran pelaburan sedang berlangsung) | Tutup |
+
+---
+
+## Bot Grid Spot
+
+Terpakai pada: [Cipta](./spot-grid/create), [Tutup](./spot-grid/close), [Dapatkan Butiran](./spot-grid/get-detail), [Sahkan Input](./spot-grid/validate-input)
+
+| error_code | error_msg | Endpoint yang berkaitan |
+|:----------:|:----------|:----------------------|
+| 400 | Parameter permintaan tidak sah | Cipta, Sahkan Input |
+| 401 | Baki tidak mencukupi | Cipta |
+| 404 | Bot grid tidak ditemui | Dapatkan Butiran |
+| 405 | Grid tidak boleh dibatalkan (sudah dalam keadaan CANCELLING atau COMPLETED) | Tutup |
+| 421 | Pengguna disekat | Cipta |

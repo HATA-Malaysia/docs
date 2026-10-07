@@ -1,0 +1,76 @@
+---
+title: Buat Pelan Pelaburan Tersuai
+sidebar_label: Buat Pelan Pelaburan Tersuai
+sidebar_position: 1
+---
+
+:::info
+Jumlah pelan berstatus **Active** dan **Pending** bagi pengguna semasa tidak boleh melebihi **20**.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/earn/pwm/customize-plan/create" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|accountType|false|string|Jenis akaun sumber. Lalai: `FUND`|
+|products|**true**|array|Senarai konfigurasi produk. Sekurang-kurangnya 1 item diperlukan|
+|> category|**true**|string|Gunakan nilai daripada hasil carian produk. Kategori produk: `flexibleSavings` / `fundPool` / `fundPoolPremium` / `equityFund` / `onchainEarn`|
+|> productId|**true**|string|Gunakan nilai daripada hasil carian produk. Nilainya mungkin `0`|
+|> fundName|**true**|string|Gunakan nilai daripada hasil carian produk. Boleh dibiarkan kosong|
+|> amount|**true**|string|Jumlah langganan (syiling asas)|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|planId|string|ID pelan pelaburan yang baru dibuat|
+|planName|string|Nama pelan pelaburan, dijana secara automatik dalam format `PWM-{planId}`|
+|status|string|Status pelan. Dibuat dan dilanggan dalam satu langkah — `Active` jika berjaya|
+|orderLinkId|string|ID pesanan yang ditetapkan pengguna|
+
+---
+
+### Contoh Permintaan
+
+```http
+POST /v5/earn/pwm/customize-plan/create HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1741651200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "accountType": "FUND",
+    "products": [
+        {
+            "category": "equityFund",
+            "productId": "2001",
+            "fundName": "Market Neutral Alpha",
+            "amount": "100000.00"
+        },
+        {
+            "category": "multiCoinEarning",
+            "productId": "430",
+            "fundName": "",
+            "amount": "50000.00"
+        }
+    ]
+}
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "result": {
+        "planId": "10050",
+        "planName": "PWM-10050",
+        "status": "Active",
+        "orderLinkId": "xxx"
+    }
+}
+```

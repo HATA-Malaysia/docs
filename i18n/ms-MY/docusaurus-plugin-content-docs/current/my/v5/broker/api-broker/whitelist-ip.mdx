@@ -1,0 +1,64 @@
+---
+title: Dapatkan Senarai IP Dibenarkan Broker
+sidebar_label: Dapatkan Senarai IP Dibenarkan
+sidebar_position: 3
+---
+
+:::info
+Endpoint ini mesti dipanggil daripada alamat IP yang dibenarkan.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/broker/whitelist/ip" />
+
+### Parameter Permintaan
+Tiada
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|------ |
+|result |array |Objek|
+|> name |string |Nama klien |
+|> endpointDomain |string |Nama hos khusus yang diberikan secara eksklusif kepada klien ini |
+|> ipList |array |Tatasusunan alamat IP yang dibenarkan |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/broker/whitelist/ip HTTP/1.1
+Host: api.hata.io
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": [
+        {
+            "name": "CoinXXX",
+            "endpointDomain": "cabxxx0bnh.hata-aws.com",
+            "ipList": [
+                "13.112.01.101",
+                "35.78.100.1"
+            ]
+        },
+        {
+            "name": "CoinXXX",
+            "endpointDomain": "vgjzztjbx91ajfj.hata.com",
+            "ipList": [
+                "13.112.01.101",
+                "35.78.100.1",
+                "35.78.100.2"
+            ]
+        }
+    ],
+    "time": 1779362854157
+}
+```

@@ -27,9 +27,10 @@ const config = {
   // to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'zh-TW'],
+    locales: ['en', 'zh-TW', 'ms-MY'],
     localeConfigs: {
       en: { label: 'English' },
+      'ms-MY': { label: 'Bahasa Malaysia' },
     },
   },
 //   plugins: [
@@ -149,6 +150,14 @@ const config = {
             'global/v5/new-crypto-loan/**',
             'global/v5/crypto-loan/**',
             'global/v5/finance/advanced-earn/**',
+            'global/v5/spot-margin-uta/currency-data.mdx',
+            'global/v5/spot-margin-uta/fixedborrow-order-quote.mdx',
+            'global/v5/spot-margin-uta/fixedborrow.mdx',
+            'global/v5/spot-margin-uta/fixedborrow-renew.mdx',
+            'global/v5/spot-margin-uta/fixedborrow-order-info.mdx',
+            'global/v5/spot-margin-uta/fixedborrow-contract-info.mdx',
+            'global/v5/spot-margin-uta/fixed-available-inventory.mdx',
+            'global/v5/spot-margin-uta/flexible-available-inventory.mdx',
           ],
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.

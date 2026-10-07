@@ -1,0 +1,72 @@
+---
+title: Dapatkan Jenis Dompet UID
+sidebar_label: Dapatkan Jenis Dompet UID
+sidebar_position: 5.5
+---
+Dapatkan jenis dompet yang tersedia untuk akaun induk atau subakaun
+
+:::tip
+* Kunci API akaun induk: dapatkan jenis dompet yang tersedia bagi akaun induk dan subakaun yang ditentukan; sehingga 200 Sub UID disokong dalam satu permintaan.
+* Kunci API subakaun: dapatkan jenis dompet yang tersedia bagi akaun sendiri
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/user/get-member-type" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|memberIds |false |string |<ul><li>Jika tidak diberikan, dapatkan jenis dompet akaun sendiri</li><li>Apabila kunci API akaun induk digunakan untuk mendapatkan Sub UID, data UID akaun induk sentiasa dipulangkan pada permulaan tatasusunan</li><li>Berbilang Sub UID disokong, dipisahkan dengan koma</li><li>Parameter ini diabaikan apabila anda menggunakan kunci API subakaun</li></ul>|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|accounts |array |Objek |
+|> uid |string |ID pengguna akaun induk/subakaun |
+|> [accountType](../enum#accounttype) |array |Tatasusunan dompet. `FUND`,`UNIFIED`|
+
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/user/get-member-type HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1686884973961
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+```
+
+</TabItem>
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+        "accounts": [
+            {
+                "uid": "533285",
+                "accountType": [
+                    "UNIFIED",
+                    "FUND"
+                ]
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1686884974151
+}
+```

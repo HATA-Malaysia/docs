@@ -1,0 +1,117 @@
+---
+title: Panduan Integrasi OAuth
+sidebar_label: Panduan Integrasi OAuth
+---
+
+# Proses Permohonan
+
+## 1. Penyerahan Maklumat
+Hantar maklumat berikut kepada Hata Business melalui e-mel: `broker_program@hata.com`:
+- **UID Hata**: Digunakan untuk log masuk ke sistem pengurusan OAuth.
+- **IP Senarai Dibenarkan OpenAPI**: Hanya terpakai untuk OpenAPI; sistem pengurusan OAuth tidak mengehadkan IP.
+
+---
+
+## 2. Permulaan Peniaga
+1. **Log masuk ke Hata** menggunakan UID berkenaan.
+2. **Akses Portal Pentadbir OAuth**:  
+   Layari [https://app.hata.io)  
+   - Tetapkan **Nama Aplikasi**, **E-mel**, muat naik **logo** dan sebagainya.  
+  ![](/img/oauth-redirect-url.jpg)
+3. **Parameter Utama `redirect_uri`**:
+   - Beberapa alamat panggil balik boleh ditetapkan.
+   - `redirect_uri` yang diberikan semasa membuka halaman mesti ditetapkan dalam sistem pengurusan.
+   - Jika nilai yang diberikan tidak sepadan dengan tetapan, alamat pertama digunakan secara lalai.
+4. **Selepas Permohonan Berjaya**:
+   - Anda akan menerima `client_id` dan `client_secret`.
+   - **Penting**: Simpan maklumat ini dengan selamat dan jangan kongsikannya.
+
+---
+
+## Integrasi API
+
+### 1. Bina Halaman Kebenaran
+```bash
+https://hata.io
+```
+
+| Parameter         | Keterangan |
+|------------------|-------------|
+| `client_id`      | Diperoleh selepas permulaan peniaga. |
+| `response_type`  | Nilai tetap: `code`. |
+| `scope`          | Berikan `openapi`; nilai lain memerlukan pengesahan daripada Hata. |
+| `state`          | Rentetan rawak. |
+| `redirect_uri`   | Alamat tujuan selepas pengguna memberikan kebenaran; mesti ditetapkan dalam sistem pengurusan. |
+
+---
+
+### 2. Panggil Balik Selepas Kebenaran Berjaya
+Selepas pengguna mengesahkan kebenaran, halaman mengalihkan (301) ke `redirect_uri` dengan parameter `code`.  
+**Contoh**:  
+Jika `redirect_uri = https://www.example.com/callback`, URL panggil balik ialah:  
+```bash
+https://www.example.com/callback/?response_type=code&code=sSn87036PCFub1g0FGigexSjT&scope=openapi&state=1234abc
+```
+
+| Parameter | Keterangan |
+|-----------|-------------|
+| `code`    | Parameter utama; digunakan oleh sistem peniaga untuk mendapatkan `access_token`. |
+
+---
+
+### 3. Dapatkan Token Akses
+- **URL**: `https://api.hata.io/oauth/v1/public/access_token`
+- **Kaedah**: `POST`
+
+#### Contoh Permintaan
+```bash
+curl -v -X POST {url} \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \
+  -d 'client_id={client_id}' \
+  -d 'client_secret={client_secret}' \
+  -d 'code={code}'    # Note: Code can only be used once.
+```
+
+#### Contoh Respons
+```json
+{
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjcwODM5NDEsIkNsaWVudElEIjoiQThmMzNFeEVTeEhjIiwiR3JhbnRNZW1iZXJJRCI6MTA2MzEwNzQxLCJBcHByb3ZlZFNjb3BlIjpbIm9wZW5hcGkiXSwiTm9uY2UiOiJPNmZ0QkdTYVdEIn0.Vq46cxPIzKmWz5fFwU4fQuF-IDqFJDOIelNLnH8r2Oo",
+    "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3Njk1ODk1NDEsIkNsaWVudElEIjoiQThmMzNFeEVTeEhjIiwiR3JhbnRNZW1iZXJJRCI6MTA2MzEwNzQxLCJBcHByb3ZlZFNjb3BlIjpbIm9wZW5hcGkiXSwiTm9uY2UiOiIwaVZMWVY3Z1pGIn0.ByGH8d5XtSQnkbxeyiXd56iJUTddBWjqFK8_EcAw48w",
+    "token_type": "bearer",
+    "expires_in": 86400,
+    "refresh_token_expires_in": 2592000
+}
+```
+
+---
+
+### 4. Dapatkan OpenAPI
+- **URL**: `https://api.hata.io/oauth/v1/resource/restrict/openapi`
+- **Kaedah**: `GET`
+- **Pengesahan**: Sertakan pengepala `Authorization` dalam format `"Bearer {access_token}"`.  
+  **Contoh**: Jika `access_token = "12345"`, maka `Authorization = "Bearer 12345"`.
+
+#### Contoh Permintaan
+```bash
+curl {url} \
+  -H "Authorization: Bearer {access_token}"
+```
+
+#### Contoh Respons
+```json
+{
+  "ret_code": 0,
+  "ret_msg": "success",
+  "result": {
+    "api_key": "xxxxxxx",
+    "api_secret": "xxxxx"
+  }
+}
+```
+
+---
+
+### Nota
+- Parameter `code` daripada panggil balik kebenaran hanya boleh digunakan sekali dan cepat tamat tempoh.
+- Simpan `client_secret` dan `api_secret` dengan selamat; jangan dedahkan kepada umum.

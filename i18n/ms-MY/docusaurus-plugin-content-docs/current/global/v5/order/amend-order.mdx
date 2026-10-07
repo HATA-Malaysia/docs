@@ -1,0 +1,92 @@
+---
+title: Pinda Pesanan
+sidebar_label: Pinda Pesanan
+sidebar_position: 2
+---
+:::info
+Anda hanya boleh meminda pesanan yang **belum terisi** atau **terisi sebahagian**.
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/order/amend" />
+
+### Parameter Permintaan {#request-parameters}
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|[category](../enum#category) |**true** |string |Jenis produk `linear`, `inverse`, `spot`, `option`|
+|symbol |**true** |string |Nama simbol, seperti `BTCUSDT`, huruf besar sahaja |
+|orderId |false |string |ID pesanan. Salah satu daripada `orderId` atau `orderLinkId` wajib diisi |
+|orderLinkId |false |string |ID pesanan tersuai pengguna. Salah satu daripada `orderId` atau `orderLinkId` wajib diisi |
+|orderIv |false |string |Volatiliti tersirat. **Hanya** untuk `option`. Masukkan nilai sebenar; contohnya, masukkan 0.1 untuk 10% |
+|triggerPrice |false |string |<ul><li>Bagi Perpetual dan Niaga Hadapan, ini ialah harga pencetus pesanan bersyarat. Jika anda menjangka kenaikan harga akan mencetuskan pesanan bersyarat, pastikan:<br/> _triggerPrice > market price_<br/>Jika tidak, _triggerPrice < market price_</li><li>Bagi spot, ini ialah harga pencetus TP/SL dan pesanan bersyarat</li></ul>|
+|qty |false |string |Kuantiti pesanan selepas pindaan. Jangan sertakan jika kuantiti tidak diubah|
+|price |false |string |Harga pesanan selepas pindaan. Jangan sertakan jika harga tidak diubah|
+|tpslMode |false |string |Mod TP/SL <ul><li>`Full`: seluruh posisi untuk TP/SL. Oleh itu, tpOrderType atau slOrderType mestilah `Market`</li><li>`Partial`: sebahagian posisi untuk TP/SL. Pesanan TP/SL had disokong. Nota: Apabila membuat TP/SL had, tpslMode **wajib** diisi dan mestilah `Partial`</li></ul>Terpakai untuk `linear` & `inverse`|
+|takeProfit |false |string |Harga ambil untung selepas pindaan. Nilai "0" membatalkan tetapan ambil untung sedia ada bagi pesanan. Jangan sertakan jika tidak mahu mengubahnya|
+|stopLoss |false |string |Harga henti rugi selepas pindaan. Nilai "0" membatalkan tetapan henti rugi sedia ada bagi pesanan. Jangan sertakan jika tidak mahu mengubahnya|
+|[tpTriggerBy](../enum#triggerby) |false |string |Jenis harga untuk mencetuskan ambil untung. Apabila menetapkan ambil untung, parameter ini **wajib** jika pesanan tiada nilai awal|
+|[slTriggerBy](../enum#triggerby) |false |string |Jenis harga untuk mencetuskan henti rugi. Apabila menetapkan ambil untung, parameter ini **wajib** jika pesanan tiada nilai awal|
+|[triggerBy](../enum#triggerby) |false |string |Jenis harga pencetus|
+|tpLimitPrice |false |string |Harga pesanan had apabila ambil untung dicetuskan. Hanya berfungsi jika pesanan asal menetapkan TP/SL had separa. _Option tidak disokong_|
+|slLimitPrice |false |string |Harga pesanan had apabila henti rugi dicetuskan. Hanya berfungsi jika pesanan asal menetapkan TP/SL had separa. _Option tidak disokong`_|
+
+:::info
+Pengesahan permintaan pindaan pesanan bermaksud permintaan berjaya diterima. Permintaan ini diproses secara tak segerak; sila gunakan websocket untuk mengesahkan status pesanan.
+:::
+
+
+---
+
+### Parameter Respons {#response-parameters}
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|orderId |string |ID pesanan |
+|orderLinkId |string |ID pesanan tersuai pengguna |
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/order/amend HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672217108106
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "category": "linear",
+    "symbol": "ETHPERP",
+    "orderLinkId": "linear-004",
+    "triggerPrice": "1145",
+    "qty": "0.15",
+    "price": "1050",
+    "takeProfit": "0",
+    "stopLoss": "0"
+}
+```
+
+</TabItem>
+
+
+
+
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "orderId": "c6f055d9-7f21-4079-913d-e6523a9cfffa",
+        "orderLinkId": "linear-004"
+    },
+    "retExtInfo": {},
+    "time": 1672217093461
+}
+```

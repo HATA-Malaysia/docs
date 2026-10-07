@@ -1,0 +1,100 @@
+---
+title: Dapatkan Sejarah Harga
+sidebar_label: Dapatkan Sejarah Harga
+sidebar_position: 10
+---
+
+Dapatkan data harga sejarah bagi token hasil ramalan. Memulangkan data lilin OHLC untuk carta dan analisis.
+
+### Permintaan HTTP
+<APIEndpoint method="POST" url="/v5/alpha/prediction/price-history" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan |
+|:----- |:-------|:-----|------ |
+|tokenId |**true** |string |ID token hasil|
+|interval |**true** |string |Selang masa. Rujuk [predictionPriceInterval](../../enum#predictionpriceinterval-prediction-market--price-interval)|
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|------ |
+|tokenId |string |ID token hasil|
+|interval |string |Selang masa yang digunakan|
+|list |array |Rekod lilin OHLC, yang terbaharu dahulu|
+|> openTime |integer |Cap masa pembukaan lilin (milisaat UTC)|
+|> open |string |Harga buka|
+|> high |string |Harga tertinggi|
+|> low |string |Harga terendah|
+|> close |string |Harga tutup|
+|> volume |string |Volum dagangan dalam USDC bagi lilin ini|
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/alpha/prediction/price-history HTTP/1.1
+Host: api.hata.io
+X-BAPI-SIGN: XXXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1704067200000
+X-BAPI-RECV-WINDOW: 5000
+Content-Type: application/json
+
+{
+    "tokenId": "token_yes_123",
+    "interval": "1H"
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "tokenId": "token_yes_123",
+        "interval": "1H",
+        "list": [
+            {
+                "openTime": 1704067200000,
+                "open": "0.63",
+                "high": "0.68",
+                "low": "0.62",
+                "close": "0.65",
+                "volume": "12500"
+            },
+            {
+                "openTime": 1704063600000,
+                "open": "0.60",
+                "high": "0.64",
+                "low": "0.59",
+                "close": "0.63",
+                "volume": "9800"
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1704067200000
+}
+```

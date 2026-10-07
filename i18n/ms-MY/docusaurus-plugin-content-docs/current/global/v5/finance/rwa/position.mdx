@@ -1,0 +1,70 @@
+---
+title: Dapatkan Senarai Kedudukan
+sidebar_label: Dapatkan Senarai Kedudukan
+sidebar_position: 3
+---
+
+:::info
+* **Had kadar:** 10 permintaan/s (UID)
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/earn/rwa/position" />
+
+### Parameter Permintaan
+Tiada
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan |
+|:----- |:-----|:---------|
+|list|array|Senarai kedudukan|
+|> productId|integer|ID produk|
+|> coin|string|Syiling penyelesaian|
+|> assetSymbol|string|Simbol aset pendasar|
+|> effectiveShare|string|Bilangan unit berkuat kuasa (boleh ditebus)|
+|> processingStakeAmount|string|Amaun langganan yang menunggu penyelesaian (dalam tempoh T+N)|
+|> processingRedeemShare|string|Bilangan unit yang menunggu penyelesaian penebusan|
+|> bonusEarned|string|Jumlah bonus terkumpul (dalam syiling penyelesaian)|
+|> nav|string|NAV semasa (nilai aset bersih seunit)|
+|> holdAmount|string|Nilai pegangan (`effectiveShare × nav`, dalam syiling penyelesaian)|
+|> duration|integer|Tempoh kuncian dalam hari; `0` bagi produk Flexible|
+
+---
+
+### Contoh Permintaan
+
+```http
+GET /v5/earn/rwa/position HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1710691200000
+X-BAPI-RECV-WINDOW: 5000
+```
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+        "list": [
+            {
+                "productId": 1001,
+                "coin": "USDC",
+                "assetSymbol": "IGBF",
+                "effectiveShare": "100",
+                "processingStakeAmount": "50",
+                "processingRedeemShare": "10",
+                "bonusEarned": "1.25",
+                "nav": "1.025",
+                "holdAmount": "102.50",
+                "duration": 0
+            }
+        ]
+    },
+    "retExtInfo": {},
+    "time": 1710691200000
+}
+```

@@ -1,0 +1,82 @@
+---
+title: Dapatkan Inventori Tersedia Kadar Tetap
+sidebar_label: Dapatkan Inventori Tersedia Kadar Tetap
+sidebar_position: 20
+---
+Semak inventori tersedia untuk pinjaman kadar tetap dengan menyatakan mata wang, tempoh dan kadar tahunan. Nilai yang dikembalikan ialah nilai terkecil antara jumlah boleh dipinjamkan platform, baki had pinjaman pengguna UTA dan `borrowLimit` bagi peringkat leveraj semasa daripada [Dapatkan Peringkat Kedudukan](position-tiers), dibundarkan ke bawah mengikut ketepatan pinjaman.
+
+:::info
+- Untuk akaun bersepadu sahaja
+- Ketiga-tiga parameter (`currency`, `term`, `annualRate`) adalah wajib
+:::
+
+### Permintaan HTTP
+<APIEndpoint method="GET" url="/v5/spot-margin-trade/fixed-available-inventory" />
+
+### Parameter Permintaan
+| Parameter | Wajib | Jenis | Keterangan|
+|:----- |:-------|:-----|------ |
+|currency |**true** |string |Nama syiling, huruf besar sahaja. Cth. `USDT`, `BTC` |
+|term |**true** |string |Tempoh pinjaman dalam hari. Cth. `7`, `14`, `30`, `90`, `180` |
+|annualRate |**true** |string |Kadar faedah tahunan. Cth. `0.02` bermaksud 2% |
+
+### Parameter Respons
+| Parameter | Jenis | Keterangan|
+|:----- |:-----|----- |
+|currency |string |Nama syiling |
+|term |string |Tempoh pinjaman dalam hari |
+|annualRate |string |Kadar faedah tahunan |
+|availableInventory |string |Inventori tersedia untuk dipinjam. Nilai dipaparkan = nilai terkecil antara jumlah boleh dipinjamkan platform, baki had pinjaman pengguna UTA dan `borrowLimit` bagi peringkat leveraj semasa daripada [Dapatkan Peringkat Kedudukan](position-tiers) |
+|updateTime |string |Cap masa kemas kini terakhir dalam saat |
+
+---
+
+### Contoh Permintaan
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+GET /v5/spot-margin-trade/fixed-available-inventory?currency=USDT&term=7&annualRate=0.02 HTTP/1.1
+Host: api-global.hata.io
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1699272487000
+X-BAPI-RECV-WINDOW: 5000
+X-BAPI-SIGN: XXXXX
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+
+```
+
+</TabItem>
+
+<TabItem value="Node" label="Node.js">
+
+```n4js
+
+```
+
+</TabItem>
+</Tabs>
+
+### Contoh Respons
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "currency": "USDT",
+        "term": "7",
+        "annualRate": "0.02",
+        "availableInventory": "500000",
+        "updateTime": "1699272487"
+    },
+    "retExtInfo": {},
+    "time": 1672221263862
+}
+```
