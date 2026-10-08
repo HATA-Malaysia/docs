@@ -27,10 +27,9 @@ const config = {
   // to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'zh-TW', 'ms-MY'],
+    locales: ['en', 'zh-TW'],
     localeConfigs: {
       en: { label: 'English' },
-      'ms-MY': { label: 'Bahasa Malaysia' },
     },
   },
 //   plugins: [
