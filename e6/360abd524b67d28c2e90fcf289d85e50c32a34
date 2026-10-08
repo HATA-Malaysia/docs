@@ -1,0 +1,23 @@
+src/pages/index.js
+  s_8fefb449ca7549::t_a070b9b37c0c6c 4,58-59
+docusaurus.config.js
+  s_8fefb449ca7549::t_a070b9b37c0c6c 30
+README.md
+  s_8fefb449ca7549::t_a070b9b37c0c6c 39,53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2-bit.2+419f699",
+  "base_commit_sha": "e6360abd524b67d28c2e90fcf289d85e50c32a34",
+  "prompts": {},
+  "sessions": {
+    "s_8fefb449ca7549": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1117d-1c21-7062-91f5-e4ac8594b2fa",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "jarrett.wong <jarrett.wong@bybit.com>"
+    }
+  }
+}
