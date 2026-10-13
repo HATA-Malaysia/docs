@@ -3,13 +3,16 @@
 
 const lightCodeTheme = require('prism-react-renderer/themes/github');
 const darkCodeTheme = require('prism-react-renderer/themes/dracula');
+const algoliaAppId = process.env.ALGOLIA_APP_ID;
+const algoliaSearchApiKey = process.env.ALGOLIA_SEARCH_API_KEY;
+const algoliaIndexName = process.env.ALGOLIA_INDEX_NAME;
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Hata API Documentation',
   tagline: '',
   url: 'https://hata-malaysia.github.io',
-  baseUrl: '/docs-hata/',
+  baseUrl: '/docs/',
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
   favicon: 'img/hata_icon.png',
@@ -19,7 +22,7 @@ const config = {
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: 'HATA-Malaysia', // Usually your GitHub org/user name.
-  projectName: 'docs-hata', // Usually your repo name.
+  projectName: 'docs', // Usually your repo name.
   trailingSlash: false,
 
   // Even if you don't use internalization, you can use this field to set useful
@@ -177,19 +180,15 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      // algolia: {
-      //   appId: '6BDPYQN4N6',
-      //   apiKey: '3945cc0bcfa5510237aa55a2fb83dd20',
-      //   indexName: 'Hata-exchangeio',
-      //   contextualSearch: true,
-      //   externalUrlRegex: 'external\\.com|domain\\.com',
-      //   replaceSearchResultPathname: {
-      //     from: '/docs-hata/',
-      //     to: '/',
-      //   },
-      //   searchParameters: {},
-      //   searchPagePath: 'search',
-      // },
+      ...(algoliaAppId && algoliaSearchApiKey && algoliaIndexName ? {
+        algolia: {
+          appId: algoliaAppId,
+          apiKey: algoliaSearchApiKey,
+          indexName: algoliaIndexName,
+          contextualSearch: true,
+          searchPagePath: 'search',
+        },
+      } : {}),
       colorMode: {
         defaultMode: 'dark',
       },
