@@ -34,7 +34,7 @@ None
 |totalCollateral|string|抵押總金額（USD）|
 |totalDebt|string|總負債金額（定期 + 活期，USD）|
 |totalSupply|string|出借總金額（USD）|
-|colRes|string|平台層面的抵押品限制狀態。`-1`: 未知。`0`: 未啟用限制。`1`: 未啟用限制，但該幣種已接近平台抵押上限。`2`: 已啟用限制，增加抵押品、開啟抵押開關及切換保證金模式的操作均將被拒絕。詳見[公告](https://hata.io/en/gb/announcements)。|
+|colRes|string|平台層面的抵押品限制狀態。`-1`: 未知。`0`: 未啟用限制。`1`: 未啟用限制，但該幣種已接近平台抵押上限。`2`: 已啟用限制，增加抵押品、開啟抵押開關及切換保證金模式的操作均將被拒絕。詳見[公告](https://hata.io/zh/gb/announcements/)。|
 
 ### 請求示例
 
@@ -43,7 +43,7 @@ None
 
 ```http
 GET /v5/crypto-loan-common/position HTTP/1.1
-Host: api-global.hata.io
+Host: api.hata.io
 X-BAPI-SIGN: XXXXXX
 X-BAPI-API-KEY: XXXXXX
 X-BAPI-TIMESTAMP: 1752628288472

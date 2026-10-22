@@ -15,9 +15,9 @@ If you're not sure what the difference between these two is or you find WebSocke
 * Be careful when you specify closeOnTrigger to true as it could cause conflict when reduceOnly is false.
 
 ### Why I get 10003 API key is invalid?
-a. Make sure the API key was created in the [Hata application](https://app.hata.io) and is being used with `api-global.hata.io` or `stream-global.hata.io`.
+a. Make sure the API key was created on the matching [Global mainnet](https://www.hata.io/en/) or [testnet](https://testnet.hata.io/en/) website and is used with the corresponding `api.hata.io` / `stream.hata.io` or `api-testnet.hata.io` / `stream-testnet.hata.io` hosts.
 
-b. When requesting `api-demo-global.hata.io` or `stream-demo-global.hata.io`, make sure the API key is created from [Production](https://hata.io) – **while in Demo Trading mode**.
+b. When requesting `api-demo-global.hata.io` or `stream-demo-global.hata.io`, make sure the API key is created from [Production](https://www.hata.io/en/) – **while in Demo Trading mode**.
 
 ### Why aren't all my orders showing on the website?
 * Users who have bots which place large numbers of laddered orders will be restricted by the frontend interface, which only shows a maximum of 50 orders on-screen.
@@ -147,7 +147,7 @@ Alternatively, you can use a more liquid environment, like **Demo Trading on Pro
 
 An API key created without binding IP address(es) will expire after 90 days. To avoid having to replace your API key and secret each time this happens:
 
-1. Navigate to the API key management page: https://app.hata.io
+1. Open the [Hata Global website](https://www.hata.io/en/) and navigate to API key management.
 ![extend-key-1](/img/api-management-extend-key-1.jpg)
 2. Click on the edit button under the column "IP Address Added". A window will pop-up
 3. Select "No IP restriction" and click the "Submit" button

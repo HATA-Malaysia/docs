@@ -48,7 +48,7 @@ When both `timeStart` and `timeEnd` are `0`, the query defaults to the last 3 mo
 
 ```http
 GET /v5/earn/hold-to-earn/yield-history?timeStart=1739952000&timeEnd=1747728000&limit=20 HTTP/1.1
-Host: api-global.hata.io
+Host: api.hata.io
 X-BAPI-SIGN: XXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
 X-BAPI-TIMESTAMP: 1741651200000
@@ -105,7 +105,7 @@ To fetch the next page, pass the `nextCursor` from the previous response back as
 
 ```http
 GET /v5/earn/hold-to-earn/yield-history?limit=20&cursor=eyJsYXN0SWQiOjEwMDE5MH0= HTTP/1.1
-Host: api-global.hata.io
+Host: api.hata.io
 X-BAPI-SIGN: XXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
 X-BAPI-TIMESTAMP: 1741651200000
