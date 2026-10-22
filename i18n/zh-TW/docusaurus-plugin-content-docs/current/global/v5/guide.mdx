@@ -16,11 +16,22 @@ sidebar_label: 接入指南
 
 ## 鑒權/認證
 :::info
-請前往 [Hata 應用程式](https://app.hata.io) 生成 API KEY。
+請前往 [Hata Global 主網](https://www.hata.io/zh/)或[測試網](https://testnet.hata.io/zh/)網站，於對應環境建立 API KEY。可在網站切換 Global 與馬來西亞站，兩站共用 API 域名。
 :::
 
-REST接口根URL:
-`https://api-global.hata.io`
+REST 接口根 URL：
+
+| 環境 | URL |
+|:---|:---|
+| 主網 | `https://api.hata.io` |
+| 測試網 | `https://api-testnet.hata.io` |
+
+WebSocket 根 URL：
+
+| 環境 | URL |
+|:---|:---|
+| 主網 | `wss://stream.hata.io` |
+| 測試網 | `wss://stream-testnet.hata.io` |
 
 ### 選擇用於鑒權的API密鑰類型
 **系統生產的API密鑰**: Hata 系統生成的 API 密鑰基於 HMAC 對稱加密算法運作。您將獲得一對公鑰和私鑰。請將這對密鑰視為密碼一樣妥善保管。
@@ -113,7 +124,7 @@ raw_request_body = {"category": "option"}
 
 ```http
 GET /v5/order/realtime?category=option&symbol=BTC-29JUL22-25000-C HTTP/1.1
-Host: api-global.hata.io
+Host: api.hata.io
 -H 'X-BAPI-SIGN: XXXXXXXXXX' \
 -H 'X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx' \
 -H 'X-BAPI-TIMESTAMP: 1658384431891' \
@@ -126,7 +137,7 @@ Host: api-global.hata.io
 
 ```http
 POST /v5/order/create HTTP/1.1
-Host: api-global.hata.io
+Host: api.hata.io
 -H 'X-Referer: XXXXXXXXXX' \ [經紀商用戶專用的頭參數]
 -H 'X-BAPI-SIGN: XXXXXXXXXX' \
 -H 'X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx' \

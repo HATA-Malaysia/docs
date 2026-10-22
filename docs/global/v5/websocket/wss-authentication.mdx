@@ -4,25 +4,27 @@ sidebar_label: Connect
 slug: /global/v5/ws/connect
 ---
 
+The examples below use the mainnet host `wss://stream.hata.io`. For testnet, use `wss://stream-testnet.hata.io` with the same WebSocket paths.
+
 **[WebSocket public stream](../websocket/public/orderbook#):**
 
-Spot: `wss://stream-global.hata.io/v5/public/spot`<br/>
-USDT, USDC perpetual & USDT Futures: `wss://stream-global.hata.io/v5/public/linear`<br/>
-Inverse contract: `wss://stream-global.hata.io/v5/public/inverse`<br/>
-Spread trading: `wss://stream-global.hata.io/v5/public/spread`<br/>
-USDT/USDC Options: `wss://stream-global.hata.io/v5/public/option`
+Spot: `wss://stream.hata.io/v5/public/spot`<br/>
+USDT, USDC perpetual & USDT Futures: `wss://stream.hata.io/v5/public/linear`<br/>
+Inverse contract: `wss://stream.hata.io/v5/public/inverse`<br/>
+Spread trading: `wss://stream.hata.io/v5/public/spread`<br/>
+USDT/USDC Options: `wss://stream.hata.io/v5/public/option`
 
 **[WebSocket private stream](../websocket/private/order#):**
-`wss://stream-global.hata.io/v5/private`
+`wss://stream.hata.io/v5/private`
 
 **[WebSocket Order Entry](../websocket/trade/guideline#):**
-`wss://stream-global.hata.io/v5/trade` (Spread trading is not supported)
+`wss://stream.hata.io/v5/trade` (Spread trading is not supported)
 
 **[WebSocket GET System Status](../websocket/system/system-status#):**
-`wss://stream-global.hata.io/v5/public/misc/status`
+`wss://stream.hata.io/v5/public/misc/status`
 
 :::tip Customise Private Connection Alive Time
-For private stream and order entry, you can customise alive duration by adding a param `max_active_time`, the lowest value is `30s` (30 seconds), the highest value is `600s` (10 minutes). You can also pass `1m`, `2m` etc when you try to configure by minute level. e.g., <i>wss://stream-global.hata.io/v5/private?max_active_time=1m</i>.
+For private stream and order entry, you can customise alive duration by adding a param `max_active_time`, the lowest value is `30s` (30 seconds), the highest value is `600s` (10 minutes). You can also pass `1m`, `2m` etc when you try to configure by minute level. e.g., <i>wss://stream.hata.io/v5/private?max_active_time=1m</i>.
 
 In general, if there is no "ping-pong" and no stream data sent from server end, the connection will be cut off after 10 minutes. When you have a particular need, you can configure connection alive time by `max_active_time`.
 

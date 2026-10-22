@@ -9,7 +9,7 @@ Subscribe to the wallet stream to see changes to your wallet in **real-time**.
 :::info
 * There is no snapshot event given at the time when the subscription is successful
 * The unrealised PnL change does not trigger an event
-* Under the new logic of UTA manual borrow, `spotBorrow` field corresponding to spot liabilities is detailed in the <a href="https://hata.io/en/gb/announcements"> announcement</a>.<br/>
+* Under the new logic of UTA manual borrow, `spotBorrow` field corresponding to spot liabilities is detailed in the <a href="https://hata.io/en/gb/announcements/"> announcement</a>.<br/>
 Old `walletBalance` = New `walletBalance` - `spotBorrow`
 :::
 
@@ -55,8 +55,8 @@ Old `walletBalance` = New `walletBalance` - `spotBorrow`
 |>> bonus |string |Bonus|
 |>> collateralSwitch |boolean |Whether it can be used as a margin collateral currency (platform) <ul><li>When marginCollateral=false, then collateralSwitch is meaningless</li></ul> |
 |>> marginCollateral |boolean |Whether the collateral is turned on by user (user) <ul><li>When marginCollateral=true, then collateralSwitch is meaningful</li></ul> |
-|>> colRes |string |Platform level collateral restriction status. `-1`: Unknown. `0`: The restriction is not enabled. `1`: The restriction is not enabled. But the crypto is close to the platform's collateral limit. `2`: The restriction is enabled. Adding collateral, enabling the collateral switch, and switching margin mode will all be rejected. Refer to the [announcement](https://hata.io/en/gb/announcements) for more details.|
-|>> spotBorrow |string |Borrow amount by spot margin trade and manual borrow amount(does not include borrow amount by spot margin active order). `spotBorrow` field corresponding to spot liabilities is detailed in the <a href="https://hata.io/en/gb/announcements"> announcement</a>.|
+|>> colRes |string |Platform level collateral restriction status. `-1`: Unknown. `0`: The restriction is not enabled. `1`: The restriction is not enabled. But the crypto is close to the platform's collateral limit. `2`: The restriction is enabled. Adding collateral, enabling the collateral switch, and switching margin mode will all be rejected. Refer to the [announcement](https://hata.io/en/gb/announcements/) for more details.|
+|>> spotBorrow |string |Borrow amount by spot margin trade and manual borrow amount(does not include borrow amount by spot margin active order). `spotBorrow` field corresponding to spot liabilities is detailed in the <a href="https://hata.io/en/gb/announcements/"> announcement</a>.|
 |>> free |string |**Deprecated** since there is no Spot wallet any more|
 |>> availableToBorrow |string |**Deprecated** field, always return `""`. Please refer to `availableToBorrow` in the [Get Collateral Info](../../account/collateral-info#) |
 |>> availableToWithdraw |string |**Deprecated** for `accountType=UNIFIED` from 9 Jan, 2025 <ul><li>Transferable balance: you can use [Get Transferable Amount (Unified)](../../account/unified-trans-amnt#) or [Get All Coins Balance](../../asset/balance/all-balance#) instead</li><li>Derivatives available balance: <br/><b>isolated margin</b>: walletBalance - totalPositionIM - totalOrderIM - locked - bonus<br/><b>cross & portfolio margin</b>: look at field `totalAvailableBalance`(USD), which needs to be converted into the available balance of accordingly coin through index price</li><li>Spot (margin) available balance: refer to [Get Borrow Quota (Spot)](../../order/spot-borrow-quota#)</li></ul>|

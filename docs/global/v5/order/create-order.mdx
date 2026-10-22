@@ -8,7 +8,7 @@ This endpoint supports to create the order for Spot, Margin trading, USDT perpet
 :::info
 - **Supported order type (`orderType`):**<br/>
 Limit order: `orderType`=_Limit_, it is necessary to specify order qty and price.<br/>
-<a href="https://support.hata.io">Market order</a>: <code>orderType</code>=<i>Market</i>, execute at the best price in the Hata market until the transaction is completed. When selecting a market order, the "price" can be empty. In the trading system, in order to protect traders against the serious slippage of the Market order, Hata trading engine will convert the market order into an IOC limit order for matching. If there are no orderbook entries within price slippage limit, the order will not be executed. If there is insufficient liquidity, the order will be cancelled. The slippage threshold refers to the percentage that the order price deviates from the mark price. You can learn more here: <a href="https://hata.io/en/gb/announcements">Adjustments to Hata's Derivative Trading Price Limit Mechanism</a>
+<a href="https://support.hata.io">Market order</a>: <code>orderType</code>=<i>Market</i>, execute at the best price in the Hata market until the transaction is completed. When selecting a market order, the "price" can be empty. In the trading system, in order to protect traders against the serious slippage of the Market order, Hata trading engine will convert the market order into an IOC limit order for matching. If there are no orderbook entries within price slippage limit, the order will not be executed. If there is insufficient liquidity, the order will be cancelled. The slippage threshold refers to the percentage that the order price deviates from the mark price. You can learn more here: <a href="https://hata.io/en/gb/announcements/">Adjustments to Hata's Derivative Trading Price Limit Mechanism</a>
 
 - **Supported timeInForce strategy:**<br/>
 `GTC`<br/>
@@ -60,7 +60,7 @@ If reduceOnly=true and order qty > max order qty, the order will automatically b
 |[orderType](../enum#ordertype) |**true** |string |`Market`, `Limit`|
 |qty |**true** |string |Order quantity <ul><li>Spot: Market Buy order by value by default, you can set `marketUnit` field to choose order by value or qty for market orders</li><li>Perps, Futures & Option: always order by qty</li><li>Perps & Futures: if you pass `qty`="0" and specify `reduceOnly`=true&`closeOnTrigger`=true, you can close the position up to `maxMktOrderQty` or `maxOrderQty` shown on [Get Instruments Info](../market/instrument#) of current symbol</li></ul>|
 |marketUnit |false |string |Select the unit for `qty` when create **Spot market** orders<ul><li>`baseCoin`: for example, buy BTCUSDT, then "qty" unit is BTC</li><li>`quoteCoin`: for example, sell BTCUSDT, then "qty" unit is USDT</li></ul>|
-|rpiTakerAccess |false |boolean |`true`: Your order will be eligible to match against RPI quotes, `false`: not eligible. Please read the [RPI taker feature](https://hata.io/en/gb/announcements)|
+|rpiTakerAccess |false |boolean |`true`: Your order will be eligible to match against RPI quotes, `false`: not eligible. Please read the [RPI taker feature](https://hata.io/en/gb/announcements/)|
 |slippageToleranceType |false |string |Slippage tolerance Type for **market order**, `TickSize`, `Percent`<ul><li>take profit, stoploss, conditional orders are not supported</li><li><b>TickSize</b>: <br/>the highest price of Buy order = ask1 + <code>slippageTolerance</code> x tickSize; <br/>the lowest price of Sell order = bid1 - <code>slippageTolerance</code> x tickSize</li><li><b>Percent</b>: <br/>the highest price of Buy order = ask1 x (1 + <code>slippageTolerance</code> x 0.01); <br/>the lowest price of Sell order = bid1 x (1 - `slippageTolerance` x 0.01)</li><li>Learn more about slippage tolerance in the [help centre](https://support.hata.io)</li></ul>|
 |slippageTolerance |false |string |Slippage tolerance value <ul><li>`TickSize`: range is [1, 10000], integer only</li><li>`Percent`: range is [0.01, 10], up to 2 decimals</li></ul>|
 |price |false |string |Order price <ul><li>Market order will ignore this field</li><li>Please check the min price and price precision from [instrument info](../market/instrument#response-parameters) endpoint</li><li>If you have position, price needs to be better than liquidation price</li></ul> |
@@ -108,7 +108,7 @@ The acknowledgement of an place order request indicates that the request was suc
 
 ```http
 POST /v5/order/create HTTP/1.1
-Host: api-global.hata.io
+Host: api.hata.io
 X-BAPI-SIGN: XXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
 X-BAPI-TIMESTAMP: 1672211928338

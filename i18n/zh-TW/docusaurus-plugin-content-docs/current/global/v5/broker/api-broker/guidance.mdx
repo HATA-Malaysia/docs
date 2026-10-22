@@ -21,7 +21,7 @@ sidebar_label: OAuth 接入文檔
    使用對應的 UID 登陸 Hata 賬戶
 
 2. **訪問管理後台**  
-   打開連結：https://app.hata.io  
+   打開連結：[https://www.hata.io/app/user/oauth-admin](https://www.hata.io/app/user/oauth-admin)
    - 設定 Application Name
    - 設定 Email
    - 上傳 Logo
@@ -86,7 +86,7 @@ state=1234abc
 ### 3. 獲取 access_token
 
 **接口信息**：
-- **URL**: https://api-global.hata.io/oauth/v1/public/access_token
+- **URL**: https://api.hata.io/oauth/v1/public/access_token
 - **方法**: POST
 
 **請求示例**：
@@ -115,7 +115,7 @@ curl -v -X POST {url} \
 ### 4. 獲取 OpenAPI
 
 **接口信息**：
-- **URL**: https://api-global.hata.io/oauth/v1/resource/restrict/openapi
+- **URL**: https://api.hata.io/oauth/v1/resource/restrict/openapi
 - **方法**: GET
 - **認證**: 需要在請求頭中攜帶 Authorization 信息  
   格式：`Bearer {access_token}`  
@@ -151,4 +151,3 @@ curl {url} \
 
 3. **參數配置驗證**  
    確保所有參數（特別是 redirect_uri）已在管理後台正確配置
-

@@ -7,7 +7,7 @@ Hata v5 Open API supports demo trading account, but please note **not** every AP
 mainly for trading experience purpose, so that it does not have a complete function compared with the real trading service.
 
 ## Create API Key
-1. You need to log in to your [mainnet](https://hata.io) account;
+1. You need to log in to your [mainnet](https://www.hata.io/en/) account;
 2. Switch to `Demo Trading`, please note it is an independent account for demo trading only, and it has its own user ID;
 3. Hover the mouse on user avatar, then click "API" to generate api key and secret;
 
@@ -18,7 +18,7 @@ mainly for trading experience purpose, so that it does not have a complete funct
 
 ## Domain
 Rest API: `https://api-demo-global.hata.io`<br/>
-Websocket: `wss://stream-demo-global.hata.io` (note that this only supports the private streams; public data is identical to that found on mainnet with `wss://stream-global.hata.io`; WS Trade is not supported)
+Websocket: `wss://stream-demo-global.hata.io` (note that this only supports the private streams; public data is identical to that found on mainnet with `wss://stream.hata.io`; WS Trade is not supported)
 
 ## Tips
 * Please note that demo trading is an isolated module. When you create the key from demo trading, please use above domain to connect.
@@ -175,7 +175,7 @@ Content-Type: application/json
 > Permission: AccountTransfer, SubMemberTransfer or SubMemberTransferList
 
 :::info
-* Use product main account or sub account key to call the interface, the domain needs to be "api-global.hata.io"
+* Use product main account or sub account key to call the interface, the domain needs to be "api.hata.io"
 * If demo account is existing, this POST request will return the existing UID directly
 * If using main account key to call, then the generated demo account is under the main account
 * If using sub account key to call, then the generated demo account is under the sub account
@@ -195,7 +195,7 @@ None
 #### Request Example
 ```http
 POST /v5/user/create-demo-member HTTP/1.1
-Host: api-global.hata.io
+Host: api.hata.io
 X-BAPI-SIGN: XXXXXXX
 X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
 X-BAPI-TIMESTAMP: 1728460942776
@@ -209,12 +209,12 @@ Content-Length: 2
 ### [Create Demo Account API Key](/global/v5/user/create-subuid-apikey)
 :::info
 * Input generated demo account uid
-* Use **production main account key** to call the interface, the domain needs to be **"api-global.hata.io"**
+* Use **production main account key** to call the interface, the domain needs to be **"api.hata.io"**
 :::
 
 ### [Update Demo Account API Key](/global/v5/user/modify-sub-apikey)
 :::info
-* Use **production main account key** to call the interface, the domain needs to be **"api-global.hata.io"**
+* Use **production main account key** to call the interface, the domain needs to be **"api.hata.io"**
 :::
 
 ### [Get Demo Account API Key Info](/global/v5/user/apikey-info)
@@ -224,5 +224,5 @@ Content-Length: 2
 
 ### [Delete Demo Account API Key](/global/v5/user/rm-sub-apikey)
 :::info
-* Use **production main account key** to call the interface, the domain needs to be **"api-global.hata.io"**
+* Use **production main account key** to call the interface, the domain needs to be **"api.hata.io"**
 :::

@@ -2,6 +2,8 @@ openapi: 3.0.0
 servers:
   - url: https://api.hata.io
     description: Hata API server
+  - url: https://api-testnet.hata.io
+    description: Hata Testnet API server
 info:
   description: |
     Collection of v5 Restul API

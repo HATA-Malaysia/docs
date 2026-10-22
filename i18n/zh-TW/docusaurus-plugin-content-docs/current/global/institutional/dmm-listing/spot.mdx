@@ -36,7 +36,7 @@ secret_key = 'xxxxxxxxx'
 symbol = 'xxxxx'
 httpClient = requests.Session()
 recv_window = str(5000)
-url = "https://api-global.hata.io"
+url = "https://api.hata.io"
 
 def HTTP_Request(endPoint, method, payload, Info):
     global time_stamp
@@ -86,7 +86,7 @@ api_key='xxxx'
 secret_key='xxxxx'
 httpClient=requests.Session()
 recv_window=str(5000)
-url="https://api-global.hata.io"
+url="https://api.hata.io"
 endpoint="/v5/order/create"
 method="POST"
 params='{"category":"spot", "symbol":"XRPUSDT", "orderType":"LIMIT", "side":"buy", "qty":"10", "price":"0.55", "timeInForce":"PostOnly"}'
@@ -180,7 +180,7 @@ async def listen_messages(ws):
         print(f"Message received: {message}")
 
 async def main():
-    uri = "wss://stream-global.hata.io/v5/trade"
+    uri = "wss://stream.hata.io/v5/trade"
     async with websockets.connect(uri) as ws:
         await authenticate(ws)
         await spot_send_subscription(ws)
@@ -207,4 +207,3 @@ if __name__ == "__main__":
 - 重試/backoff 機制, 冪等性策略, 以及錯誤碼處理.
 
 ---
-
