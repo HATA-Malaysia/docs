@@ -13,9 +13,6 @@ sidebar_position: 1
 - **`check_code`：**<br/>
 `SPOT_CHECK_CODE_SUCCESS_UNSPECIFIED`（值 `0`）表示所有參數均有效。其他值表示超出範圍的具體參數。
 
-- **身份驗證：**<br/>
-此端點**無需**身份驗證（訪客模式）。
-
 - **頻率限制：**<br/>
 每個 IP 每秒最多 100 次請求。
 :::
@@ -96,6 +93,10 @@ sidebar_position: 1
 ```http
 POST /v5/grid/validate-input HTTP/1.1
 Host: api.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672222064519
+X-BAPI-RECV-WINDOW: 5000
 Content-Type: application/json
 
 {

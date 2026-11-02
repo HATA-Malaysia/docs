@@ -13,9 +13,6 @@ Always call this endpoint before [Create Spot Grid Bot](./create) to ensure para
 - **`check_code`:**<br/>
 `SPOT_CHECK_CODE_SUCCESS_UNSPECIFIED` (value `0`) means all parameters are valid. Any other value identifies the specific parameter that is out of range.
 
-- **Authentication:**<br/>
-This endpoint does **not** require authentication (guest mode).
-
 - **Rate limit:**<br/>
 100 requests per second per IP.
 :::
@@ -96,6 +93,10 @@ This endpoint does **not** require authentication (guest mode).
 ```http
 POST /v5/grid/validate-input HTTP/1.1
 Host: api.hata.io
+X-BAPI-SIGN: XXXXX
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1672222064519
+X-BAPI-RECV-WINDOW: 5000
 Content-Type: application/json
 
 {
