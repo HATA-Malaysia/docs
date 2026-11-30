@@ -4,23 +4,23 @@ sidebar_label: Connect
 slug: /my/v5/ws/connect
 ---
 
-The examples below use the mainnet host `wss://stream.hata.io`. For testnet, use `wss://stream-testnet.hata.io` with the same WebSocket paths.
+The examples below use the mainnet host `wss://stream-my.hata.io`. For testnet, use `wss://stream-my-testnet.hata.io` with the same WebSocket paths.
 
 **[WebSocket public stream](../websocket/public/orderbook#):**
 
-Spot: `wss://stream.hata.io/v5/public/spot`
+Spot: `wss://stream-my.hata.io/v5/public/spot`
 
 **[WebSocket private stream](../websocket/private/order#):**
-`wss://stream.hata.io/v5/private`
+`wss://stream-my.hata.io/v5/private`
 
 **[WebSocket Order Entry](../websocket/trade/guideline#):**
-`wss://stream.hata.io/v5/trade`
+`wss://stream-my.hata.io/v5/trade`
 
 **[WebSocket GET System Status](../websocket/system/system-status#):**
-`wss://stream.hata.io/v5/public/misc/status`
+`wss://stream-my.hata.io/v5/public/misc/status`
 
 :::tip Customise Private Connection Alive Time
-For private stream and order entry, you can customise alive duration by adding a param `max_active_time`, the lowest value is `30s` (30 seconds), the highest value is `600s` (10 minutes). You can also pass `1m`, `2m` etc when you try to configure by minute level. e.g., <i>wss://stream.hata.io/v5/private?max_active_time=1m</i>.
+For private stream and order entry, you can customise alive duration by adding a param `max_active_time`, the lowest value is `30s` (30 seconds), the highest value is `600s` (10 minutes). You can also pass `1m`, `2m` etc when you try to configure by minute level. e.g., <i>wss://stream-my.hata.io/v5/private?max_active_time=1m</i>.
 
 In general, if there is no "ping-pong" and no stream data sent from server end, the connection will be cut off after 10 minutes. When you have a particular need, you can configure connection alive time by `max_active_time`.
 

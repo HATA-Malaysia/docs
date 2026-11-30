@@ -24,7 +24,7 @@ Fast Order SBE 頻道透過 Market Maker WebSocket（MMWS）為高頻交易（HF
 
 | 環境 | URL |
 |:---|:---|
-| 測試網 | `wss://stream-testnet.hata.io/v5/private-sbe` |
+| 測試網 | `wss://stream-my-testnet.hata.io/v5/private-sbe` |
 | 主網 | `wss://<your-dedicated-MMWS-host>.hata-aws.com/v5/private-sbe` |
 
 - SBE 訊息以**二進位幀**（`opcode = 2`）發送。
@@ -339,8 +339,8 @@ import (
 // ---------- Config ----------
 
 const (
-	MMWSURLTestnetHata = "wss://stream-testnet.hata.io/v5/private-sbe"
-	MMWSURLMainnet      = "wss://stream.hata.io/v5/private-sbe"
+	MMWSURLTestnetHata = "wss://stream-my-testnet.hata.io/v5/private-sbe"
+	MMWSURLMainnet      = "wss://stream-my.hata.io/v5/private-sbe"
 )
 
 // TODO: 填入您的真實密鑰
@@ -747,8 +747,8 @@ import struct
 from typing import Tuple, Dict, Any
 import websockets
 
-MMWS_URL_TESTNET = "wss://stream-testnet.hata.io/v5/private-sbe"
-# MMWS_URL_MAINNET = "wss://stream.hata.io/v5/private-sbe"
+MMWS_URL_TESTNET = "wss://stream-my-testnet.hata.io/v5/private-sbe"
+# MMWS_URL_MAINNET = "wss://stream-my.hata.io/v5/private-sbe"
 
 # TODO: 填入您的真實密鑰
 API_KEY = "YOUR_API_KEY"

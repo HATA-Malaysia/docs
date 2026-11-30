@@ -24,7 +24,7 @@ This channel is designed for speed and efficiency. For details on which events t
 
 | Environment | URL |
 |:---|:---|
-| Testnet | `wss://stream-testnet.hata.io/v5/private-sbe` |
+| Testnet | `wss://stream-my-testnet.hata.io/v5/private-sbe` |
 | Mainnet | `wss://<your-dedicated-MMWS-host>.hata-aws.com/v5/private-sbe` |
 
 - SBE messages are sent as **binary frames** (`opcode = 2`).
@@ -339,8 +339,8 @@ import (
 // ---------- Config ----------
 
 const (
-	MMWSURLTestnetHata = "wss://stream-testnet.hata.io/v5/private-sbe"
-	MMWSURLMainnet      = "wss://stream.hata.io/v5/private-sbe"
+	MMWSURLTestnetHata = "wss://stream-my-testnet.hata.io/v5/private-sbe"
+	MMWSURLMainnet      = "wss://stream-my.hata.io/v5/private-sbe"
 )
 
 // TODO: fill in your real keys
@@ -747,8 +747,8 @@ import struct
 from typing import Tuple, Dict, Any
 import websockets
 
-MMWS_URL_TESTNET = "wss://stream-testnet.hata.io/v5/private-sbe"
-# MMWS_URL_MAINNET = "wss://stream.hata.io/v5/private-sbe"
+MMWS_URL_TESTNET = "wss://stream-my-testnet.hata.io/v5/private-sbe"
+# MMWS_URL_MAINNET = "wss://stream-my.hata.io/v5/private-sbe"
 
 # TODO: fill in your real keys
 API_KEY = "YOUR_API_KEY"

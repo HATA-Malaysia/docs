@@ -6,13 +6,13 @@ sidebar_position: 1
 
 ## IP限頻
 ### HTTP IP限頻
-默認情況下, 每個IP允許在每5秒的時間窗口內發送最多600次請求。這個限頻將統計所有打到`api.hata.io`, `api.hata.io`, 以及本地站`api.hata.io`等域名的請求數量。
+默認情況下, 每個IP允許在每5秒的時間窗口內發送最多600次請求。這個限頻將統計所有打到`api-my.hata.io`的請求數量。
 如果您遇到了**“403, access too frequent”**這樣的報錯, 它表示您的IP已經超過了限定的頻率, 這種情況下, 您應當斷開所有來自這個IP的活著的HTTP會話, 然後休息至少10分鐘。IP將會自動解除限制。
 
 我們不建議您在這些限制的邊緣運行您的應用程序，以防異常的網絡活動導致意外違規。
 
 ### Websocket IP 限頻
-* 不要在5分鐘內構建超過500個連接, 這個限頻適用於所有發往`stream.hata.io` 以及本地站域名, 比如 `stream.hata.io`的連接請求;
+* 不要在5分鐘內構建超過500個連接, 這個限頻適用於所有發往`stream-my.hata.io`的連接請求;
 * 不要嘗試頻繁地構建連接與斷開連接;
 * 訂閱行情數據時, 每個IP不要構建超過1,000個連接。
 
@@ -174,7 +174,7 @@ X-Bapi-Limit-Reset-Timestamp: 1672738134824
         <th>請求方式</th><th>路徑</th><th>頻率</th><th>是否可提頻</th>
     </tr>
     <tr>
-        <td rowSpan="27">GET</td><td>/v5/asset/transfer/query-transfer-coin-list</td><td>60 req/min</td><td>N</td>
+        <td rowSpan="20">GET</td><td>/v5/asset/transfer/query-transfer-coin-list</td><td>60 req/min</td><td>N</td>
     </tr>
     <tr>
         <td>/v5/asset/transfer/query-inter-transfer-list</td><td>60 req/min</td><td>N</td>
@@ -219,28 +219,7 @@ X-Bapi-Limit-Reset-Timestamp: 1672738134824
         <td>/v5/asset/exchange/order-record</td><td>600 req/min</td><td>N</td>
     </tr>
     <tr>
-        <td>/v5/asset/exchange/query-coin-list</td><td>30 req/s</td><td>N</td>
-    </tr>
-    <tr>
-        <td>/v5/asset/covert/small-balance-history</td><td>5 req/s</td><td>N</td>
-    </tr>
-    <tr>
-        <td>/v5/asset/covert/small-balance-list</td><td>10 req/s</td><td>N</td>
-    </tr>
-    <tr>
         <td>/v5/asset/deposit/query-internal-record</td><td>300 req/s</td><td>N</td>
-    </tr>
-    <tr>
-        <td>/v5/fiat/balance-query</td><td>1000 req/s</td><td>N</td>
-    </tr>
-    <tr>
-        <td>/v5/fiat/query-coin-list</td><td>1000 req/s</td><td>N</td>
-    </tr>
-    <tr>
-        <td>/v5/fiat/trade-query</td><td>1000 req/s</td><td>N</td>
-    </tr>
-    <tr>
-        <td>/v5/fiat/query-trade-history</td><td>1000 req/s</td><td>N</td>
     </tr>
     <tr>
         <td>/v5/asset/fundinghistory</td><td>30 req/s</td><td>N</td>
@@ -255,7 +234,7 @@ X-Bapi-Limit-Reset-Timestamp: 1672738134824
         <td>/v5/asset/withdraw/query-address</td><td>300 req/s</td><td>N</td>
     </tr>
     <tr>
-        <td rowSpan="11">POST</td><td>/v5/asset/transfer/inter-transfer</td><td>60 req/min</td><td>N</td>
+        <td rowSpan="5">POST</td><td>/v5/asset/transfer/inter-transfer</td><td>60 req/min</td><td>N</td>
     </tr>
     <tr>
         <td>/v5/asset/transfer/universal-transfer</td><td>5 req/s</td><td>N</td>
@@ -267,34 +246,7 @@ X-Bapi-Limit-Reset-Timestamp: 1672738134824
         <td>/v5/asset/withdraw/cancel</td><td>60 req/min</td><td>N</td>
     </tr>
     <tr>
-        <td>/v5/asset/exchange/quote-apply</td><td>20 req/s</td><td>N</td>
-    </tr>
-    <tr>
-        <td>/v5/asset/exchange/convert-execute</td><td>20 req/s</td><td>N</td>
-    </tr>
-    <tr>
-        <td>/v5/asset/covert/small-balance-execute</td><td>5 req/s</td><td>N</td>
-    </tr>
-    <tr>
-        <td>/v5/asset/covert/get-quote</td><td>5 req/s</td><td>N</td>
-    </tr>
-    <tr>
         <td>/v5/asset/deposit/deposit-to-account</td><td>300 req/s</td><td>N</td>
-    </tr>
-    <tr>
-        <td>/v5/fiat/trade-execute</td><td>100 req/s</td><td>N</td>
-    </tr>
-    <tr>
-        <td>/v5/fiat/quote-apply</td><td>1000 req/s</td><td>N</td>
-    </tr>
-    <tr>
-        <td rowSpan="3">GET</td><td>/v5/asset/exchange/convert-result-query</td><td>50 req/s</td><td>N</td>
-    </tr>
-    <tr>
-        <td>/v5/asset/exchange/query-convert-history</td><td>50 req/s</td><td>N</td>
-    </tr>
-    <tr>
-        <td>/v5/fiat/reference-price</td><td>1000 req/s</td><td>N</td>
     </tr>
 </table>
 </span>
