@@ -10,14 +10,11 @@ AWS Singapore, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/usin
 If you're not sure what the difference between these two is or you find WebSockets confusing, please read: [REST API vs WebSockets vs WebSocket API](https://github.com/tiagosiebler/awesome-crypto-examples/wiki/REST-API-vs-WebSockets-vs-WebSocket-API)
 
 ### Why I get 10003 API key is invalid?
-Make sure the API key was created on the matching [Malaysia mainnet](https://www.hata.io/en-MY/) or [testnet](https://testnet.hata.io/en-MY/) website and is used with the corresponding `api.hata.io` / `stream.hata.io` or `api-testnet.hata.io` / `stream-testnet.hata.io` hosts.
+Make sure the API key was created on the matching [Malaysia mainnet](https://www.hata.io/en-MY/) or [testnet](https://testnet.hata.io/en-MY/) website and is used with the corresponding `api-my.hata.io` / `stream-my.hata.io` or `api-my-testnet.hata.io` / `stream-my-testnet.hata.io` hosts.
 
 ### Why aren't all my orders showing on the website?
 * Users who have bots which place large numbers of laddered orders will be restricted by the frontend interface, which only shows a maximum of 50 orders on-screen.
 * Don't worry, your orders are still in the system and can be queried by the API, but the frontend cannot show more than 50.
-
-### Can I exchange assets with the API?
-Yes, [convert API](/my/v5/asset/convert/guideline), but currently there is no API to convert small balances to MNT
 
 ### How can I ensure I am using up-to-date data?
 * It is possible, although unlikely, that the REST API or (even less likely) the websocket could return/push old data.

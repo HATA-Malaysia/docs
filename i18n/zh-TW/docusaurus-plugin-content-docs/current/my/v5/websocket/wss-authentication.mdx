@@ -4,23 +4,23 @@ sidebar_label: 訂閱WebSocket
 slug: /my/v5/ws/connect
 ---
 
-以下示例使用主網域名 `wss://stream.hata.io`。測試網請在相同 WebSocket 路徑使用 `wss://stream-testnet.hata.io`。
+以下示例使用主網域名 `wss://stream-my.hata.io`。測試網請在相同 WebSocket 路徑使用 `wss://stream-my-testnet.hata.io`。
 
 **[WebSocket公共頻道](../websocket/public/orderbook#):**
 
-現貨: `wss://stream.hata.io/v5/public/spot`
+現貨: `wss://stream-my.hata.io/v5/public/spot`
 
 **[WebSocket私有頻道](../websocket/private/order#):**
-`wss://stream.hata.io/v5/private`
+`wss://stream-my.hata.io/v5/private`
 
 **[WebSocket交易](../websocket/trade/guideline#):**
-`wss://stream.hata.io/v5/trade`
+`wss://stream-my.hata.io/v5/trade`
 
 **[Websocket取得系統狀態](../websocket/system/system-status#):**
-`wss://stream.hata.io/v5/public/misc/status`
+`wss://stream-my.hata.io/v5/public/misc/status`
 
 :::tip 自定義私有連接存活時長
-針對私有頻道和交易, 您可以自定義連接存活時長, 通過增加參數`max_active_time`, 最小支持`30s` (30秒), 最大支持`600s` (10分鐘). 如果您需要按分鐘級別配置, 您也可以傳遞`1m`, `2m`等. 例如, <i>wss://stream.hata.io/v5/private?max_active_time=1m</i>.
+針對私有頻道和交易, 您可以自定義連接存活時長, 通過增加參數`max_active_time`, 最小支持`30s` (30秒), 最大支持`600s` (10分鐘). 如果您需要按分鐘級別配置, 您也可以傳遞`1m`, `2m`等. 例如, <i>wss://stream-my.hata.io/v5/private?max_active_time=1m</i>.
 
 一般來說, 當客戶端與服務端沒有上下行數據, 包括心跳和交易數據下發, 那麼該連接會在最後一條交互後維持10分鐘, 由服務端斷開. 當您由特別的需求時, 可以通過該字段`max_active_time`自行控制存活時間.
 

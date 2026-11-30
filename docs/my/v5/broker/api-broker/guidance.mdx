@@ -60,7 +60,7 @@ https://www.example.com/callback/?response_type=code&code=sSn87036PCFub1g0FGigex
 ---
 
 ### 3. Obtain Access Token
-- **URL**: `https://api.hata.io/oauth/v1/public/access_token`
+- **URL**: `https://api-my.hata.io/oauth/v1/public/access_token`
 - **Method**: `POST`
 
 #### Request Example
@@ -87,7 +87,7 @@ curl -v -X POST {url} \
 ---
 
 ### 4. Obtain OpenAPI
-- **URL**: `https://api.hata.io/oauth/v1/resource/restrict/openapi`
+- **URL**: `https://api-my.hata.io/oauth/v1/resource/restrict/openapi`
 - **Method**: `GET`
 - **Authorization**: Include the `Authorization` header formatted as `"Bearer {access_token}"`.  
   **Example**: If `access_token = "12345"`, then `Authorization = "Bearer 12345"`.
