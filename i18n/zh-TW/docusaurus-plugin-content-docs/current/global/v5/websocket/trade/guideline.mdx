@@ -60,7 +60,7 @@ sidebar_position: 1
 |> X-BAPI-RECV-WINDOW|false |string |默認5000(毫秒). 請求的時間需要滿足該公式: <i>Hata服務器時間 - X-BAPI-RECV-WINDOW &lt;= X-BAPI-TIMESTAMP &lt; Hata服務器時間 + 1000</i>|
 |> Referer|false |string |API broker用戶返佣標識|
 |op |**true** |string |Op類型 <ul><li>`order.create`: 創建訂單</li> <li>`order.amend`: 修改訂單</li> <li>`order.cancel`: 撤銷訂單</li></ul>|
-|args |**true** |array&ltobject&gt |參數數組, 僅支持一個訂單 <ul><li>`order.create`: 請參閱[創建訂單請求參數](../../order/create-order#請求參數)</li><li>`order.amend`: 請參閱[修改訂單參數](../../order/amend-order#請求參數)</li><li>`order.cancel`: 請參閱[撤銷訂單參數](../../order/cancel-order#請求參數)</li></ul> |
+|args |**true** |array&ltobject&gt |參數數組, 僅支持一個訂單 <ul><li>`order.create`: 請參閱[創建訂單請求參數](../../order/create-order#request-parameters)</li><li>`order.amend`: 請參閱[修改訂單參數](../../order/amend-order#請求參數)</li><li>`order.cancel`: 請參閱[撤銷訂單參數](../../order/cancel-order#請求參數)</li></ul> |
 
 ### 響應參數
 | 參數 | 類型 | 說明|
