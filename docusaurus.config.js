@@ -3,9 +3,6 @@
 
 const lightCodeTheme = require('prism-react-renderer/themes/github');
 const darkCodeTheme = require('prism-react-renderer/themes/dracula');
-const algoliaAppId = process.env.ALGOLIA_APP_ID;
-const algoliaSearchApiKey = process.env.ALGOLIA_SEARCH_API_KEY;
-const algoliaIndexName = process.env.ALGOLIA_INDEX_NAME;
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -199,15 +196,14 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      ...(algoliaAppId && algoliaSearchApiKey && algoliaIndexName ? {
-        algolia: {
-          appId: algoliaAppId,
-          apiKey: algoliaSearchApiKey,
-          indexName: algoliaIndexName,
-          contextualSearch: true,
-          searchPagePath: 'search',
-        },
-      } : {}),
+      algolia: {
+        appId: 'T441D2N3XZ',
+        // Public search-only key.
+        apiKey: 'dc8256892bed9208a471eb54b545b376',
+        indexName: 'hata-docs',
+        contextualSearch: true,
+        searchPagePath: 'search',
+      },
       colorMode: {
         defaultMode: 'dark',
       },
