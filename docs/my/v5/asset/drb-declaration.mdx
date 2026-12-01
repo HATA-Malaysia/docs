@@ -1,0 +1,63 @@
+---
+title: Submit DRB Declaration
+sidebar_label: Submit DRB Declaration
+---
+
+Submit the current month's DRB (Domestic Ringgit Borrowing) declaration for the authenticated account. The declaration month is set by the server based on the current calendar month in UTC+8; you do not pass the month or any transaction details.
+
+:::info
+* The API key requires write permission.
+* Only one declaration is recorded per account per calendar month (UTC+8). If the account has already declared for the current month, a new submission does not overwrite it, and the response returns the value already in effect for that month, which may differ from the value you submitted.
+* Do not rely on `retCode=0` alone; confirm that `result` contains a `declaredMonth` and a valid `declarationValue`.
+:::
+
+### HTTP Request
+<APIEndpoint method="POST" url="/v5/asset/travel-rule/fep-declaration/submit" />
+
+### Request Parameters
+| Parameter | Required | Type | Comments|
+|:----- |:-------|:-----|------ |
+|declarationValue |**true** |integer |DRB declaration <ul><li>`1`: Has DRB borrowing</li><li>`2`: No DRB borrowing</li></ul>Any other value fails validation |
+
+### Response Parameters
+| Parameter | Type | Comments|
+|:----- |:-----|----- |
+|declaredMonth |string |Month the declaration applies to, in UTC+8, format `YYYYMM`, e.g. `202612` |
+|declarationValue |integer |DRB declaration in effect for the month <ul><li>`1`: Has DRB borrowing</li><li>`2`: No DRB borrowing</li></ul> |
+
+### Request Example
+
+<Tabs groupId="programming-languages">
+<TabItem value="http" label="HTTP">
+
+```http
+POST /v5/asset/travel-rule/fep-declaration/submit HTTP/1.1
+Host: api-my.hata.io
+X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
+X-BAPI-TIMESTAMP: 1796083199000
+X-BAPI-RECV-WINDOW: 5000
+X-BAPI-SIGN: XXXXX
+Content-Type: application/json
+
+{
+    "declarationValue": 2
+}
+```
+
+</TabItem>
+</Tabs>
+
+### Response Example
+
+```json
+{
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+        "declaredMonth": "202612",
+        "declarationValue": 2
+    },
+    "retExtInfo": {},
+    "time": 1796083200000
+}
+```
