@@ -5,6 +5,29 @@ const {themes: prismThemes} = require('prism-react-renderer');
 const lightCodeTheme = prismThemes.github;
 const darkCodeTheme = prismThemes.dracula;
 
+// MDX 3 no longer routes hand-written <a> tags through Docusaurus' Link, so
+// external ones lost target="_blank". Restore what Docusaurus 2 rendered.
+function externalLinksInNewTab() {
+  const visit = (node) => {
+    if (
+      (node.type === 'mdxJsxTextElement' || node.type === 'mdxJsxFlowElement') &&
+      node.name === 'a'
+    ) {
+      const attrs = node.attributes || [];
+      const href = attrs.find((a) => a.name === 'href');
+      const hasTarget = attrs.some((a) => a.name === 'target');
+      if (href && typeof href.value === 'string' && /^https?:\/\//.test(href.value) && !hasTarget) {
+        attrs.push(
+          {type: 'mdxJsxAttribute', name: 'target', value: '_blank'},
+          {type: 'mdxJsxAttribute', name: 'rel', value: 'noopener noreferrer'},
+        );
+      }
+    }
+    (node.children || []).forEach(visit);
+  };
+  return visit;
+}
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Hata API Documentation',
@@ -135,6 +158,7 @@ const config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: require.resolve('./sidebars.js'),
+          rehypePlugins: [externalLinksInNewTab],
           // Two platforms (my / global): the leading */ makes each pattern match both trees.
           exclude: [
             '*/v5/lt/**',
