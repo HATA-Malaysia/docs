@@ -1,8 +1,32 @@
 // @ts-check
 // Note: type annotations allow type checking and IDEs autocompletion
 
-const lightCodeTheme = require('prism-react-renderer/themes/github');
-const darkCodeTheme = require('prism-react-renderer/themes/dracula');
+const {themes: prismThemes} = require('prism-react-renderer');
+const lightCodeTheme = prismThemes.github;
+const darkCodeTheme = prismThemes.dracula;
+
+// MDX 3 no longer routes hand-written <a> tags through Docusaurus' Link, so
+// external ones lost target="_blank". Restore what Docusaurus 2 rendered.
+function externalLinksInNewTab() {
+  const visit = (node) => {
+    if (
+      (node.type === 'mdxJsxTextElement' || node.type === 'mdxJsxFlowElement') &&
+      node.name === 'a'
+    ) {
+      const attrs = node.attributes || [];
+      const href = attrs.find((a) => a.name === 'href');
+      const hasTarget = attrs.some((a) => a.name === 'target');
+      if (href && typeof href.value === 'string' && /^https?:\/\//.test(href.value) && !hasTarget) {
+        attrs.push(
+          {type: 'mdxJsxAttribute', name: 'target', value: '_blank'},
+          {type: 'mdxJsxAttribute', name: 'rel', value: 'noopener noreferrer'},
+        );
+      }
+    }
+    (node.children || []).forEach(visit);
+  };
+  return visit;
+}
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -11,7 +35,7 @@ const config = {
   url: 'https://hata-malaysia.github.io',
   baseUrl: '/docs/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+  markdown: {hooks: {onBrokenMarkdownLinks: 'warn'}},
   favicon: 'img/hata_icon.png',
 
   themes: ['docusaurus-theme-openapi-docs'],
@@ -134,6 +158,7 @@ const config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: require.resolve('./sidebars.js'),
+          rehypePlugins: [externalLinksInNewTab],
           // Two platforms (my / global): the leading */ makes each pattern match both trees.
           exclude: [
             '*/v5/lt/**',
@@ -179,7 +204,6 @@ const config = {
           ],
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
-          docLayoutComponent: "@theme/DocPage",
           docItemComponent: "@theme/ApiItem" // Derived from docusaurus-theme-openapi
         },
         blog: false,

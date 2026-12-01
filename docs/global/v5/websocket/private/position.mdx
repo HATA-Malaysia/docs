@@ -41,7 +41,7 @@ Every time when you create/amend/cancel an order, the position topic will genera
 |> autoAddMargin | integer |Whether to add margin automatically when using isolated margin mode <ul><li>`0`: false</li><li>`1`: true</li></ul> |
 |> positionIM | string  |Initial margin, the same value as `positionIMByMp`, please note this change [The New Margin Calculation: Adjustments and Implications](https://support.hata.io)<ul><li>Portfolio margin mode: returns ""</li></ul> |
 |> positionMM | string  |Maintenance margin, the same value as `positionMMByMp`<ul><li>Portfolio margin mode: returns ""</li></ul> |
-|> liqPrice | string  |Position liquidation price <ul><li>Isolated margin: <br/>it is the real price for isolated and cross positions, and keeps `""` when liqPrice <= minPrice or liqPrice >= maxPrice</li><li>Cross margin:<br/>it is an <b>estimated</b> price for cross positions(because the unified mode controls the risk rate according to the account), and keeps `""` when liqPrice <= minPrice or liqPrice >= maxPrice</li></ul>_this field is empty for Portfolio Margin Mode, and no liquidation price will be provided_|
+|> liqPrice | string  |Position liquidation price <ul><li>Isolated margin: <br/>it is the real price for isolated and cross positions, and keeps `""` when liqPrice &lt;= minPrice or liqPrice >= maxPrice</li><li>Cross margin:<br/>it is an <b>estimated</b> price for cross positions(because the unified mode controls the risk rate according to the account), and keeps `""` when liqPrice &lt;= minPrice or liqPrice >= maxPrice</li></ul>_this field is empty for Portfolio Margin Mode, and no liquidation price will be provided_|
 |> takeProfit |string |Take profit price |
 |> stopLoss |string |Stop loss price |
 |> trailingStop |string |Trailing stop |
