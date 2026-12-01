@@ -19,6 +19,25 @@ const config = {
 
   themes: ['docusaurus-theme-openapi-docs'],
 
+  // Plain <meta> for Algolia domain verification (same output as top-level
+  // headTags in Docusaurus 3; themeConfig.metadata adds data-rh and fails).
+  plugins: [
+    () => ({
+      name: 'algolia-site-verification',
+      injectHtmlTags: () => ({
+        headTags: [
+          {
+            tagName: 'meta',
+            attributes: {
+              name: 'algolia-site-verification',
+              content: 'A9AB12977E14F77D',
+            },
+          },
+        ],
+      }),
+    }),
+  ],
+
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: 'HATA-Malaysia', // Usually your GitHub org/user name.
@@ -180,9 +199,6 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      metadata: [
-        {name: 'algolia-site-verification', content: 'A9AB12977E14F77D'},
-      ],
       ...(algoliaAppId && algoliaSearchApiKey && algoliaIndexName ? {
         algolia: {
           appId: algoliaAppId,
