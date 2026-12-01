@@ -180,6 +180,9 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      metadata: [
+        {name: 'algolia-site-verification', content: 'A9AB12977E14F77D'},
+      ],
       ...(algoliaAppId && algoliaSearchApiKey && algoliaIndexName ? {
         algolia: {
           appId: algoliaAppId,
