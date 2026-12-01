@@ -108,6 +108,7 @@ const sidebars = {
         'my/v5/asset/coin-info',
         'my/v5/asset/sub-uid-list',
         'my/v5/asset/total-members-assets',
+        'my/v5/asset/drb-declaration',
         {
           type: 'category',
           label: 'Balances',
