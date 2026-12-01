@@ -285,6 +285,7 @@ const sidebars = {
         },
         {
           type: 'category',
+          key: 'WebSocketTrade',
           label: 'Trade',
           items: [
             {
@@ -785,6 +786,7 @@ const sidebars = {
         },
         {
           type: 'category',
+          key: 'WebSocketTrade',
           label: 'Trade',
           items: [
             {
