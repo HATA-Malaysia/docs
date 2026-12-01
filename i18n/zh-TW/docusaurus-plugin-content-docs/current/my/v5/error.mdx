@@ -145,8 +145,8 @@ sidebar_label: 錯誤碼
 | 110087 |Leverage for Perpetual or Futures contracts cannot exceed the maximum allowed for your Institutional loan 期貨的槓桿不能超過場外借貸產品規定的最大槓桿倍數|
 | 110088 |Please Upgrade to UTA to trade 請升級到UTA後再進行交易|
 | 110089 |Exceeds the maximum risk limit level 超過了最大風險限額等級|
-| 110090 |Order placement failed as your position may exceed the max limit. Please adjust your leverage to {{leverage}} or below to increase the max. position limit 超過了當前風險限額等級支持的最大槓桿|
-| 110092 |expect Rising, but trigger_price[XXXXX] <= current[XXXXX]??laste 期望趨勢上行觸發, 但是觸發價格小於當前的市場價格|
+| 110090 |Order placement failed as your position may exceed the max limit. Please adjust your leverage to &#123;&#123;leverage&#125;&#125; or below to increase the max. position limit 超過了當前風險限額等級支持的最大槓桿|
+| 110092 |expect Rising, but trigger_price[XXXXX] &lt;= current[XXXXX]??laste 期望趨勢上行觸發, 但是觸發價格小於當前的市場價格|
 | 110093 |expect Falling, but trigger_price[XXXXX] >= current[XXXXX]??last 期望趨勢下行觸發, 但是觸發價格大於當前的市場價格|
 | 110094 |Order notional value below the lower limit 訂單最小下單金額小於名義價值金額|
 | 110095 |You cannot create, modify or cancel Pre-Market Perpetual orders during the Call Auction. 集合競價每個階段都有不同訂單操作要求|
@@ -195,7 +195,7 @@ sidebar_label: 錯誤碼
 | 3200419 |Unable to switch to Portfolio margin due to active pre-market Perpetual orders and positions 在有盤前永續訂單和倉位的情況下, 無法切換到PM模式|
 | 3200425 |You currently hold a position in an Event Futures contract. Switching to Portfolio Margin (PM) mode is not allowed. Please close the relevant positions before switching. 您目前持有事件合約倉位，無法切換至組合保證金（PM）模式，請先平倉後再切換。|
 | 3200320 |Operations Restriction: The current LTV ratio of your Institutional Lending has hit the liquidation threshold. Assets in your account are being liquidated. 目前機構借貸帳戶的LTV達到強平閾值 (修改保证金模式或者现货杠杆时) |
-| 3200641 |{{coin}} collateral has reached the platform limit. Disable {{coin}} collateral before switching margin mode. {{coin}} 抵押品已達到平台上限。請先關閉 {{coin}} 的抵押開關，再切換保證金模式。|
+| 3200641 |&#123;&#123;coin&#125;&#125; collateral has reached the platform limit. Disable &#123;&#123;coin&#125;&#125; collateral before switching margin mode. &#123;&#123;coin&#125;&#125; 抵押品已達到平台上限。請先關閉 &#123;&#123;coin&#125;&#125; 的抵押開關，再切換保證金模式。|
 | 3400208 | 您有未關閉的雙向持倉或逐倉模式下的USDT永續倉位|
 | 3400209 | 有USDT永續倉位時，小時整點的前後10分鐘禁止升級 |
 | 3400210 | 您合約帳戶當前風險率過高|
@@ -218,7 +218,7 @@ sidebar_label: 錯誤碼
 | 182110 |Failed to switch 無法切換 |
 | 182111 |The requested currency has a non guaranteed gold currency or does not support switching status currencies 請求的幣種是非保證金幣種|
 | 182112 |Duplicate currency, please re-adjust 重複的幣種, 請調整後重試 |
-| 182011 |The {{coin}} collateral amount has reached the platform limit. Enable collateral for another asset, or transfer another supported asset to your account as collateral. {{coin}} 的抵押品金額已達到平台上限。請為其他資產開啟抵押，或將其他支援的資產轉入帳戶作為抵押品。|
+| 182011 |The &#123;&#123;coin&#125;&#125; collateral amount has reached the platform limit. Enable collateral for another asset, or transfer another supported asset to your account as collateral. &#123;&#123;coin&#125;&#125; 的抵押品金額已達到平台上限。請為其他資產開啟抵押，或將其他支援的資產轉入帳戶作為抵押品。|
 
 ## 現貨交易
 |錯誤碼 |描述 |
@@ -293,7 +293,7 @@ sidebar_label: 錯誤碼
 | 170216 |The leverage you select for Spot Trading cannot exceed the maximum leverage allowed by Institutional Lending OTC現貨切換槓桿超過機構借貸允許的槓桿上線 |
 | 170217 |openapi禁止成交 |
 | 170218 |limit-maker訂單被拒 |
-| 170219 |UID {{xxx}} is not available to this feature |
+| 170219 |UID &#123;&#123;xxx&#125;&#125; is not available to this feature |
 | 170220 |Spot Trading Restriction: The current LTV ratio of your institutional lending has reached the maximum allowable amount for Spot trading 限制現貨交易, 因您當前機構借貸的LTV已觸發限制現貨交易風控線 |
 | 170221 |幣種不存在 |
 | 170222 |請求過快 |
@@ -708,8 +708,8 @@ sidebar_label: 錯誤碼
 | 60063 |user running symbol strategy count limited |
 | 60064 |user running strategy count limited |
 | 60065 |Strategy not found |
-| 60066 |size should more than {minSize} / sub size should more than {minSize} |
-| 60067 |too large size / size should less than {maxSize} / sub size should less than {maxSize} |
+| 60066 |size should more than &#123;minSize&#125; / sub size should more than &#123;minSize&#125; |
+| 60067 |too large size / size should less than &#123;maxSize&#125; / sub size should less than &#123;maxSize&#125; |
 | 60068 |Order cancelled |
 | 60069 |hit blacklist rule |
 | 60070 |Blocked by unified margin limit |
